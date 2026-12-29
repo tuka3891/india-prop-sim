@@ -1,22 +1,20 @@
-// =======================================================
-// १. मराठी आणि English शब्दकोश (Translation Dictionary)
-// =======================================================
 const DASH_I18N = {
   mr: {
     page_title: "IndiaProp Sim | ट्रेडर डॅशबोर्ड (डेमो)",
-    badge_demo: "फक्त डेमो / सिम्युलेटर",
-    nav_plans: "चॅलेंज प्लॅन्स",
+    badge_demo: "सिम्युलेटेड प्लॅटफॉर्म",
+    nav_plans: "प्लॅन्स",
     nav_dashboard: "डॅशबोर्ड",
-    default_banner_text:
-      "सेव्ह केलेला प्लॅन सापडला नाही, त्यामुळे डिफॉल्ट ₹5,00,000 (2-Step) डेमो प्लॅन लोड केला आहे.",
+    default_banner_text: "सेव्ह केलेला प्लॅन सापडला नाही, त्यामुळे डिफॉल्ट ₹5,00,000 (2-Step) डेमो प्लॅन लोड केला आहे.",
     default_banner_link: "प्लॅन निवडा →",
     dash_heading: "ट्रेडर डॅशबोर्ड",
-    dash_subheading:
-      "Equity Curve, Phase प्रमोशन, ट्रेडिंग डेज ट्रॅकर, सर्टिफिकेट, ऑर्डर बॉक्स आणि Option Chain",
+    dash_subheading: "Index Futures, Stop Loss / Target (SL/TP), Option Chain, Nifty 50 शेअर्स व Equity Curve",
     btn_edit_plan: "प्लॅन बदला",
     btn_reset_account: "अकाउंट रीसेट करा",
     btn_certificates: "सर्टिफिकेट्स",
     btn_view_cert: "सर्टिफिकेट पहा",
+    btn_clear: "पुसा",
+    btn_save: "सेव्ह करा",
+    btn_remove_sltp: "SL/TP काढा",
     shock_minus: "मार्केट -2%",
     shock_plus: "मार्केट +2%",
     sim_live: "डेमो टिक सुरू",
@@ -31,233 +29,145 @@ const DASH_I18N = {
     kpi_charges_label: "एकूण अंदाजे चार्जेस",
     used_margin_prefix: "वापरलेले:",
     chart_title: "इक्विटी कर्व्ह चार्ट (Equity Curve)",
-    chart_sub_fmt: (stage, pts) => `${stage} · नोंदवलेले पॉईंट्स: ${pts}`,
-    lg_equity: "इक्विटी",
-    lg_target: "टार्गेट",
-    lg_base: "मूळ भांडवल",
-    lg_dd: "मॅक्स DD",
-    tooltip_equity: "इक्विटी",
-    tooltip_pnl: "Net P&L",
-    stage_PHASE1: "Phase 1 इव्हॅल्युएशन",
-    stage_PHASE2: "Phase 2 व्हेरिफिकेशन",
-    stage_FUNDED: "Funded अकाउंट (डेमो)",
-    stage_sub_eval: (pct) => `टार्गेट: +${pct}%`,
-    stage_sub_funded: (split) => `${split}% प्रॉफिट स्प्लिट`,
-    stage_chip_current: "चालू",
-    stage_chip_done: "उत्तीर्ण",
-    stage_chip_locked: "लॉक",
-    stage_chip_funded: "सक्रिय",
+    chart_sub_fmt: (s, n) => `${s} · नोंदवलेले पॉईंट्स: ${n}`,
+    lg_equity: "इक्विटी", lg_target: "टार्गेट", lg_base: "मूळ भांडवल", lg_dd: "मॅक्स DD",
+    tooltip_equity: "इक्विटी", tooltip_pnl: "Net P&L",
+    stage_PHASE1: "Phase 1 इव्हॅल्युएशन", stage_PHASE2: "Phase 2 व्हेरिफिकेशन", stage_FUNDED: "Funded अकाउंट (डेमो)",
+    stage_sub_eval: (pct) => `टार्गेट: +${pct}%`, stage_sub_funded: (s) => `${s}% प्रॉफिट स्प्लिट`,
+    stage_chip_current: "चालू", stage_chip_done: "उत्तीर्ण", stage_chip_locked: "लॉक", stage_chip_funded: "सक्रिय",
     risk_panel_title: "प्रॉफिट टार्गेट आणि ड्रॉडाऊन मीटर्स",
-    status_active: "सक्रिय",
-    status_warning: "सावध (75%+ वापर)",
-    status_breached: "अकाउंट ब्रीच झाले",
-    status_passed: "प्रमोशनसाठी पात्र!",
-    status_wait_days: "टार्गेट पूर्ण — दिवस बाकी",
-    status_funded: "Funded (डेमो)",
-    meter_target_title: (stageName) => `${stageName} टार्गेट प्रगती (Net P&L)`,
-    meter_daily_title: "डेली ड्रॉडाऊन वापर",
-    meter_max_title: "मॅक्स ड्रॉडाऊन वापर",
-    reached_word: "पूर्ण",
-    used_word: "वापर",
-    remaining_word: "शिल्लक",
+    status_active: "सक्रिय", status_warning: "सावध (75%+ वापर)", status_breached: "अकाउंट ब्रीच झाले",
+    status_passed: "प्रमोशनसाठी पात्र!", status_wait_days: "टार्गेट पूर्ण — दिवस बाकी", status_funded: "Funded (डेमो)",
+    meter_target_title: (s) => `${s} टार्गेट प्रगती (Net P&L)`,
+    meter_daily_title: "डेली ड्रॉडाऊन वापर", meter_max_title: "मॅक्स ड्रॉडाऊन वापर",
+    reached_word: "पूर्ण", used_word: "वापर", remaining_word: "शिल्लक",
     funded_box_title: "फंडेड अकाउंट — डेमो पेआउट (सिम्युलेटेड)",
-    funded_split_fmt: (pct) => `${pct}% स्प्लिट`,
-    funded_current_profit: "चालू Net नफा",
-    funded_trader_share: "पात्र डेमो पेआउट हिस्सा",
+    funded_split_fmt: (p) => `${p}% स्प्लिट`,
+    funded_current_profit: "चालू Net नफा", funded_trader_share: "पात्र डेमो पेआउट हिस्सा",
     funded_total_logged: "आतापर्यंत नोंदवलेले डेमो पेआउट्स",
     btn_log_payout: "डेमो पेआउट नोंदवा आणि सर्टिफिकेट घ्या",
     days_tracker_title: "डेली ट्रेडिंग डेज ट्रॅकर",
     days_sub_zero: "0 दिवस आवश्यक — टार्गेट पूर्ण होताच लगेच पात्र.",
-    days_sub_fmt: (done, req) => `${done} / ${req} दिवस पूर्ण`,
+    days_sub_fmt: (d, r) => `${d} / ${r} दिवस पूर्ण`,
     btn_add_demo_day: "+1 डेमो दिवस",
-    days_empty: "अजून कोणताही ट्रेडिंग दिवस नोंदवलेला नाही. एक ऑर्डर टाका किंवा +1 डेमो दिवस दाबा.",
+    days_empty: "अजून कोणताही ट्रेडिंग दिवस नोंदवलेला नाही.",
     day_sim_tag: "डेमो",
-    promote_to_PHASE2: "Phase 2 वर प्रमोट व्हा →",
-    promote_to_FUNDED: "Funded अकाउंटवर प्रमोट व्हा →",
-    lbl_model: "मॉडेल",
-    lbl_stage: "सध्याचा टप्पा",
-    lbl_split: "प्रॉफिट स्प्लिट",
-    lbl_fee: "डेमो रजिस्ट्रेशन फी",
-    model_2step_name: "2-Step चॅलेंज",
-    model_1step_name: "1-Step चॅलेंज",
+    promote_to_PHASE2: "Phase 2 वर प्रमोट व्हा →", promote_to_FUNDED: "Funded अकाउंटवर प्रमोट व्हा →",
+    lbl_model: "मॉडेल", lbl_stage: "सध्याचा टप्पा", lbl_split: "प्रॉफिट स्प्लिट", lbl_fee: "डेमो रजिस्ट्रेशन फी",
+    model_2step_name: "2-Step चॅलेंज", model_1step_name: "1-Step चॅलेंज",
     order_panel_title: "ऑर्डर बॉक्स (डेमो)",
-    sel_empty_hint: "वॉचलिस्ट किंवा Option Chain मधून शेअर / स्ट्राइक निवडा.",
-    type_equity: "इक्विटी (NSE सॅम्पल)",
-    type_option_ce: "CALL ऑप्शन (CE)",
-    type_option_pe: "PUT ऑप्शन (PE)",
-    btn_side_buy: "BUY (खरेदी)",
-    btn_side_sell: "SELL (विक्री)",
-    lbl_order_type: "ऑर्डर प्रकार",
-    opt_market: "Market (चालू भाव)",
-    opt_limit: "Limit (ठराविक भाव)",
+    sel_empty_hint: "वॉचलिस्ट, Futures किंवा Option Chain मधून निवड करा.",
+    type_equity: "इक्विटी (NSE सॅम्पल)", type_option_ce: "CALL ऑप्शन (CE)", type_option_pe: "PUT ऑप्शन (PE)", type_future: "Index Future (डेमो)",
+    btn_side_buy: "BUY (खरेदी)", btn_side_sell: "SELL (विक्री)",
+    lbl_order_type: "ऑर्डर प्रकार", opt_market: "Market (चालू भाव)", opt_limit: "Limit (ठराविक भाव)",
     lbl_product: "प्रॉडक्ट प्रकार",
-    prod_mis_eq: "MIS (इंट्राडे ~5x लिव्हरेज)",
-    prod_cnc_eq: "CNC (डिलिव्हरी 1x कॅश)",
-    prod_mis_opt: "MIS (इंट्राडे ऑप्शन)",
-    prod_nrml_opt: "NRML (पोझिशनल ऑप्शन)",
-    lbl_qty_shares: "प्रमाण (शेअर्स)",
-    lbl_qty_lots: "प्रमाण (लॉट्स)",
-    lbl_limit_price: "Limit किंमत (₹)",
-    lot_qty_hint: (lots, lotSize, total) => `${lots} लॉट × ${lotSize} = ${total} एकूण युनिट्स (डेमो मर्यादा: 20 लॉट)`,
-    eq_qty_hint: (qty) => `${qty} शेअर`,
-    lbl_order_value: "ऑर्डर व्हॅल्यू (Turnover)",
-    lbl_req_margin: "लागणारे अतिरिक्त मार्जिन",
-    lbl_avail_margin_inline: "उपलब्ध मार्जिन",
-    lbl_est_brokerage: "अंदाजे ब्रोकरेज",
-    lbl_est_taxes: "अंदाजे STT + कर + GST",
-    lbl_est_total_charges: "एकूण अंदाजे ऑर्डर चार्जेस",
+    prod_mis_eq: "MIS (इंट्राडे ~5x लिव्हरेज)", prod_cnc_eq: "CNC (डिलिव्हरी 1x कॅश)",
+    prod_mis_opt: "MIS (इंट्राडे ऑप्शन)", prod_nrml_opt: "NRML (पोझिशनल ऑप्शन)",
+    prod_mis_fut: "MIS (इंट्राडे फ्युचर ~6%)", prod_nrml_fut: "NRML (पोझिशनल फ्युचर ~12%)",
+    lbl_qty_shares: "प्रमाण (शेअर्स)", lbl_qty_lots: "प्रमाण (लॉट्स)", lbl_limit_price: "Limit किंमत (₹)",
+    lot_qty_hint: (l, s, tot) => `${l} लॉट × ${s} = ${tot} युनिट्स (मर्यादा: 20 लॉट)`,
+    eq_qty_hint: (q) => `${q} शेअर`,
+    sltp_box_title: "Stop Loss / Target (ऐच्छिक)", lbl_sl_price: "Stop Loss (₹)", lbl_tp_price: "Target / TP (₹)",
+    ph_optional: "ऐच्छिक", sltp_modal_title: "SL / TP अपडेट करा",
+    lbl_order_value: "ऑर्डर व्हॅल्यू (Turnover)", lbl_req_margin: "लागणारे अतिरिक्त मार्जिन", lbl_avail_margin_inline: "उपलब्ध मार्जिन",
+    lbl_est_brokerage: "अंदाजे ब्रोकरेज", lbl_est_taxes: "अंदाजे STT + कर + GST", lbl_est_total_charges: "एकूण अंदाजे ऑर्डर चार्जेस",
     details_charge_breakdown: "चार्जेसचा तपशील पहा",
-    lbl_brokerage: "ब्रोकरेज",
-    lbl_stt: "STT (डेमो अंदाज)",
-    lbl_exch: "एक्सचेंज शुल्क",
-    lbl_sebi: "SEBI फी",
-    lbl_stamp: "स्टॅम्प ड्युटी",
-    lbl_gst: "GST (18%)",
+    lbl_brokerage: "ब्रोकरेज", lbl_stt: "STT (डेमो अंदाज)", lbl_exch: "एक्सचेंज शुल्क", lbl_sebi: "SEBI फी", lbl_stamp: "स्टॅम्प ड्युटी", lbl_gst: "GST (18%)",
     charge_note: "हे फक्त डेमो/अंदाजे दर आहेत; प्रत्यक्ष नियम आणि दर बदलू शकतात.",
-    place_btn_fmt: (side, symbol) => `${side === "BUY" ? "BUY (खरेदी)" : "SELL (विक्री)"} — ${symbol}`,
-    place_btn_idle: "आधी शेअर / स्ट्राइक निवडा",
-    place_btn_breached: "अकाउंट ब्रीच — ऑर्डर बंद",
-    msg_select_first: "कृपया आधी वॉचलिस्ट किंवा Option Chain मधून शेअर / स्ट्राइक निवडा.",
-    msg_breached_block: "अकाउंट ब्रीच झाल्यामुळे नवीन ऑर्डर टाकता येत नाही. पुन्हा तपासण्यासाठी रीसेट करा.",
+    place_btn_fmt: (s, sym) => `${s === "BUY" ? "BUY (खरेदी)" : "SELL (विक्री)"} — ${sym}`,
+    place_btn_idle: "आधी इन्स्ट्रुमेंट निवडा", place_btn_breached: "अकाउंट ब्रीच — ऑर्डर बंद",
+    msg_select_first: "कृपया आधी वॉचलिस्ट, Futures किंवा Option Chain मधून निवड करा.",
+    msg_breached_block: "अकाउंट ब्रीच झाल्यामुळे नवीन ऑर्डर बंद आहेत. रीसेट करून पुन्हा तपासा.",
     msg_invalid_qty: "कृपया वैध प्रमाण (किमान 1) टाका.",
     msg_max_lots: "एका डेमो ऑर्डरमध्ये कमाल 20 लॉट्स टाकता येतात.",
     msg_invalid_limit: "कृपया वैध Limit किंमत टाका.",
-    msg_cnc_short_block: "CNC मध्ये फक्त खरेदी केलेले शेअर्स विकता येतात. शॉर्ट सेलिंगसाठी MIS निवडा.",
-    msg_insufficient_margin: (req, avail) => `अपुरे मार्जिन! आवश्यक: ${req}, उपलब्ध: ${avail}`,
-    msg_order_filled: (side, symbol, qty, price) =>
-      `${side} ऑर्डर पूर्ण: ${symbol} (${qty} @ ₹${price})`,
-    msg_limit_placed: (side, symbol, qty, limit) =>
-      `Limit ऑर्डर पेंडिंग: ${side} ${symbol} (${qty} @ ₹${limit})`,
-    msg_limit_filled_auto: (side, symbol, qty, price) =>
-      `पेंडिंग Limit ऑर्डर ट्रिगर झाली: ${side} ${symbol} (${qty} @ ₹${price})`,
-    msg_pos_closed: (symbol) => `${symbol} पोझिशन बंद झाली.`,
+    msg_invalid_sl_buy: (p) => `BUY ऑर्डरसाठी Stop Loss ₹${p} पेक्षा कमी असावा.`,
+    msg_invalid_sl_sell: (p) => `SELL ऑर्डरसाठी Stop Loss ₹${p} पेक्षा जास्त असावा.`,
+    msg_invalid_tp_buy: (p) => `BUY ऑर्डरसाठी Target ₹${p} पेक्षा जास्त असावा.`,
+    msg_invalid_tp_sell: (p) => `SELL ऑर्डरसाठी Target ₹${p} पेक्षा कमी असावा.`,
+    msg_sltp_updated: (sym) => `${sym} चे SL/TP अपडेट केले.`,
+    msg_sltp_removed: (sym) => `${sym} चे SL/TP काढून टाकले.`,
+    msg_sl_hit: (sym, p) => `Stop Loss ट्रिगर! ${sym} ₹${p} वर बंद झाली.`,
+    msg_tp_hit: (sym, p) => `Target पूर्ण (TP)! ${sym} ₹${p} वर बुक झाली.`,
+    msg_cnc_short_block: "CNC मध्ये फक्त खरेदी केलेले शेअर्स विकता येतात. शॉर्टिंगसाठी MIS निवडा.",
+    msg_insufficient_margin: (r, a) => `अपुरे मार्जिन! आवश्यक: ${r}, उपलब्ध: ${a}`,
+    msg_order_filled: (s, sym, q, p) => `${s} ऑर्डर पूर्ण: ${sym} (${q} @ ₹${p})`,
+    msg_limit_placed: (s, sym, q, l) => `Limit पेंडिंग: ${s} ${sym} (${q} @ ₹${l})`,
+    msg_limit_filled_auto: (s, sym, q, p) => `Limit ट्रिगर: ${s} ${sym} (${q} @ ₹${p})`,
+    msg_pos_closed: (sym) => `${sym} पोझिशन बंद झाली.`,
     msg_all_closed: "सर्व ओपन पोझिशन्स मार्केट भावावर बंद केल्या.",
     msg_pending_cancelled: "पेंडिंग ऑर्डर रद्द केली.",
     msg_reset_done: "डेमो अकाउंट Phase 1 वर नव्याने रीसेट झाले.",
-    msg_shock_applied: (pct) => `मार्केटमध्ये ${pct > 0 ? "+" : ""}${pct}% डेमो शॉक दिला — MTM अपडेट झाले.`,
-    msg_demo_day_added: (dt) => `चाचणीसाठी डेमो ट्रेडिंग दिवस जोडला: ${dt}`,
-    msg_promoted: (nextStage) => `अभिनंदन! तुम्ही ${nextStage} टप्प्यात प्रमोट झालात आणि सर्टिफिकेट तयार झाले.`,
-    msg_payout_need_profit: "डेमो पेआउट नोंदवण्यासाठी अकाउंटमध्ये धन (positive) Net नफा आवश्यक आहे.",
+    msg_shock_applied: (pct) => `मार्केटमध्ये ${pct > 0 ? "+" : ""}${pct}% डेमो शॉक दिला — MTM/SL/TP तपासले.`,
+    msg_demo_day_added: (dt) => `चाचणीसाठी डेमो दिवस जोडला: ${dt}`,
+    msg_promoted: (st) => `अभिनंदन! तुम्ही ${st} टप्प्यात प्रमोट झालात आणि सर्टिफिकेट तयार झाले.`,
+    msg_payout_need_profit: "डेमो पेआउटसाठी अकाउंटमध्ये धन (positive) Net नफा आवश्यक आहे.",
     msg_payout_logged: (amt) => `डेमो पेआउट नोंदवले: ${amt} — सर्टिफिकेट तयार झाले!`,
-    alert_breached_daily: "डेली ड्रॉडाऊन मर्यादा ओलांडली! सर्व ओपन पोझिशन्स आपोआप बंद केल्या गेल्या आणि पेंडिंग ऑर्डर्स रद्द झाल्या.",
-    alert_breached_max: "मॅक्स ड्रॉडाऊन मर्यादा ओलांडली! सर्व ओपन पोझिशन्स आपोआप बंद केल्या गेल्या आणि पेंडिंग ऑर्डर्स रद्द झाल्या.",
-    alert_ready_promote: (cur, next) => `${cur} चे टार्गेट आणि ट्रेडिंग दिवस पूर्ण झाले! आता ${next} वर प्रमोट होऊ शकता.`,
-    alert_wait_days: (cur, left) => `${cur} टार्गेट पूर्ण झाले आहे, पण प्रमोशनसाठी अजून ${left} ट्रेडिंग दिवस बाकी आहेत (+1 डेमो दिवस बटणाने टेस्ट करता येईल).`,
+    alert_breached_daily: "डेली ड्रॉडाऊन मर्यादा ओलांडली! सर्व ओपन पोझिशन्स बंद केल्या व पेंडिंग ऑर्डर्स रद्द झाल्या.",
+    alert_breached_max: "मॅक्स ड्रॉडाऊन मर्यादा ओलांडली! सर्व ओपन पोझिशन्स बंद केल्या व पेंडिंग ऑर्डर्स रद्द झाल्या.",
+    alert_ready_promote: (c, n) => `${c} टार्गेट व दिवस पूर्ण झाले! आता ${n} वर प्रमोट होऊ शकता.`,
+    alert_wait_days: (c, l) => `${c} टार्गेट पूर्ण, पण प्रमोशनसाठी अजून ${l} दिवस बाकी (+1 डेमो दिवस वापरा).`,
+    fut_title: "Index Futures (NIFTY आणि BANKNIFTY)",
+    fut_note: "Near आणि Next Month डेमो कॉन्ट्रॅक्ट्स — ऑर्डर बॉक्समध्ये लोड करण्यासाठी ओळीवर क्लिक करा.",
+    fut_margin_tag: "डेमो मार्जिन: MIS ~6% · NRML ~12%",
+    th_fut_contract: "कॉन्ट्रॅक्ट", th_fut_expiry: "एक्सपायरी", th_fut_spot: "स्पॉट",
+    th_fut_basis: "बेसिस", th_fut_lot: "डेमो लॉट", th_fut_ltp: "Futures LTP (₹)", th_fut_margin: "अंदाजे 1 लॉट (MIS)",
+    exp_near: "जवळची एक्सपायरी (डेमो)", exp_monthly: "मासिक एक्सपायरी (डेमो)", exp_next: "पुढचा महिना (डेमो)",
     watchlist_title: "Nifty 50 वॉचलिस्ट (सॅम्पल ५० शेअर्स)",
     watchlist_note: "डेमो किंमती — ऑर्डर बॉक्समध्ये लोड करण्यासाठी शेअरवर क्लिक करा.",
     search_placeholder: "शेअर शोधा (उदा. RELIANCE, TCS)...",
-    sector_all: "सर्व सेक्टर्स",
-    sector_bank: "बँकिंग आणि फायनान्स",
-    sector_it: "IT आणि टेलिकॉम",
-    sector_auto: "ऑटो",
-    sector_energy: "एनर्जी, इन्फ्रा आणि डिफेन्स",
-    sector_fmcg: "FMCG, फार्मा आणि रिटेल",
-    sector_metals: "धातू, सिमेंट आणि पेंट्स",
-    th_symbol: "शेअर",
-    th_ltp: "भाव (₹)",
-    th_change: "बदल",
+    sector_all: "सर्व सेक्टर्स", sector_bank: "बँकिंग आणि फायनान्स", sector_it: "IT आणि टेलिकॉम",
+    sector_auto: "ऑटो", sector_energy: "एनर्जी, इन्फ्रा आणि डिफेन्स",
+    sector_fmcg: "FMCG, फार्मा आणि रिटेल", sector_metals: "धातू, सिमेंट आणि पेंट्स",
+    th_symbol: "शेअर", th_ltp: "भाव (₹)", th_change: "बदल",
     empty_watchlist: "या शोध/सेक्टरनुसार कोणताही शेअर सापडला नाही.",
-    oc_title: "Option Chain (डेमो)",
-    oc_note: "CE किंवा PE भावावर क्लिक करून ऑर्डर बॉक्समध्ये निवडा.",
-    exp_near: "जवळची एक्सपायरी (डेमो)",
-    exp_monthly: "मासिक एक्सपायरी (डेमो)",
-    oc_spot_label: "सॅम्पल स्पॉट",
-    oc_pcr_label: "PCR (OI)",
-    oc_lot_label: "डेमो लॉट साईज",
-    oc_calls: "CALLS (CE)",
-    oc_strike: "STRIKE",
-    oc_puts: "PUTS (PE)",
-    th_oi: "OI",
-    th_iv: "IV%",
-    th_chg_pct: "बदल%",
-    th_ltp_short: "LTP",
-    tab_positions: "ओपन पोझिशन्स",
-    tab_pending: "पेंडिंग ऑर्डर्स",
-    tab_trades: "ट्रेड हिस्ट्री",
-    tab_charges: "चार्जेस सारांश",
-    btn_close_all: "सर्व पोझिशन्स बंद करा",
-    btn_exit: "बंद करा",
-    btn_cancel: "रद्द करा",
-    th_pos_symbol: "इन्स्ट्रुमेंट",
-    th_pos_prod: "प्रॉडक्ट",
-    th_pos_qty: "Net Qty",
-    th_pos_avg: "सरासरी भाव",
-    th_pos_ltp: "LTP",
-    th_pos_margin: "मार्जिन",
-    th_pos_mtm: "लाइव्ह MTM",
-    th_action: "कृती",
-    th_pend_symbol: "इन्स्ट्रुमेंट",
-    th_pend_side: "बाजू",
-    th_pend_type: "प्रकार",
-    th_pend_prod: "प्रॉडक्ट",
-    th_pend_qty: "Qty",
-    th_pend_limit: "Limit भाव",
-    th_pend_ltp: "सध्याचा LTP",
-    th_pend_margin: "राखीव मार्जिन",
-    th_tr_time: "वेळ",
-    th_tr_symbol: "इन्स्ट्रुमेंट",
-    th_tr_action: "क्लोज बाजू",
-    th_tr_prod: "प्रॉडक्ट",
-    th_tr_qty: "Qty",
-    th_tr_entry: "एंट्री",
-    th_tr_exit: "एक्झिट",
-    th_tr_gross: "Gross P&L",
-    th_tr_chg: "चार्जेस",
-    th_tr_net: "Net P&L",
-    empty_positions: "सध्या कोणतीही ओपन पोझिशन नाही. वरून Buy किंवा Sell ऑर्डर टाका.",
-    empty_pending: "कोणतीही पेंडिंग Limit ऑर्डर नाही.",
-    empty_trades: "अजून कोणताही ट्रेड क्लोज झालेला नाही.",
-    chg_col_component: "चार्जचा प्रकार",
-    chg_col_amount: "अंदाजे रक्कम (₹)",
-    chg_total_label: "एकूण अंदाजे चार्जेस",
-    charges_disclaimer:
-      "टीप: ब्रोकरेज, STT, एक्सचेंज शुल्क, SEBI फी, स्टॅम्प ड्युटी आणि GST हे सर्व आकडे फक्त सिम्युलेशनसाठी अंदाजे आहेत.",
-    cert_modal_title: "ट्रेडर सर्टिफिकेट (डेमो)",
-    cert_modal_sub: "प्रोटोटाइप प्रिव्ह्यू — यावर स्पष्ट DEMO वॉटरमार्क आहे.",
-    cert_name_label: "सर्टिफिकेटवरील ट्रेडरचे नाव",
-    cert_name_placeholder: "तुमचे नाव लिहा...",
-    cert_default_trader: "डेमो ट्रेडर",
-    cert_empty_msg:
-      "अजून कोणतेही सर्टिफिकेट अनलॉक झालेले नाही. Phase 1 किंवा Phase 2 उत्तीर्ण झाल्यावर किंवा Funded पेआउट नोंदवल्यावर सर्टिफिकेट इथे तयार होईल.",
-    btn_download_png: "PNG डाउनलोड करा",
-    btn_print_cert: "प्रिंट करा",
-    btn_clear_certs: "सर्व सर्टिफिकेट्स पुसा",
-    cert_tab_PHASE1_PASS: "Phase 1 पास",
-    cert_tab_PHASE2_PASS: "Phase 2 पास",
-    cert_tab_DEMO_PAYOUT: "डेमो पेआउट",
-    cert_title_PHASE1_PASS: "PHASE 1 उत्तीर्ण प्रमाणपत्र",
-    cert_title_PHASE2_PASS: "PHASE 2 उत्तीर्ण प्रमाणपत्र",
-    cert_title_DEMO_PAYOUT: "डेमो पेआउट प्रमाणपत्र",
+    oc_title: "Option Chain (डेमो)", oc_note: "CE किंवा PE भावावर क्लिक करून ऑर्डर बॉक्समध्ये निवडा.",
+    oc_spot_label: "सॅम्पल स्पॉट", oc_pcr_label: "PCR (OI)", oc_lot_label: "डेमो लॉट साईज",
+    oc_calls: "CALLS (CE)", oc_strike: "STRIKE", oc_puts: "PUTS (PE)",
+    th_oi: "OI", th_iv: "IV%", th_chg_pct: "बदल%", th_ltp_short: "LTP",
+    tab_positions: "ओपन पोझिशन्स", tab_pending: "पेंडिंग ऑर्डर्स", tab_trades: "ट्रेड हिस्ट्री", tab_charges: "चार्जेस सारांश",
+    btn_close_all: "सर्व पोझिशन्स बंद करा", btn_exit: "बंद", btn_cancel: "रद्द",
+    th_pos_symbol: "इन्स्ट्रुमेंट", th_pos_prod: "प्रॉडक्ट", th_pos_qty: "Net Qty", th_pos_avg: "सरासरी भाव",
+    th_pos_ltp: "LTP", th_pos_sltp: "SL / TP", th_pos_margin: "मार्जिन", th_pos_mtm: "लाइव्ह MTM", th_action: "कृती",
+    th_pend_symbol: "इन्स्ट्रुमेंट", th_pend_side: "बाजू", th_pend_prod: "प्रॉडक्ट", th_pend_qty: "Qty",
+    th_pend_limit: "Limit भाव", th_pend_ltp: "सध्याचा LTP", th_pend_margin: "राखीव मार्जिन",
+    th_tr_time: "वेळ", th_tr_symbol: "इन्स्ट्रुमेंट", th_tr_action: "क्लोज बाजू", th_tr_prod: "प्रॉडक्ट",
+    th_tr_qty: "Qty", th_tr_entry: "एंट्री", th_tr_exit: "एक्झिट", th_tr_gross: "Gross P&L", th_tr_chg: "चार्जेस", th_tr_net: "Net P&L",
+    empty_positions: "सध्या कोणतीही ओपन पोझिशन नाही.", empty_pending: "कोणतीही पेंडिंग Limit ऑर्डर नाही.", empty_trades: "अजून कोणताही ट्रेड क्लोज झालेला नाही.",
+    chg_col_component: "चार्जचा प्रकार", chg_col_amount: "अंदाजे रक्कम (₹)", chg_total_label: "एकूण अंदाजे चार्जेस",
+    charges_disclaimer: "टीप: ब्रोकरेज, STT, एक्सचेंज शुल्क, SEBI फी, स्टॅम्प ड्युटी आणि GST हे सर्व आकडे फक्त सिम्युलेशनसाठी अंदाजे आहेत.",
+    cert_modal_title: "ट्रेडर सर्टिफिकेट (डेमो)", cert_modal_sub: "प्रोटोटाइप प्रिव्ह्यू — यावर स्पष्ट DEMO वॉटरमार्क आहे.",
+    cert_name_label: "सर्टिफिकेटवरील ट्रेडरचे नाव", cert_name_placeholder: "तुमचे नाव लिहा...", cert_default_trader: "डेमो ट्रेडर",
+    cert_empty_msg: "अजून कोणतेही सर्टिफिकेट अनलॉक झालेले नाही. Phase 1/2 उत्तीर्ण झाल्यावर किंवा Funded पेआउट नोंदवल्यावर तयार होईल.",
+    btn_download_png: "PNG डाउनलोड करा", btn_print_cert: "प्रिंट करा", btn_clear_certs: "सर्व सर्टिफिकेट्स पुसा",
+    cert_tab_PHASE1_PASS: "Phase 1 पास", cert_tab_PHASE2_PASS: "Phase 2 पास", cert_tab_DEMO_PAYOUT: "डेमो पेआउट",
+    cert_title_PHASE1_PASS: "PHASE 1 उत्तीर्ण प्रमाणपत्र", cert_title_PHASE2_PASS: "PHASE 2 उत्तीर्ण प्रमाणपत्र", cert_title_DEMO_PAYOUT: "डेमो पेआउट प्रमाणपत्र",
     cert_subtitle: "हे प्रमाणित करण्यात येते की",
-    cert_body_pass: (stage, model, capital, pnl, days) =>
-      `${model} (${capital}) मधील ${stage} टप्पा ${days} दिवसांत ${pnl} Net नफ्यासह पूर्ण केला (सिम्युलेशन).`,
-    cert_body_payout: (capital, payout, split, gross) =>
-      `${capital} Funded डेमो अकाउंटवरील ${gross} नफ्यातून ${split}% स्प्लिटनुसार ${payout} डेमो पेआउट नोंदवले.`,
-    cert_label_date: "दिनांक",
-    cert_label_id: "डेमो ID",
-    cert_label_sign: "जारीकर्ता",
-    cert_sign_value: "IndiaProp Sim (Demo Engine)",
-    footer_note:
-      "डेमो प्रोटोटाइप: सर्व किमती, OI, IV, लॉट साईज, चार्जेस आणि सर्टिफिकेट्स फक्त सॉफ्टवेअर डिझाइन चाचणीसाठी काल्पनिक आहेत.",
-    meta_equity: (name) => `${name} · NSE सॅम्पल`,
-    meta_option: (index, expLabel, lot, oi, iv) =>
-      `${index} (${expLabel}) · लॉट: ${lot} · OI: ${oi} · IV: ${iv}%`
+    cert_body_pass: (st, m, cap, pnl, d) => `${m} (${cap}) मधील ${st} टप्पा ${d} दिवसांत ${pnl} Net नफ्यासह पूर्ण केला (सिम्युलेशन).`,
+    cert_body_payout: (cap, pay, sp, g) => `${cap} Funded डेमो अकाउंटवरील ${g} नफ्यातून ${sp}% स्प्लिटनुसार ${pay} डेमो पेआउट नोंदवले.`,
+    cert_label_date: "दिनांक", cert_label_id: "डेमो ID", cert_label_sign: "जारीकर्ता", cert_sign_value: "IndiaProp Sim (Demo Engine)",
+    footer_note: "डेमो सिम्युलेटर: सर्व किंमती, लॉट साईज, OI, IV, चार्जेस आणि सर्टिफिकेट्स केवळ सॉफ्टवेअर डिझाइन चाचणीसाठी काल्पनिक आहेत.",
+    meta_equity: (n) => `${n} · NSE सॅम्पल`,
+    meta_option: (i, e, l, oi, iv) => `${i} (${e}) · लॉट: ${l} · OI: ${oi} · IV: ${iv}%`,
+    meta_future: (i, e, l, sp, oi) => `${i} Future (${e}) · लॉट: ${l} · स्पॉट: ₹${sp} · OI: ${oi}`,
+    meta_sltp_pos: (side, avg, ltp) => `${side} · सरासरी: ₹${avg} · चालू LTP: ₹${ltp}`
   },
   en: {
     page_title: "IndiaProp Sim | Trader Dashboard (Demo)",
-    badge_demo: "Demo / Simulator Only",
-    nav_plans: "Challenge Plans",
+    badge_demo: "Simulated Platform",
+    nav_plans: "Plans",
     nav_dashboard: "Dashboard",
-    default_banner_text:
-      "No saved plan found, so a default ₹5,00,000 (2-Step) demo plan has been loaded.",
+    default_banner_text: "No saved plan found, so a default ₹5,00,000 (2-Step) demo plan has been loaded.",
     default_banner_link: "Choose a Plan →",
     dash_heading: "Trader Dashboard",
-    dash_subheading:
-      "Equity Curve, Phase promotion, trading days tracker, certificates, Order Box & Option Chain",
+    dash_subheading: "Index Futures, Stop Loss / Target (SL/TP), Option Chain, Nifty 50 stocks & Equity Curve",
     btn_edit_plan: "Change Plan",
     btn_reset_account: "Reset Account",
     btn_certificates: "Certificates",
     btn_view_cert: "View Certificate",
+    btn_clear: "Clear",
+    btn_save: "Save",
+    btn_remove_sltp: "Remove SL/TP",
     shock_minus: "Market -2%",
     shock_plus: "Market +2%",
     sim_live: "Demo tick live",
@@ -272,254 +182,143 @@ const DASH_I18N = {
     kpi_charges_label: "Total Est. Charges",
     used_margin_prefix: "Used:",
     chart_title: "Equity Curve",
-    chart_sub_fmt: (stage, pts) => `${stage} · Recorded points: ${pts}`,
-    lg_equity: "Equity",
-    lg_target: "Target",
-    lg_base: "Starting Capital",
-    lg_dd: "Max DD",
-    tooltip_equity: "Equity",
-    tooltip_pnl: "Net P&L",
-    stage_PHASE1: "Phase 1 Evaluation",
-    stage_PHASE2: "Phase 2 Verification",
-    stage_FUNDED: "Funded Account (Demo)",
-    stage_sub_eval: (pct) => `Target: +${pct}%`,
-    stage_sub_funded: (split) => `${split}% Profit Split`,
-    stage_chip_current: "Current",
-    stage_chip_done: "Passed",
-    stage_chip_locked: "Locked",
-    stage_chip_funded: "Active",
+    chart_sub_fmt: (s, n) => `${s} · Recorded points: ${n}`,
+    lg_equity: "Equity", lg_target: "Target", lg_base: "Starting Capital", lg_dd: "Max DD",
+    tooltip_equity: "Equity", tooltip_pnl: "Net P&L",
+    stage_PHASE1: "Phase 1 Evaluation", stage_PHASE2: "Phase 2 Verification", stage_FUNDED: "Funded Account (Demo)",
+    stage_sub_eval: (pct) => `Target: +${pct}%`, stage_sub_funded: (s) => `${s}% Profit Split`,
+    stage_chip_current: "Current", stage_chip_done: "Passed", stage_chip_locked: "Locked", stage_chip_funded: "Active",
     risk_panel_title: "Profit Target & Drawdown Meters",
-    status_active: "Active",
-    status_warning: "Warning (75%+ used)",
-    status_breached: "Account Breached",
-    status_passed: "Eligible for Promotion!",
-    status_wait_days: "Target Hit — Days Left",
-    status_funded: "Funded (Demo)",
-    meter_target_title: (stageName) => `${stageName} Target Progress (Net P&L)`,
-    meter_daily_title: "Daily Drawdown Used",
-    meter_max_title: "Max Drawdown Used",
-    reached_word: "reached",
-    used_word: "used",
-    remaining_word: "remaining",
+    status_active: "Active", status_warning: "Warning (75%+ used)", status_breached: "Account Breached",
+    status_passed: "Eligible for Promotion!", status_wait_days: "Target Hit — Days Left", status_funded: "Funded (Demo)",
+    meter_target_title: (s) => `${s} Target Progress (Net P&L)`,
+    meter_daily_title: "Daily Drawdown Used", meter_max_title: "Max Drawdown Used",
+    reached_word: "reached", used_word: "used", remaining_word: "remaining",
     funded_box_title: "Funded Account — Demo Payout (Simulated)",
-    funded_split_fmt: (pct) => `${pct}% Split`,
-    funded_current_profit: "Current Net Profit",
-    funded_trader_share: "Eligible Demo Payout Share",
+    funded_split_fmt: (p) => `${p}% Split`,
+    funded_current_profit: "Current Net Profit", funded_trader_share: "Eligible Demo Payout Share",
     funded_total_logged: "Total Demo Payouts Logged",
     btn_log_payout: "Log Demo Payout & Get Certificate",
     days_tracker_title: "Daily Trading Days Tracker",
     days_sub_zero: "0 days required — eligible immediately on hitting target.",
-    days_sub_fmt: (done, req) => `${done} / ${req} days completed`,
+    days_sub_fmt: (d, r) => `${d} / ${r} days completed`,
     btn_add_demo_day: "+1 Demo Day",
-    days_empty: "No trading days recorded yet. Place an order or click +1 Demo Day to test.",
+    days_empty: "No trading days recorded yet.",
     day_sim_tag: "Demo",
-    promote_to_PHASE2: "Promote to Phase 2 →",
-    promote_to_FUNDED: "Promote to Funded →",
-    lbl_model: "Model",
-    lbl_stage: "Current Stage",
-    lbl_split: "Profit Split",
-    lbl_fee: "Demo Registration Fee",
-    model_2step_name: "2-Step Challenge",
-    model_1step_name: "1-Step Challenge",
+    promote_to_PHASE2: "Promote to Phase 2 →", promote_to_FUNDED: "Promote to Funded →",
+    lbl_model: "Model", lbl_stage: "Current Stage", lbl_split: "Profit Split", lbl_fee: "Demo Registration Fee",
+    model_2step_name: "2-Step Challenge", model_1step_name: "1-Step Challenge",
     order_panel_title: "Order Box (Demo)",
-    sel_empty_hint: "Select a stock or CE/PE strike from the Watchlist or Option Chain.",
-    type_equity: "Equity (NSE Sample)",
-    type_option_ce: "CALL Option (CE)",
-    type_option_pe: "PUT Option (PE)",
-    btn_side_buy: "BUY",
-    btn_side_sell: "SELL",
-    lbl_order_type: "Order Type",
-    opt_market: "Market",
-    opt_limit: "Limit",
+    sel_empty_hint: "Select from Watchlist, Index Futures, or Option Chain.",
+    type_equity: "Equity (NSE Sample)", type_option_ce: "CALL Option (CE)", type_option_pe: "PUT Option (PE)", type_future: "Index Future (Demo)",
+    btn_side_buy: "BUY", btn_side_sell: "SELL",
+    lbl_order_type: "Order Type", opt_market: "Market", opt_limit: "Limit",
     lbl_product: "Product Type",
-    prod_mis_eq: "MIS (Intraday ~5x Leverage)",
-    prod_cnc_eq: "CNC (Delivery 1x Cash)",
-    prod_mis_opt: "MIS (Intraday Option)",
-    prod_nrml_opt: "NRML (Carry-forward Option)",
-    lbl_qty_shares: "Quantity (Shares)",
-    lbl_qty_lots: "Quantity (Lots)",
-    lbl_limit_price: "Limit Price (₹)",
-    lot_qty_hint: (lots, lotSize, total) => `${lots} lots × ${lotSize} = ${total} units (demo cap: 20 lots)`,
-    eq_qty_hint: (qty) => `${qty} shares`,
-    lbl_order_value: "Order Value (Turnover)",
-    lbl_req_margin: "Additional Margin Required",
-    lbl_avail_margin_inline: "Available Margin",
-    lbl_est_brokerage: "Est. Brokerage",
-    lbl_est_taxes: "Est. STT + Taxes + GST",
-    lbl_est_total_charges: "Total Est. Order Charges",
+    prod_mis_eq: "MIS (Intraday ~5x Leverage)", prod_cnc_eq: "CNC (Delivery 1x Cash)",
+    prod_mis_opt: "MIS (Intraday Option)", prod_nrml_opt: "NRML (Carry-forward Option)",
+    prod_mis_fut: "MIS (Intraday Future ~6%)", prod_nrml_fut: "NRML (Carry-forward Future ~12%)",
+    lbl_qty_shares: "Quantity (Shares)", lbl_qty_lots: "Quantity (Lots)", lbl_limit_price: "Limit Price (₹)",
+    lot_qty_hint: (l, s, tot) => `${l} lots × ${s} = ${tot} units (cap: 20 lots)`,
+    eq_qty_hint: (q) => `${q} shares`,
+    sltp_box_title: "Stop Loss / Target (Optional)", lbl_sl_price: "Stop Loss (₹)", lbl_tp_price: "Target / TP (₹)",
+    ph_optional: "Optional", sltp_modal_title: "Update SL / TP",
+    lbl_order_value: "Order Value (Turnover)", lbl_req_margin: "Additional Margin Required", lbl_avail_margin_inline: "Available Margin",
+    lbl_est_brokerage: "Est. Brokerage", lbl_est_taxes: "Est. STT + Taxes + GST", lbl_est_total_charges: "Total Est. Order Charges",
     details_charge_breakdown: "View charge breakdown",
-    lbl_brokerage: "Brokerage",
-    lbl_stt: "STT (Demo Est.)",
-    lbl_exch: "Exchange Txn Fee",
-    lbl_sebi: "SEBI Fee",
-    lbl_stamp: "Stamp Duty",
-    lbl_gst: "GST (18%)",
+    lbl_brokerage: "Brokerage", lbl_stt: "STT (Demo Est.)", lbl_exch: "Exchange Txn Fee", lbl_sebi: "SEBI Fee", lbl_stamp: "Stamp Duty", lbl_gst: "GST (18%)",
     charge_note: "These are approximate demo rates; actual statutory and broker fees may vary.",
-    place_btn_fmt: (side, symbol) => `${side} — ${symbol}`,
-    place_btn_idle: "Select a Stock / Strike First",
-    place_btn_breached: "Account Breached — Orders Locked",
-    msg_select_first: "Please select a stock or CE/PE strike first.",
-    msg_breached_block: "New orders are locked after account breach. Reset demo account to test again.",
+    place_btn_fmt: (s, sym) => `${s} — ${sym}`,
+    place_btn_idle: "Select an Instrument First", place_btn_breached: "Account Breached — Orders Locked",
+    msg_select_first: "Please select from Watchlist, Futures, or Option Chain first.",
+    msg_breached_block: "New orders are locked after breach. Reset account to test again.",
     msg_invalid_qty: "Please enter a valid quantity (min 1).",
-    msg_max_lots: "Demo freeze limit: maximum 20 lots per option order.",
+    msg_max_lots: "Demo freeze limit: max 20 lots per order.",
     msg_invalid_limit: "Please enter a valid Limit price.",
-    msg_cnc_short_block: "CNC sells only existing long holdings. Switch to MIS for intraday shorting.",
-    msg_insufficient_margin: (req, avail) => `Insufficient margin! Required: ${req}, Available: ${avail}`,
-    msg_order_filled: (side, symbol, qty, price) =>
-      `${side} filled: ${symbol} (${qty} @ ₹${price})`,
-    msg_limit_placed: (side, symbol, qty, limit) =>
-      `Limit order pending: ${side} ${symbol} (${qty} @ ₹${limit})`,
-    msg_limit_filled_auto: (side, symbol, qty, price) =>
-      `Pending Limit filled: ${side} ${symbol} (${qty} @ ₹${price})`,
-    msg_pos_closed: (symbol) => `Closed position in ${symbol}.`,
-    msg_all_closed: "All open positions were closed at market price.",
+    msg_invalid_sl_buy: (p) => `For BUY, Stop Loss must be below ₹${p}.`,
+    msg_invalid_sl_sell: (p) => `For SELL, Stop Loss must be above ₹${p}.`,
+    msg_invalid_tp_buy: (p) => `For BUY, Target must be above ₹${p}.`,
+    msg_invalid_tp_sell: (p) => `For SELL, Target must be below ₹${p}.`,
+    msg_sltp_updated: (sym) => `Updated SL/TP for ${sym}.`,
+    msg_sltp_removed: (sym) => `Removed SL/TP for ${sym}.`,
+    msg_sl_hit: (sym, p) => `Stop Loss triggered! Closed ${sym} @ ₹${p}.`,
+    msg_tp_hit: (sym, p) => `Target hit (TP)! Closed ${sym} @ ₹${p}.`,
+    msg_cnc_short_block: "CNC sells only existing long holdings. Switch to MIS for shorting.",
+    msg_insufficient_margin: (r, a) => `Insufficient margin! Required: ${r}, Available: ${a}`,
+    msg_order_filled: (s, sym, q, p) => `${s} filled: ${sym} (${q} @ ₹${p})`,
+    msg_limit_placed: (s, sym, q, l) => `Limit pending: ${s} ${sym} (${q} @ ₹${l})`,
+    msg_limit_filled_auto: (s, sym, q, p) => `Limit triggered: ${s} ${sym} (${q} @ ₹${p})`,
+    msg_pos_closed: (sym) => `Closed position in ${sym}.`,
+    msg_all_closed: "All open positions closed at market price.",
     msg_pending_cancelled: "Pending order cancelled.",
     msg_reset_done: "Demo account reset to Phase 1.",
-    msg_shock_applied: (pct) => `Applied ${pct > 0 ? "+" : ""}${pct}% demo market shock — MTM updated.`,
+    msg_shock_applied: (pct) => `Applied ${pct > 0 ? "+" : ""}${pct}% demo shock — MTM/SL/TP checked.`,
     msg_demo_day_added: (dt) => `Added simulated trading day: ${dt}`,
-    msg_promoted: (nextStage) => `Congratulations! Promoted to ${nextStage} and certificate generated.`,
-    msg_payout_need_profit: "You need positive Net profit to log a demo payout.",
+    msg_promoted: (st) => `Congratulations! Promoted to ${st} and certificate generated.`,
+    msg_payout_need_profit: "Positive Net profit is required to log a demo payout.",
     msg_payout_logged: (amt) => `Demo payout logged: ${amt} — certificate generated!`,
-    alert_breached_daily: "Daily Drawdown limit breached! All open positions were auto-closed and pending orders cancelled.",
-    alert_breached_max: "Max Drawdown limit breached! All open positions were auto-closed and pending orders cancelled.",
-    alert_ready_promote: (cur, next) => `${cur} target and minimum trading days met! You can promote to ${next}.`,
-    alert_wait_days: (cur, left) => `${cur} target reached, but ${left} more trading day(s) required (use +1 Demo Day to test).`,
+    alert_breached_daily: "Daily Drawdown limit breached! Open positions auto-closed and pending orders cancelled.",
+    alert_breached_max: "Max Drawdown limit breached! Open positions auto-closed and pending orders cancelled.",
+    alert_ready_promote: (c, n) => `${c} target and days met! You can promote to ${n}.`,
+    alert_wait_days: (c, l) => `${c} target hit, ${l} more trading day(s) required (use +1 Demo Day).`,
+    fut_title: "Index Futures (NIFTY & BANKNIFTY)",
+    fut_note: "Near and Next Month demo contracts — click any row to load into the Order Box.",
+    fut_margin_tag: "Demo margin: MIS ~6% · NRML ~12%",
+    th_fut_contract: "Contract", th_fut_expiry: "Expiry", th_fut_spot: "Spot",
+    th_fut_basis: "Basis", th_fut_lot: "Demo Lot", th_fut_ltp: "Futures LTP (₹)", th_fut_margin: "Est. 1 Lot (MIS)",
+    exp_near: "Nearest Expiry (Demo)", exp_monthly: "Monthly Expiry (Demo)", exp_next: "Next Month (Demo)",
     watchlist_title: "Nifty 50 Watchlist (50 Sample Stocks)",
-    watchlist_note: "Demo prices — click any stock to load it into the Order Box.",
+    watchlist_note: "Demo prices — click any stock to load into the Order Box.",
     search_placeholder: "Search stock (e.g., RELIANCE, TCS)...",
-    sector_all: "All Sectors",
-    sector_bank: "Banking & Finance",
-    sector_it: "IT & Telecom",
-    sector_auto: "Auto",
-    sector_energy: "Energy, Infra & Defence",
-    sector_fmcg: "FMCG, Pharma & Retail",
-    sector_metals: "Metals, Cement & Paints",
-    th_symbol: "Stock",
-    th_ltp: "LTP (₹)",
-    th_change: "Change",
+    sector_all: "All Sectors", sector_bank: "Banking & Finance", sector_it: "IT & Telecom",
+    sector_auto: "Auto", sector_energy: "Energy, Infra & Defence",
+    sector_fmcg: "FMCG, Pharma & Retail", sector_metals: "Metals, Cement & Paints",
+    th_symbol: "Stock", th_ltp: "LTP (₹)", th_change: "Change",
     empty_watchlist: "No stocks match your search or sector filter.",
-    oc_title: "Option Chain (Demo)",
-    oc_note: "Click any CE or PE LTP to load it into the Order Box.",
-    exp_near: "Nearest Expiry (Demo)",
-    exp_monthly: "Monthly Expiry (Demo)",
-    oc_spot_label: "Sample Spot",
-    oc_pcr_label: "PCR (OI)",
-    oc_lot_label: "Demo Lot Size",
-    oc_calls: "CALLS (CE)",
-    oc_strike: "STRIKE",
-    oc_puts: "PUTS (PE)",
-    th_oi: "OI",
-    th_iv: "IV%",
-    th_chg_pct: "Chg%",
-    th_ltp_short: "LTP",
-    tab_positions: "Open Positions",
-    tab_pending: "Pending Orders",
-    tab_trades: "Trade History",
-    tab_charges: "Charges Summary",
-    btn_close_all: "Close All Positions",
-    btn_exit: "Exit",
-    btn_cancel: "Cancel",
-    th_pos_symbol: "Instrument",
-    th_pos_prod: "Product",
-    th_pos_qty: "Net Qty",
-    th_pos_avg: "Avg Price",
-    th_pos_ltp: "LTP",
-    th_pos_margin: "Margin",
-    th_pos_mtm: "Live MTM",
-    th_action: "Action",
-    th_pend_symbol: "Instrument",
-    th_pend_side: "Side",
-    th_pend_type: "Type",
-    th_pend_prod: "Product",
-    th_pend_qty: "Qty",
-    th_pend_limit: "Limit Price",
-    th_pend_ltp: "Current LTP",
-    th_pend_margin: "Blocked Margin",
-    th_tr_time: "Time",
-    th_tr_symbol: "Instrument",
-    th_tr_action: "Close Side",
-    th_tr_prod: "Product",
-    th_tr_qty: "Qty",
-    th_tr_entry: "Entry",
-    th_tr_exit: "Exit",
-    th_tr_gross: "Gross P&L",
-    th_tr_chg: "Charges",
-    th_tr_net: "Net P&L",
-    empty_positions: "No open positions right now. Place a Buy or Sell order above.",
-    empty_pending: "No pending Limit orders.",
-    empty_trades: "No closed trades yet.",
-    chg_col_component: "Charge Component",
-    chg_col_amount: "Est. Amount (₹)",
-    chg_total_label: "Total Est. Charges",
-    charges_disclaimer:
-      "Note: Brokerage, STT, exchange fees, SEBI fee, stamp duty, and GST are approximate demo figures for simulation.",
-    cert_modal_title: "Trader Certificate (Demo)",
-    cert_modal_sub: "Prototype preview — clearly stamped as DEMO / SIMULATOR.",
-    cert_name_label: "Trader Name on Certificate",
-    cert_name_placeholder: "Enter your name...",
-    cert_default_trader: "Demo Trader",
-    cert_empty_msg:
-      "No certificates unlocked yet. Pass Phase 1 or Phase 2, or log a Funded demo payout to generate one.",
-    btn_download_png: "Download PNG",
-    btn_print_cert: "Print",
-    btn_clear_certs: "Clear All Certificates",
-    cert_tab_PHASE1_PASS: "Phase 1 Passed",
-    cert_tab_PHASE2_PASS: "Phase 2 Passed",
-    cert_tab_DEMO_PAYOUT: "Demo Payout",
-    cert_title_PHASE1_PASS: "PHASE 1 PASSED CERTIFICATE",
-    cert_title_PHASE2_PASS: "PHASE 2 PASSED CERTIFICATE",
-    cert_title_DEMO_PAYOUT: "DEMO PAYOUT CERTIFICATE",
+    oc_title: "Option Chain (Demo)", oc_note: "Click any CE or PE LTP to load into the Order Box.",
+    oc_spot_label: "Sample Spot", oc_pcr_label: "PCR (OI)", oc_lot_label: "Demo Lot Size",
+    oc_calls: "CALLS (CE)", oc_strike: "STRIKE", oc_puts: "PUTS (PE)",
+    th_oi: "OI", th_iv: "IV%", th_chg_pct: "Chg%", th_ltp_short: "LTP",
+    tab_positions: "Open Positions", tab_pending: "Pending Orders", tab_trades: "Trade History", tab_charges: "Charges Summary",
+    btn_close_all: "Close All Positions", btn_exit: "Exit", btn_cancel: "Cancel",
+    th_pos_symbol: "Instrument", th_pos_prod: "Product", th_pos_qty: "Net Qty", th_pos_avg: "Avg Price",
+    th_pos_ltp: "LTP", th_pos_sltp: "SL / TP", th_pos_margin: "Margin", th_pos_mtm: "Live MTM", th_action: "Action",
+    th_pend_symbol: "Instrument", th_pend_side: "Side", th_pend_prod: "Product", th_pend_qty: "Qty",
+    th_pend_limit: "Limit Price", th_pend_ltp: "Current LTP", th_pend_margin: "Blocked Margin",
+    th_tr_time: "Time", th_tr_symbol: "Instrument", th_tr_action: "Close Side", th_tr_prod: "Product",
+    th_tr_qty: "Qty", th_tr_entry: "Entry", th_tr_exit: "Exit", th_tr_gross: "Gross P&L", th_tr_chg: "Charges", th_tr_net: "Net P&L",
+    empty_positions: "No open positions right now.", empty_pending: "No pending Limit orders.", empty_trades: "No closed trades yet.",
+    chg_col_component: "Charge Component", chg_col_amount: "Est. Amount (₹)", chg_total_label: "Total Est. Charges",
+    charges_disclaimer: "Note: Brokerage, STT, exchange fees, SEBI fee, stamp duty, and GST are approximate demo figures.",
+    cert_modal_title: "Trader Certificate (Demo)", cert_modal_sub: "Prototype preview — clearly stamped as DEMO / SIMULATOR.",
+    cert_name_label: "Trader Name on Certificate", cert_name_placeholder: "Enter your name...", cert_default_trader: "Demo Trader",
+    cert_empty_msg: "No certificates unlocked yet. Pass Phase 1/2 or log a Funded demo payout to generate one.",
+    btn_download_png: "Download PNG", btn_print_cert: "Print", btn_clear_certs: "Clear All Certificates",
+    cert_tab_PHASE1_PASS: "Phase 1 Passed", cert_tab_PHASE2_PASS: "Phase 2 Passed", cert_tab_DEMO_PAYOUT: "Demo Payout",
+    cert_title_PHASE1_PASS: "PHASE 1 PASSED CERTIFICATE", cert_title_PHASE2_PASS: "PHASE 2 PASSED CERTIFICATE", cert_title_DEMO_PAYOUT: "DEMO PAYOUT CERTIFICATE",
     cert_subtitle: "This is to proudly certify that",
-    cert_body_pass: (stage, model, capital, pnl, days) =>
-      `Completed ${stage} in the ${model} (${capital}) with ${pnl} Net Profit across ${days} day(s) (Simulation).`,
-    cert_body_payout: (capital, payout, split, gross) =>
-      `Logged a ${payout} demo payout (${split}% split of ${gross} profit) on a ${capital} Funded demo account.`,
-    cert_label_date: "Date",
-    cert_label_id: "Demo ID",
-    cert_label_sign: "Issued By",
-    cert_sign_value: "IndiaProp Sim (Demo Engine)",
-    footer_note:
-      "Demo prototype: All prices, OI, IV, lot sizes, charges, and certificates are fictional placeholders for software design testing.",
-    meta_equity: (name) => `${name} · NSE Sample`,
-    meta_option: (index, expLabel, lot, oi, iv) =>
-      `${index} (${expLabel}) · Lot: ${lot} · OI: ${oi} · IV: ${iv}%`
+    cert_body_pass: (st, m, cap, pnl, d) => `Completed ${st} in the ${m} (${cap}) with ${pnl} Net Profit across ${d} day(s) (Simulation).`,
+    cert_body_payout: (cap, pay, sp, g) => `Logged a ${pay} demo payout (${sp}% split of ${g} profit) on a ${cap} Funded demo account.`,
+    cert_label_date: "Date", cert_label_id: "Demo ID", cert_label_sign: "Issued By", cert_sign_value: "IndiaProp Sim (Demo Engine)",
+    footer_note: "Demo simulator: All prices, lot sizes, OI, IV, charges, and certificates are fictional placeholders for software design testing.",
+    meta_equity: (n) => `${n} · NSE Sample`,
+    meta_option: (i, e, l, oi, iv) => `${i} (${e}) · Lot: ${l} · OI: ${oi} · IV: ${iv}%`,
+    meta_future: (i, e, l, sp, oi) => `${i} Future (${e}) · Lot: ${l} · Spot: ₹${sp} · OI: ${oi}`,
+    meta_sltp_pos: (side, avg, ltp) => `${side} · Avg: ₹${avg} · Live LTP: ₹${ltp}`
   }
 };
 
-// =======================================================
-// २. डेमो कॉन्फिगरेशन
-// =======================================================
 const DEFAULT_PLAN = {
-  modelKey: "2step",
-  modelNameKey: "model_2step_name",
-  capital: 500000,
-  phase1TargetAmt: 40000,
-  phase1Pct: 8,
-  phase2TargetAmt: 25000,
-  phase2Pct: 5,
-  dailyDdAmt: 20000,
-  dailyDdPct: 4,
-  maxDdAmt: 40000,
-  maxDdPct: 8,
-  minDays: 5,
-  profitSplit: 80,
-  totalFee: 3999,
-  savedAt: null
+  modelKey: "2step", modelNameKey: "model_2step_name",
+  capital: 500000, phase1TargetAmt: 40000, phase1Pct: 8, phase2TargetAmt: 25000, phase2Pct: 5,
+  dailyDdAmt: 20000, dailyDdPct: 4, maxDdAmt: 40000, maxDdPct: 8, minDays: 5, profitSplit: 80, totalFee: 3999, savedAt: null
 };
 
 const CHARGE_RATES = {
-  equityCncBrokerageFlat: 0,
-  equityMisBrokerageFlat: 20,
-  optionBrokerageFlat: 20,
-  sttEquityCncBoth: 0.001,
-  sttEquityMisSell: 0.00025,
-  sttOptionSell: 0.001,
-  exchEquity: 0.0000297,
-  exchOption: 0.00035,
+  equityCncBrokerageFlat: 0, equityMisBrokerageFlat: 20, optionBrokerageFlat: 20, futureBrokerageFlat: 20,
+  sttEquityCncBoth: 0.001, sttEquityMisSell: 0.00025, sttOptionSell: 0.001, sttFutureSell: 0.0002,
+  exchEquity: 0.0000297, exchOption: 0.00035, exchFuture: 0.0000173,
   sebiTurnover: 0.000001,
-  stampEquityCncBuy: 0.00015,
-  stampEquityMisBuy: 0.00003,
-  stampOptionBuy: 0.00003,
+  stampEquityCncBuy: 0.00015, stampEquityMisBuy: 0.00003, stampOptionBuy: 0.00003, stampFutureBuy: 0.00002,
   gstRate: 0.18
 };
 
@@ -527,8 +326,10 @@ const MAX_DEMO_LOTS_PER_ORDER = 20;
 const EQUITY_MIS_LEVERAGE = 5;
 const OPTION_SELL_MARGIN_PCT_NRML = 0.06;
 const OPTION_SELL_MARGIN_PCT_MIS = 0.035;
+const FUTURE_MARGIN_PCT_NRML = 0.12;
+const FUTURE_MARGIN_PCT_MIS = 0.06;
 const MAX_EQUITY_POINTS = 100;
-const STORAGE_KEY_TRADING = "indiaPropTradingState_v4";
+const STORAGE_KEY_TRADING = "indiaPropTradingState_v5";
 
 const SAMPLE_STOCKS_BASE = [
   { symbol: "RELIANCE", name: "Reliance Industries", sector: "energy", base: 1295 },
@@ -584,29 +385,24 @@ const SAMPLE_STOCKS_BASE = [
 ];
 
 const INDEX_CONFIG = {
-  NIFTY: {
-    baseSpot: 24000,
-    spot: 24000,
-    step: 50,
-    demoLotSize: 75,
-    baseAtmPremium: 145,
-    baseIV: 13.5,
-    baseOI: 1650000
-  },
-  BANKNIFTY: {
-    baseSpot: 52000,
-    spot: 52000,
-    step: 100,
-    demoLotSize: 30,
-    baseAtmPremium: 360,
-    baseIV: 15.8,
-    baseOI: 920000
-  }
+  NIFTY: { baseSpot: 24000, spot: 24000, step: 50, demoLotSize: 75, baseAtmPremium: 145, baseIV: 13.5, baseOI: 1650000 },
+  BANKNIFTY: { baseSpot: 52000, spot: 52000, step: 100, demoLotSize: 30, baseAtmPremium: 360, baseIV: 15.8, baseOI: 920000 }
 };
 
-// =======================================================
-// ३. स्टेट आणि मार्केट डेटा इनिशियलायझेशन
-// =======================================================
+function initFutures() {
+  const specs = [
+    { id: "NIFTY_NEAR", index: "NIFTY", expiry: "near", label: "NIFTY FUT (Near)", basisPct: 0.0028, oi: 11800000 },
+    { id: "NIFTY_NEXT", index: "NIFTY", expiry: "next", label: "NIFTY FUT (Next)", basisPct: 0.0065, oi: 2950000 },
+    { id: "BANKNIFTY_NEAR", index: "BANKNIFTY", expiry: "near", label: "BANKNIFTY FUT (Near)", basisPct: 0.0032, oi: 2850000 },
+    { id: "BANKNIFTY_NEXT", index: "BANKNIFTY", expiry: "next", label: "BANKNIFTY FUT (Next)", basisPct: 0.0072, oi: 840000 }
+  ];
+  return specs.map((sp) => {
+    const cfg = INDEX_CONFIG[sp.index];
+    const base = Number((cfg.baseSpot * (1 + sp.basisPct)).toFixed(2));
+    return { ...sp, baseBasisPct: sp.basisPct, prevClose: base, ltp: base };
+  });
+}
+
 function loadSavedPlan() {
   try {
     const raw = localStorage.getItem("indiaPropSelectedPlan");
@@ -621,58 +417,39 @@ function loadSavedPlan() {
   }
 }
 
-function getPlanSignature(p) {
-  return `${p.capital}_${p.modelKey}_${p.savedAt || "default"}`;
-}
+function getPlanSignature(p) { return `${p.capital}_${p.modelKey}_${p.savedAt || "default"}`; }
 
 function getTodayISO() {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  const d = String(now.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
+  const n = new Date();
+  return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
 }
 
 function nowTimeShort() {
-  return new Date().toLocaleTimeString("en-IN", {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false
-  });
+  return new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
 }
 
 function initStocks() {
   return SAMPLE_STOCKS_BASE.map((s, idx) => {
-    const seedDrift = ((idx % 7) - 3) * 0.004;
-    const ltp = Number((s.base * (1 + seedDrift)).toFixed(2));
-    return { symbol: s.symbol, name: s.name, sector: s.sector, prevClose: s.base, ltp };
+    const seed = ((idx % 7) - 3) * 0.004;
+    return { symbol: s.symbol, name: s.name, sector: s.sector, prevClose: s.base, ltp: Number((s.base * (1 + seed)).toFixed(2)) };
   });
 }
 
 function buildOptionBook(indexKey, expiryKey) {
   const cfg = INDEX_CONFIG[indexKey];
   const expMult = expiryKey === "monthly" ? 1.4 : 1.0;
-  const atmStrike = Math.round(cfg.baseSpot / cfg.step) * cfg.step;
+  const atm = Math.round(cfg.baseSpot / cfg.step) * cfg.step;
   const rows = [];
-
   for (let i = -8; i <= 8; i++) {
-    const strike = atmStrike + i * cfg.step;
+    const strike = atm + i * cfg.step;
     const dist = Math.abs(i);
     const timeVal = Math.max(8, cfg.baseAtmPremium * Math.exp(-dist / 4.0)) * expMult;
-    const ceIntrinsic = Math.max(0, cfg.spot - strike);
-    const peIntrinsic = Math.max(0, strike - cfg.spot);
-    const ceBase = Number((ceIntrinsic + timeVal).toFixed(2));
-    const peBase = Number((peIntrinsic + timeVal).toFixed(2));
-    const ceOi = Math.round(cfg.baseOI * Math.exp(-dist / 3.4) * (strike >= cfg.spot ? 1.25 : 0.72));
-    const peOi = Math.round(cfg.baseOI * Math.exp(-dist / 3.4) * (strike <= cfg.spot ? 1.28 : 0.74));
-    const iv = Number((cfg.baseIV + dist * 0.4 * (i < 0 ? 1.15 : 1)).toFixed(1));
-
+    const ceBase = Number((Math.max(0, cfg.spot - strike) + timeVal).toFixed(2));
+    const peBase = Number((Math.max(0, strike - cfg.spot) + timeVal).toFixed(2));
     rows.push({
-      strike,
-      isAtm: strike === atmStrike,
-      ce: { baseLtp: ceBase, ltp: ceBase, oi: ceOi, iv, timeVal },
-      pe: { baseLtp: peBase, ltp: peBase, oi: peOi, iv, timeVal }
+      strike, isAtm: strike === atm,
+      ce: { baseLtp: ceBase, ltp: ceBase, oi: Math.round(cfg.baseOI * Math.exp(-dist / 3.4) * (strike >= cfg.spot ? 1.25 : 0.72)), iv: Number((cfg.baseIV + dist * 0.4 * (i < 0 ? 1.15 : 1)).toFixed(1)), timeVal },
+      pe: { baseLtp: peBase, ltp: peBase, oi: Math.round(cfg.baseOI * Math.exp(-dist / 3.4) * (strike <= cfg.spot ? 1.28 : 0.74)), iv: Number((cfg.baseIV + dist * 0.4 * (i < 0 ? 1.15 : 1)).toFixed(1)), timeVal }
     });
   }
   return rows;
@@ -687,21 +464,15 @@ function initAllOptionBooks() {
   };
 }
 
-function emptyChargeTotals() {
-  return { brokerage: 0, stt: 0, exch: 0, sebi: 0, stamp: 0, gst: 0, total: 0 };
-}
-
-function freshEquityHistory(capital) {
-  return [{ t: nowTimeShort(), equity: capital, pnl: 0 }];
-}
+function emptyChargeTotals() { return { brokerage: 0, stt: 0, exch: 0, sebi: 0, stamp: 0, gst: 0, total: 0 }; }
+function freshEquityHistory(capital) { return [{ t: nowTimeShort(), equity: capital, pnl: 0 }]; }
 
 function loadTradingState(sig) {
   try {
     const raw = localStorage.getItem(STORAGE_KEY_TRADING);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    if (!parsed || parsed.planSignature !== sig) return null;
-    return parsed;
+    return parsed && parsed.planSignature === sig ? parsed : null;
   } catch {
     return null;
   }
@@ -719,6 +490,7 @@ const state = {
   planSignature: planSig,
   stage: savedTrading && savedTrading.stage ? savedTrading.stage : "PHASE1",
   stocks: initStocks(),
+  futures: initFutures(),
   optionBooks: initAllOptionBooks(),
   searchQuery: "",
   sectorFilter: "all",
@@ -738,14 +510,12 @@ const state = {
   breached: savedTrading ? Boolean(savedTrading.breached) : false,
   breachReason: savedTrading ? savedTrading.breachReason || null : null,
   tradingDays: savedTrading && Array.isArray(savedTrading.tradingDays) ? savedTrading.tradingDays : [],
-  equityHistory:
-    savedTrading && Array.isArray(savedTrading.equityHistory) && savedTrading.equityHistory.length > 0
-      ? savedTrading.equityHistory
-      : freshEquityHistory(loaded.plan.capital),
+  equityHistory: savedTrading && Array.isArray(savedTrading.equityHistory) && savedTrading.equityHistory.length > 0 ? savedTrading.equityHistory : freshEquityHistory(loaded.plan.capital),
   certificates: savedTrading && Array.isArray(savedTrading.certificates) ? savedTrading.certificates : [],
   demoPayouts: savedTrading && Array.isArray(savedTrading.demoPayouts) ? savedTrading.demoPayouts : [],
   traderName: savedTrading && typeof savedTrading.traderName === "string" ? savedTrading.traderName : "",
   activeCertIndex: 0,
+  editingPosRef: null,
   chartCoords: [],
   feedback: { type: "", textFn: null },
   simRunning: true,
@@ -753,187 +523,86 @@ const state = {
 };
 
 function persistTradingState() {
-  const payload = {
-    planSignature: state.planSignature,
-    stage: state.stage,
-    positions: state.positions,
-    pendingOrders: state.pendingOrders,
-    closedTrades: state.closedTrades,
-    realizedGrossPnl: state.realizedGrossPnl,
-    chargeTotals: state.chargeTotals,
-    breached: state.breached,
-    breachReason: state.breachReason,
-    tradingDays: state.tradingDays,
-    equityHistory: state.equityHistory,
-    certificates: state.certificates,
-    demoPayouts: state.demoPayouts,
-    traderName: state.traderName
-  };
   try {
-    localStorage.setItem(STORAGE_KEY_TRADING, JSON.stringify(payload));
-  } catch {
-    // स्टोरेज भरले असल्यास दुर्लक्ष करा
-  }
+    localStorage.setItem(STORAGE_KEY_TRADING, JSON.stringify({
+      planSignature: state.planSignature, stage: state.stage, positions: state.positions,
+      pendingOrders: state.pendingOrders, closedTrades: state.closedTrades,
+      realizedGrossPnl: state.realizedGrossPnl, chargeTotals: state.chargeTotals,
+      breached: state.breached, breachReason: state.breachReason, tradingDays: state.tradingDays,
+      equityHistory: state.equityHistory, certificates: state.certificates,
+      demoPayouts: state.demoPayouts, traderName: state.traderName
+    }));
+  } catch { /* ignore quota error */ }
 }
 
-// =======================================================
-// ४. फॉर्मॅटिंग आणि स्टेज नियम हेल्पर्स
-// =======================================================
-function t() {
-  return DASH_I18N[state.lang];
+function t() { return DASH_I18N[state.lang]; }
+function round2(n) { return Number(Number(n).toFixed(2)); }
+function formatINR(a, withSign = false, dec = 0) {
+  const abs = Math.abs(a).toLocaleString("en-IN", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  return a < 0 ? `-₹${abs}` : withSign && a > 0 ? `+₹${abs}` : `₹${abs}`;
 }
-
-function round2(n) {
-  return Number(Number(n).toFixed(2));
+function formatCompactINR(a) {
+  const abs = Math.abs(a), s = a < 0 ? "-" : "";
+  if (abs >= 100000) return `${s}₹${(abs / 100000).toFixed(2)}L`;
+  if (abs >= 1000) return `${s}₹${(abs / 1000).toFixed(1)}K`;
+  return `${s}₹${Math.round(abs)}`;
 }
-
-function formatINR(amount, withSign = false, decimals = 0) {
-  const abs = Math.abs(amount).toLocaleString("en-IN", {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals
-  });
-  if (amount < 0) return `-₹${abs}`;
-  if (withSign && amount > 0) return `+₹${abs}`;
-  return `₹${abs}`;
-}
-
-function formatCompactINR(amount) {
-  const abs = Math.abs(amount);
-  const sign = amount < 0 ? "-" : "";
-  if (abs >= 100000) return `${sign}₹${(abs / 100000).toFixed(2)}L`;
-  if (abs >= 1000) return `${sign}₹${(abs / 1000).toFixed(1)}K`;
-  return `${sign}₹${Math.round(abs)}`;
-}
-
-function formatPrice(val) {
-  return Number(val).toLocaleString("en-IN", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
-}
-
-function formatCompactOI(val) {
-  if (val >= 100000) return (val / 100000).toFixed(2) + "L";
-  if (val >= 1000) return (val / 1000).toFixed(1) + "K";
-  return String(val);
-}
-
-function formatSignedPct(val) {
-  return `${val > 0 ? "+" : ""}${val.toFixed(2)}%`;
-}
+function formatPrice(v) { return Number(v).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function formatCompactOI(v) { return v >= 100000 ? `${(v / 100000).toFixed(2)}L` : v >= 1000 ? `${(v / 1000).toFixed(1)}K` : String(v); }
+function formatSignedPct(v) { return `${v > 0 ? "+" : ""}${v.toFixed(2)}%`; }
 
 function getStageRules() {
   const p = state.plan;
-  if (state.stage === "PHASE1") {
-    return {
-      stageKey: "PHASE1",
-      targetAmt: p.phase1TargetAmt,
-      targetPct: p.phase1Pct,
-      dailyDdAmt: p.dailyDdAmt,
-      maxDdAmt: p.maxDdAmt,
-      minDays: p.minDays,
-      nextStage: p.phase2Pct > 0 ? "PHASE2" : "FUNDED",
-      hasTarget: true
-    };
-  }
-  if (state.stage === "PHASE2") {
-    return {
-      stageKey: "PHASE2",
-      targetAmt: p.phase2TargetAmt,
-      targetPct: p.phase2Pct,
-      dailyDdAmt: p.dailyDdAmt,
-      maxDdAmt: p.maxDdAmt,
-      minDays: p.minDays,
-      nextStage: "FUNDED",
-      hasTarget: true
-    };
-  }
-  return {
-    stageKey: "FUNDED",
-    targetAmt: 0,
-    targetPct: 0,
-    dailyDdAmt: p.dailyDdAmt,
-    maxDdAmt: p.maxDdAmt,
-    minDays: 0,
-    nextStage: null,
-    hasTarget: false
-  };
+  if (state.stage === "PHASE1") return { stageKey: "PHASE1", targetAmt: p.phase1TargetAmt, targetPct: p.phase1Pct, dailyDdAmt: p.dailyDdAmt, maxDdAmt: p.maxDdAmt, minDays: p.minDays, nextStage: p.phase2Pct > 0 ? "PHASE2" : "FUNDED", hasTarget: true };
+  if (state.stage === "PHASE2") return { stageKey: "PHASE2", targetAmt: p.phase2TargetAmt, targetPct: p.phase2Pct, dailyDdAmt: p.dailyDdAmt, maxDdAmt: p.maxDdAmt, minDays: p.minDays, nextStage: "FUNDED", hasTarget: true };
+  return { stageKey: "FUNDED", targetAmt: 0, targetPct: 0, dailyDdAmt: p.dailyDdAmt, maxDdAmt: p.maxDdAmt, minDays: 0, nextStage: null, hasTarget: false };
 }
 
-function setFeedback(type, textFn) {
-  state.feedback = { type, textFn };
-  renderFeedback();
-}
-
+function setFeedback(type, textFn) { state.feedback = { type, textFn }; renderFeedback(); }
 function renderFeedback() {
   const el = document.getElementById("order-feedback");
-  if (!state.feedback.textFn) {
-    el.textContent = "";
-    el.className = "order-feedback";
-    return;
-  }
-  el.textContent = state.feedback.textFn(t());
-  el.className = `order-feedback ${state.feedback.type}`;
+  el.textContent = state.feedback.textFn ? state.feedback.textFn(t()) : "";
+  el.className = state.feedback.textFn ? `order-feedback ${state.feedback.type}` : "order-feedback";
+}
+
+function getQuickSlTpPcts(kind) {
+  if (kind === "option") return { sl: 10, tp: 20 };
+  if (kind === "future") return { sl: 1, tp: 2 };
+  return { sl: 2, tp: 4 };
 }
 
 function getInstrumentInfo(ref) {
   if (!ref) return null;
   if (ref.kind === "equity") {
-    const stock = state.stocks.find((s) => s.symbol === ref.symbol);
-    if (!stock) return null;
-    const chg = stock.ltp - stock.prevClose;
-    const chgPct = (chg / stock.prevClose) * 100;
-    return {
-      kind: "equity",
-      instrumentKey: `EQ:${stock.symbol}`,
-      symbol: stock.symbol,
-      name: stock.name,
-      ltp: stock.ltp,
-      prevClose: stock.prevClose,
-      chg,
-      chgPct,
-      lotSize: 1,
-      spot: stock.ltp
-    };
+    const s = state.stocks.find((x) => x.symbol === ref.symbol);
+    if (!s) return null;
+    const chg = s.ltp - s.prevClose;
+    return { kind: "equity", instrumentKey: `EQ:${s.symbol}`, symbol: s.symbol, name: s.name, ltp: s.ltp, prevClose: s.prevClose, chg, chgPct: (chg / s.prevClose) * 100, lotSize: 1, spot: s.ltp };
+  }
+  if (ref.kind === "future") {
+    const f = state.futures.find((x) => x.id === ref.futId);
+    if (!f) return null;
+    const cfg = INDEX_CONFIG[f.index];
+    const chg = f.ltp - f.prevClose;
+    return { kind: "future", instrumentKey: `FUT:${f.id}`, futId: f.id, index: f.index, expiry: f.expiry, symbol: f.label, ltp: f.ltp, prevClose: f.prevClose, chg, chgPct: (chg / f.prevClose) * 100, oi: f.oi, lotSize: cfg.demoLotSize, spot: cfg.spot };
   }
   const bookKey = ref.bookKey || `${ref.index}:${ref.expiry}`;
   const book = state.optionBooks[bookKey];
-  if (!book) return null;
-  const row = book.find((r) => r.strike === ref.strike);
+  const row = book ? book.find((r) => r.strike === ref.strike) : null;
   if (!row) return null;
-  const opt = row[ref.side];
-  const cfg = INDEX_CONFIG[ref.index];
-  const chgPct = ((opt.ltp - opt.baseLtp) / opt.baseLtp) * 100;
-  const expShort = ref.expiry === "monthly" ? "M" : "W";
+  const opt = row[ref.side], cfg = INDEX_CONFIG[ref.index];
   return {
-    kind: "option",
-    instrumentKey: `OPT:${ref.index}:${ref.expiry}:${ref.strike}:${ref.side}`,
-    bookKey,
-    index: ref.index,
-    expiry: ref.expiry,
-    strike: ref.strike,
-    side: ref.side,
-    symbol: `${ref.index} ${expShort} ${ref.strike} ${ref.side.toUpperCase()}`,
-    ltp: opt.ltp,
-    baseLtp: opt.baseLtp,
-    chgPct,
-    oi: opt.oi,
-    iv: opt.iv,
-    lotSize: cfg.demoLotSize,
-    spot: cfg.spot
+    kind: "option", instrumentKey: `OPT:${ref.index}:${ref.expiry}:${ref.strike}:${ref.side}`, bookKey,
+    index: ref.index, expiry: ref.expiry, strike: ref.strike, side: ref.side,
+    symbol: `${ref.index} ${ref.expiry === "monthly" ? "M" : "W"} ${ref.strike} ${ref.side.toUpperCase()}`,
+    ltp: opt.ltp, baseLtp: opt.baseLtp, chgPct: ((opt.ltp - opt.baseLtp) / opt.baseLtp) * 100,
+    oi: opt.oi, iv: opt.iv, lotSize: cfg.demoLotSize, spot: cfg.spot
   };
 }
 
-// =======================================================
-// ५. चार्जेस, मार्जिन, ट्रेडिंग डेज आणि इक्विटी ट्रॅकिंग
-// =======================================================
 function calculateCharges({ kind, product, side, price, qty }) {
   const turnover = Math.max(0, price * qty);
-  let brokerage = 0;
-  let stt = 0;
-  let exch = 0;
-  let stamp = 0;
-
+  let brokerage = 0, stt = 0, exch = 0, stamp = 0;
   if (kind === "equity") {
     if (product === "CNC") {
       brokerage = CHARGE_RATES.equityCncBrokerageFlat;
@@ -945,30 +614,27 @@ function calculateCharges({ kind, product, side, price, qty }) {
       stamp = side === "BUY" ? turnover * CHARGE_RATES.stampEquityMisBuy : 0;
     }
     exch = turnover * CHARGE_RATES.exchEquity;
+  } else if (kind === "future") {
+    brokerage = CHARGE_RATES.futureBrokerageFlat;
+    stt = side === "SELL" ? turnover * CHARGE_RATES.sttFutureSell : 0;
+    exch = turnover * CHARGE_RATES.exchFuture;
+    stamp = side === "BUY" ? turnover * CHARGE_RATES.stampFutureBuy : 0;
   } else {
     brokerage = CHARGE_RATES.optionBrokerageFlat;
     stt = side === "SELL" ? turnover * CHARGE_RATES.sttOptionSell : 0;
     exch = turnover * CHARGE_RATES.exchOption;
     stamp = side === "BUY" ? turnover * CHARGE_RATES.stampOptionBuy : 0;
   }
-
   const sebi = turnover * CHARGE_RATES.sebiTurnover;
-  const b = round2(brokerage);
-  const s = round2(stt);
-  const e = round2(exch);
-  const sb = round2(sebi);
-  const st = round2(stamp);
+  const b = round2(brokerage), s = round2(stt), e = round2(exch), sb = round2(sebi), st = round2(stamp);
   const gst = round2((b + e + sb) * CHARGE_RATES.gstRate);
-  const total = round2(b + s + e + sb + st + gst);
-
-  return { turnover: round2(turnover), brokerage: b, stt: s, exch: e, sebi: sb, stamp: st, gst, total };
+  return { turnover: round2(turnover), brokerage: b, stt: s, exch: e, sebi: sb, stamp: st, gst, total: round2(b + s + e + sb + st + gst) };
 }
 
 function getPerUnitMargin({ kind, product, side, price, spot }) {
   if (kind === "equity") return product === "CNC" ? price : price / EQUITY_MIS_LEVERAGE;
-  if (side === "BUY") return price;
-  const pct = product === "MIS" ? OPTION_SELL_MARGIN_PCT_MIS : OPTION_SELL_MARGIN_PCT_NRML;
-  return spot * pct;
+  if (kind === "future") return price * (product === "MIS" ? FUTURE_MARGIN_PCT_MIS : FUTURE_MARGIN_PCT_NRML);
+  return side === "BUY" ? price : spot * (product === "MIS" ? OPTION_SELL_MARGIN_PCT_MIS : OPTION_SELL_MARGIN_PCT_NRML);
 }
 
 function findPosition(instrumentKey, product) {
@@ -979,22 +645,35 @@ function calculateExtraMargin(info, product, side, price, totalUnits) {
   const existing = findPosition(info.instrumentKey, product);
   const signedOrder = side === "BUY" ? totalUnits : -totalUnits;
   let openingQty = totalUnits;
-
   if (existing && Math.sign(existing.qty) !== Math.sign(signedOrder)) {
-    const closingQty = Math.min(Math.abs(existing.qty), totalUnits);
-    openingQty = Math.max(0, totalUnits - closingQty);
+    openingQty = Math.max(0, totalUnits - Math.min(Math.abs(existing.qty), totalUnits));
   }
+  return openingQty <= 0 ? 0 : round2(getPerUnitMargin({ kind: info.kind, product, side, price, spot: info.spot }) * openingQty);
+}
 
-  if (openingQty <= 0) return 0;
-  return round2(
-    getPerUnitMargin({ kind: info.kind, product, side, price, spot: info.spot }) * openingQty
-  );
+function parseOptionalPrice(raw) {
+  if (raw === null || raw === undefined || String(raw).trim() === "") return { valid: true, value: null };
+  const n = Number(raw);
+  return Number.isFinite(n) && n > 0 ? { valid: true, value: round2(n) } : { valid: false, value: null };
+}
+
+function validateSlTp(side, refPrice, slRaw, tpRaw) {
+  const slP = parseOptionalPrice(slRaw), tpP = parseOptionalPrice(tpRaw);
+  if (!slP.valid) return { ok: false, errFn: (d) => side === "BUY" ? d.msg_invalid_sl_buy(formatPrice(refPrice)) : d.msg_invalid_sl_sell(formatPrice(refPrice)) };
+  if (!tpP.valid) return { ok: false, errFn: (d) => side === "BUY" ? d.msg_invalid_tp_buy(formatPrice(refPrice)) : d.msg_invalid_tp_sell(formatPrice(refPrice)) };
+  if (slP.value !== null) {
+    if (side === "BUY" && slP.value >= refPrice) return { ok: false, errFn: (d) => d.msg_invalid_sl_buy(formatPrice(refPrice)) };
+    if (side === "SELL" && slP.value <= refPrice) return { ok: false, errFn: (d) => d.msg_invalid_sl_sell(formatPrice(refPrice)) };
+  }
+  if (tpP.value !== null) {
+    if (side === "BUY" && tpP.value <= refPrice) return { ok: false, errFn: (d) => d.msg_invalid_tp_buy(formatPrice(refPrice)) };
+    if (side === "SELL" && tpP.value >= refPrice) return { ok: false, errFn: (d) => d.msg_invalid_tp_sell(formatPrice(refPrice)) };
+  }
+  return { ok: true, slPrice: slP.value, tpPrice: tpP.value };
 }
 
 function computeAccountMetrics() {
-  let unrealizedPnl = 0;
-  let posMargin = 0;
-
+  let unrealizedPnl = 0, posMargin = 0;
   state.positions.forEach((pos) => {
     const live = getInstrumentInfo(pos.ref);
     const ltp = live ? live.ltp : pos.avgPrice;
@@ -1003,47 +682,28 @@ function computeAccountMetrics() {
     unrealizedPnl += pos.unrealizedPnl;
     posMargin += pos.marginBlocked;
   });
-
-  const pendingMargin = state.pendingOrders.reduce((sum, ord) => sum + ord.marginBlocked, 0);
+  const pendingMargin = state.pendingOrders.reduce((s, o) => s + o.marginBlocked, 0);
   const usedMargin = round2(posMargin + pendingMargin);
   const totalCharges = round2(state.chargeTotals.total);
-  const realizedNetClosed = round2(
-    state.closedTrades.reduce((sum, tr) => sum + tr.netPnl, 0)
-  );
+  const realizedNetClosed = round2(state.closedTrades.reduce((s, tr) => s + tr.netPnl, 0));
   const netPnl = round2(state.realizedGrossPnl + unrealizedPnl - totalCharges);
   const equity = round2(state.plan.capital + netPnl);
-  const effectiveBalance =
-    state.plan.capital + state.realizedGrossPnl - totalCharges + Math.min(0, unrealizedPnl);
-  const availableMargin = round2(Math.max(0, effectiveBalance - usedMargin));
-
-  return {
-    unrealizedPnl: round2(unrealizedPnl),
-    realizedNetClosed,
-    totalCharges,
-    netPnl,
-    equity,
-    usedMargin,
-    availableMargin
-  };
+  const effectiveBal = state.plan.capital + state.realizedGrossPnl - totalCharges + Math.min(0, unrealizedPnl);
+  return { unrealizedPnl: round2(unrealizedPnl), realizedNetClosed, totalCharges, netPnl, equity, usedMargin, availableMargin: round2(Math.max(0, effectiveBal - usedMargin)) };
 }
 
 function recordTradingDay(simulated = false) {
-  let targetDate;
-  if (!simulated) {
-    targetDate = getTodayISO();
-  } else {
-    let base = new Date(getTodayISO() + "T00:00:00");
+  let targetDate = getTodayISO();
+  if (simulated) {
+    let base = new Date(targetDate + "T00:00:00");
     if (state.tradingDays.length > 0) {
       const last = new Date(state.tradingDays[state.tradingDays.length - 1].date + "T00:00:00");
       if (!Number.isNaN(last.getTime()) && last >= base) base = last;
     }
     base.setDate(base.getDate() + 1);
-    const y = base.getFullYear();
-    const m = String(base.getMonth() + 1).padStart(2, "0");
-    const d = String(base.getDate()).padStart(2, "0");
-    targetDate = `${y}-${m}-${d}`;
+    targetDate = `${base.getFullYear()}-${String(base.getMonth() + 1).padStart(2, "0")}-${String(base.getDate()).padStart(2, "0")}`;
   }
-  if (!state.tradingDays.some((item) => item.date === targetDate)) {
+  if (!state.tradingDays.some((x) => x.date === targetDate)) {
     state.tradingDays.push({ date: targetDate, simulated });
     state.tradingDays.sort((a, b) => a.date.localeCompare(b.date));
   }
@@ -1055,256 +715,169 @@ function recordEquityPoint(force = false) {
   const last = state.equityHistory[state.equityHistory.length - 1];
   if (!force && last && Math.abs(m.equity - last.equity) < 1) return;
   state.equityHistory.push({ t: nowTimeShort(), equity: m.equity, pnl: m.netPnl });
-  if (state.equityHistory.length > MAX_EQUITY_POINTS) {
-    // पहिला बेसलाईन पॉईंट नेहमी जपून ठेवा
-    state.equityHistory.splice(1, 1);
-  }
+  if (state.equityHistory.length > MAX_EQUITY_POINTS) state.equityHistory.splice(1, 1);
 }
 
 function addChargesToTotals(c) {
-  state.chargeTotals.brokerage = round2(state.chargeTotals.brokerage + c.brokerage);
-  state.chargeTotals.stt = round2(state.chargeTotals.stt + c.stt);
-  state.chargeTotals.exch = round2(state.chargeTotals.exch + c.exch);
-  state.chargeTotals.sebi = round2(state.chargeTotals.sebi + c.sebi);
-  state.chargeTotals.stamp = round2(state.chargeTotals.stamp + c.stamp);
-  state.chargeTotals.gst = round2(state.chargeTotals.gst + c.gst);
-  state.chargeTotals.total = round2(state.chargeTotals.total + c.total);
+  ["brokerage", "stt", "exch", "sebi", "stamp", "gst", "total"].forEach((k) => {
+    state.chargeTotals[k] = round2(state.chargeTotals[k] + c[k]);
+  });
 }
 
-// =======================================================
-// ६. ऑर्डर एक्झिक्युशन, रिस्क ब्रीच, प्रमोशन आणि पेआउट
-// =======================================================
-function fillOrder({ ref, side, product, qty, fillPrice, autoClose = false }) {
+function fillOrder({ ref, side, product, qty, fillPrice, slPrice = null, tpPrice = null, closeTag = null }) {
   const info = getInstrumentInfo(ref);
   if (!info) return;
-
   const charges = calculateCharges({ kind: info.kind, product, side, price: fillPrice, qty });
   addChargesToTotals(charges);
-  if (!autoClose) recordTradingDay(false);
+  if (!closeTag) recordTradingDay(false);
 
   const signedQty = side === "BUY" ? qty : -qty;
-  const posIdx = state.positions.findIndex(
-    (p) => p.instrumentKey === info.instrumentKey && p.product === product
-  );
-  const nowStr = new Date().toLocaleTimeString(state.lang === "mr" ? "mr-IN" : "en-IN", {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit"
-  });
+  const posIdx = state.positions.findIndex((p) => p.instrumentKey === info.instrumentKey && p.product === product);
+  const nowStr = new Date().toLocaleTimeString(state.lang === "mr" ? "mr-IN" : "en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 
   if (posIdx === -1) {
     const perUnit = getPerUnitMargin({ kind: info.kind, product, side, price: fillPrice, spot: info.spot });
     state.positions.push({
-      instrumentKey: info.instrumentKey,
-      symbol: info.symbol,
-      kind: info.kind,
-      ref: { ...ref },
-      product,
-      qty: signedQty,
-      avgPrice: round2(fillPrice),
-      marginBlocked: round2(perUnit * qty),
-      entryCharges: charges.total,
-      liveLtp: fillPrice,
-      unrealizedPnl: 0
+      instrumentKey: info.instrumentKey, symbol: info.symbol, kind: info.kind, ref: { ...ref },
+      product, qty: signedQty, avgPrice: round2(fillPrice), marginBlocked: round2(perUnit * qty),
+      entryCharges: charges.total, liveLtp: fillPrice, unrealizedPnl: 0,
+      slPrice: slPrice !== null ? round2(slPrice) : null,
+      tpPrice: tpPrice !== null ? round2(tpPrice) : null
     });
   } else {
     const pos = state.positions[posIdx];
     const absOld = Math.abs(pos.qty);
-
     if (Math.sign(pos.qty) === Math.sign(signedQty)) {
       const perUnit = getPerUnitMargin({ kind: info.kind, product, side, price: fillPrice, spot: info.spot });
-      const newQty = absOld + qty;
-      pos.avgPrice = round2((absOld * pos.avgPrice + qty * fillPrice) / newQty);
+      pos.avgPrice = round2((absOld * pos.avgPrice + qty * fillPrice) / (absOld + qty));
       pos.qty += signedQty;
       pos.marginBlocked = round2(pos.marginBlocked + perUnit * qty);
       pos.entryCharges = round2(pos.entryCharges + charges.total);
+      if (slPrice !== null) pos.slPrice = round2(slPrice);
+      if (tpPrice !== null) pos.tpPrice = round2(tpPrice);
     } else {
       const closingQty = Math.min(absOld, qty);
-      const grossPnl = round2(
-        pos.qty > 0 ? (fillPrice - pos.avgPrice) * closingQty : (pos.avgPrice - fillPrice) * closingQty
-      );
+      const grossPnl = round2(pos.qty > 0 ? (fillPrice - pos.avgPrice) * closingQty : (pos.avgPrice - fillPrice) * closingQty);
       const entryShare = round2(pos.entryCharges * (closingQty / absOld));
       const exitShare = round2(charges.total * (closingQty / qty));
       const tradeCharges = round2(entryShare + exitShare);
-      const netPnl = round2(grossPnl - tradeCharges);
-
       state.realizedGrossPnl = round2(state.realizedGrossPnl + grossPnl);
       state.closedTrades.unshift({
-        id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        time: nowStr,
-        symbol: pos.symbol,
-        closeSide: side,
-        product,
-        qty: closingQty,
-        entryPrice: pos.avgPrice,
-        exitPrice: round2(fillPrice),
-        grossPnl,
-        charges: tradeCharges,
-        netPnl,
-        autoClose
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, time: nowStr, symbol: pos.symbol,
+        closeSide: side, product, qty: closingQty, entryPrice: pos.avgPrice, exitPrice: round2(fillPrice),
+        grossPnl, charges: tradeCharges, netPnl: round2(grossPnl - tradeCharges), tag: closeTag || null
       });
-
-      const marginReleased = pos.marginBlocked * (closingQty / absOld);
-      pos.marginBlocked = round2(Math.max(0, pos.marginBlocked - marginReleased));
+      pos.marginBlocked = round2(Math.max(0, pos.marginBlocked - pos.marginBlocked * (closingQty / absOld)));
       pos.entryCharges = round2(Math.max(0, pos.entryCharges - entryShare));
-      const leftoverSigned = pos.qty + signedQty;
-
-      if (leftoverSigned === 0) {
-        state.positions.splice(posIdx, 1);
-      } else if (Math.sign(leftoverSigned) === Math.sign(pos.qty)) {
-        pos.qty = leftoverSigned;
-      } else {
-        const flipQty = Math.abs(leftoverSigned);
+      const leftover = pos.qty + signedQty;
+      if (leftover === 0) state.positions.splice(posIdx, 1);
+      else if (Math.sign(leftover) === Math.sign(pos.qty)) pos.qty = leftover;
+      else {
         const perUnit = getPerUnitMargin({ kind: info.kind, product, side, price: fillPrice, spot: info.spot });
-        pos.qty = leftoverSigned;
-        pos.avgPrice = round2(fillPrice);
-        pos.marginBlocked = round2(perUnit * flipQty);
+        pos.qty = leftover; pos.avgPrice = round2(fillPrice);
+        pos.marginBlocked = round2(perUnit * Math.abs(leftover));
         pos.entryCharges = round2(charges.total - exitShare);
+        pos.slPrice = slPrice !== null ? round2(slPrice) : null;
+        pos.tpPrice = tpPrice !== null ? round2(tpPrice) : null;
       }
     }
   }
-
   recordEquityPoint(true);
   persistTradingState();
-  if (!autoClose) checkAccountRisk();
+  if (closeTag !== "AUTO") checkAccountRisk();
 }
 
-function forceCloseAllOpenInternal() {
+function forceCloseAllOpenInternal(tag = "AUTO") {
   state.pendingOrders = [];
-  const toClose = [...state.positions];
-  toClose.forEach((pos) => {
+  [...state.positions].forEach((pos) => {
     const live = getInstrumentInfo(pos.ref);
-    const ltp = live ? live.ltp : pos.avgPrice;
-    fillOrder({
-      ref: pos.ref,
-      side: pos.qty > 0 ? "SELL" : "BUY",
-      product: pos.product,
-      qty: Math.abs(pos.qty),
-      fillPrice: ltp,
-      autoClose: true
-    });
+    fillOrder({ ref: pos.ref, side: pos.qty > 0 ? "SELL" : "BUY", product: pos.product, qty: Math.abs(pos.qty), fillPrice: live ? live.ltp : pos.avgPrice, closeTag: tag });
   });
+}
+
+function processSlTpTriggers() {
+  if (state.breached || state.positions.length === 0) return;
+  let lastTrigger = null;
+  [...state.positions].forEach((pos) => {
+    if (state.breached) return;
+    const live = getInstrumentInfo(pos.ref);
+    if (!live) return;
+    const isLong = pos.qty > 0;
+    const slHit = pos.slPrice !== null && ((isLong && live.ltp <= pos.slPrice) || (!isLong && live.ltp >= pos.slPrice));
+    const tpHit = pos.tpPrice !== null && ((isLong && live.ltp >= pos.tpPrice) || (!isLong && live.ltp <= pos.tpPrice));
+    if (slHit || tpHit) {
+      fillOrder({ ref: pos.ref, side: isLong ? "SELL" : "BUY", product: pos.product, qty: Math.abs(pos.qty), fillPrice: live.ltp, closeTag: slHit ? "SL" : "TP" });
+      lastTrigger = { kind: slHit ? "SL" : "TP", symbol: pos.symbol, price: formatPrice(live.ltp) };
+    }
+  });
+  if (lastTrigger) {
+    setFeedback(lastTrigger.kind === "TP" ? "ok" : "err", (d) => lastTrigger.kind === "TP" ? d.msg_tp_hit(lastTrigger.symbol, lastTrigger.price) : d.msg_sl_hit(lastTrigger.symbol, lastTrigger.price));
+  }
 }
 
 function checkAccountRisk() {
   if (state.breached) return;
-  const metrics = computeAccountMetrics();
-  const loss = Math.max(0, -metrics.netPnl);
-
+  const loss = Math.max(0, -computeAccountMetrics().netPnl);
   if (loss >= state.plan.dailyDdAmt || loss >= state.plan.maxDdAmt) {
     state.breached = true;
     state.breachReason = loss >= state.plan.maxDdAmt ? "max" : "daily";
-    forceCloseAllOpenInternal();
+    forceCloseAllOpenInternal("AUTO");
     recordEquityPoint(true);
     persistTradingState();
   }
 }
 
 function canPromoteStage(metrics) {
-  const rules = getStageRules();
-  if (state.breached || !rules.hasTarget) return false;
-  return metrics.netPnl >= rules.targetAmt && state.tradingDays.length >= rules.minDays;
+  const r = getStageRules();
+  return !state.breached && r.hasTarget && metrics.netPnl >= r.targetAmt && state.tradingDays.length >= r.minDays;
 }
 
-function makeCertId() {
-  const code = Math.random().toString(36).slice(2, 8).toUpperCase();
-  return `IPS-DEMO-${code}`;
-}
+function makeCertId() { return `IPS-DEMO-${Math.random().toString(36).slice(2, 8).toUpperCase()}`; }
 
 function promoteToNextStage() {
-  const rules = getStageRules();
-  if (!rules.nextStage || state.breached) return;
-
-  // ओपन पोझिशन्स बंद करून फायनल Net नफा मोजा
-  forceCloseAllOpenInternal();
-  const finalMetrics = computeAccountMetrics();
-
-  if (finalMetrics.netPnl < rules.targetAmt || state.tradingDays.length < rules.minDays) {
-    renderAll();
-    return;
-  }
-
-  const certType = rules.stageKey === "PHASE1" ? "PHASE1_PASS" : "PHASE2_PASS";
-  const cert = {
-    id: makeCertId(),
-    type: certType,
-    stageKey: rules.stageKey,
-    capital: state.plan.capital,
-    netPnl: finalMetrics.netPnl,
-    profitSplit: state.plan.profitSplit,
+  const r = getStageRules();
+  if (!r.nextStage || state.breached) return;
+  forceCloseAllOpenInternal("AUTO");
+  const finalM = computeAccountMetrics();
+  if (finalM.netPnl < r.targetAmt || state.tradingDays.length < r.minDays) { renderAll(); return; }
+  state.certificates.unshift({
+    id: makeCertId(), type: r.stageKey === "PHASE1" ? "PHASE1_PASS" : "PHASE2_PASS", stageKey: r.stageKey,
+    capital: state.plan.capital, netPnl: finalM.netPnl, profitSplit: state.plan.profitSplit,
     tradingDaysCount: state.tradingDays.length,
     modelNameKey: state.plan.modelNameKey === "model_1step_name" ? "model_1step_name" : "model_2step_name",
     issuedAt: getTodayISO()
-  };
-
-  state.certificates.unshift(cert);
+  });
   state.activeCertIndex = 0;
-
-  // पुढील टप्प्यासाठी फ्रेश अकाउंट सेट करा
-  state.stage = rules.nextStage;
-  state.positions = [];
-  state.pendingOrders = [];
-  state.closedTrades = [];
-  state.realizedGrossPnl = 0;
-  state.chargeTotals = emptyChargeTotals();
-  state.tradingDays = [];
+  state.stage = r.nextStage;
+  state.positions = []; state.pendingOrders = []; state.closedTrades = [];
+  state.realizedGrossPnl = 0; state.chargeTotals = emptyChargeTotals(); state.tradingDays = [];
   state.equityHistory = freshEquityHistory(state.plan.capital);
-  state.breached = false;
-  state.breachReason = null;
-
+  state.breached = false; state.breachReason = null;
   persistTradingState();
-  setFeedback("ok", (dict) => dict.msg_promoted(dict[`stage_${state.stage}`]));
+  setFeedback("ok", (d) => d.msg_promoted(d[`stage_${state.stage}`]));
   renderAll();
   openCertModal(0);
 }
 
 function handleDemoPayout() {
   if (state.stage !== "FUNDED" || state.breached) return;
-  forceCloseAllOpenInternal();
+  forceCloseAllOpenInternal("AUTO");
   const m = computeAccountMetrics();
-
-  if (m.netPnl <= 0) {
-    setFeedback("err", (dict) => dict.msg_payout_need_profit);
-    renderAll();
-    return;
-  }
-
+  if (m.netPnl <= 0) { setFeedback("err", (d) => d.msg_payout_need_profit); renderAll(); return; }
   const payoutAmt = round2((m.netPnl * state.plan.profitSplit) / 100);
-  const certId = makeCertId();
-
-  state.demoPayouts.unshift({
-    id: certId,
-    amount: payoutAmt,
-    grossProfit: m.netPnl,
-    splitPct: state.plan.profitSplit,
-    date: getTodayISO()
-  });
-
+  const id = makeCertId();
+  state.demoPayouts.unshift({ id, amount: payoutAmt, grossProfit: m.netPnl, splitPct: state.plan.profitSplit, date: getTodayISO() });
   state.certificates.unshift({
-    id: certId,
-    type: "DEMO_PAYOUT",
-    stageKey: "FUNDED",
-    capital: state.plan.capital,
-    netPnl: m.netPnl,
-    payoutAmt,
-    profitSplit: state.plan.profitSplit,
-    tradingDaysCount: state.tradingDays.length,
-    modelNameKey: state.plan.modelNameKey === "model_1step_name" ? "model_1step_name" : "model_2step_name",
-    issuedAt: getTodayISO()
+    id, type: "DEMO_PAYOUT", stageKey: "FUNDED", capital: state.plan.capital, netPnl: m.netPnl,
+    payoutAmt, profitSplit: state.plan.profitSplit, tradingDaysCount: state.tradingDays.length,
+    modelNameKey: state.plan.modelNameKey === "model_1step_name" ? "model_1step_name" : "model_2step_name", issuedAt: getTodayISO()
   });
   state.activeCertIndex = 0;
-
-  // पुढच्या पेआउट सायकलसाठी अकाउंट मूळ भांडवलावर रीसेट
-  state.positions = [];
-  state.pendingOrders = [];
-  state.closedTrades = [];
-  state.realizedGrossPnl = 0;
-  state.chargeTotals = emptyChargeTotals();
-  state.tradingDays = [];
+  state.positions = []; state.pendingOrders = []; state.closedTrades = [];
+  state.realizedGrossPnl = 0; state.chargeTotals = emptyChargeTotals(); state.tradingDays = [];
   state.equityHistory = freshEquityHistory(state.plan.capital);
-
   persistTradingState();
-  setFeedback("ok", (dict) => dict.msg_payout_logged(formatINR(payoutAmt, false, 2)));
+  setFeedback("ok", (d) => d.msg_payout_logged(formatINR(payoutAmt, false, 2)));
   renderAll();
   openCertModal(0);
 }
@@ -1313,878 +886,464 @@ function processPendingOrders() {
   if (state.breached || state.pendingOrders.length === 0) return;
   const remaining = [];
   let filledOne = null;
-
   state.pendingOrders.forEach((ord) => {
     const info = getInstrumentInfo(ord.ref);
     if (!info) return;
-    const triggered =
-      (ord.side === "BUY" && info.ltp <= ord.limitPrice) ||
-      (ord.side === "SELL" && info.ltp >= ord.limitPrice);
-
-    if (triggered) {
-      fillOrder({ ref: ord.ref, side: ord.side, product: ord.product, qty: ord.qty, fillPrice: info.ltp });
+    const hit = (ord.side === "BUY" && info.ltp <= ord.limitPrice) || (ord.side === "SELL" && info.ltp >= ord.limitPrice);
+    if (hit) {
+      fillOrder({ ref: ord.ref, side: ord.side, product: ord.product, qty: ord.qty, fillPrice: info.ltp, slPrice: ord.slPrice ?? null, tpPrice: ord.tpPrice ?? null });
       filledOne = { side: ord.side, symbol: info.symbol, qty: ord.qty, price: formatPrice(info.ltp) };
-    } else {
-      remaining.push(ord);
-    }
+    } else remaining.push(ord);
   });
-
   state.pendingOrders = remaining;
   if (filledOne) {
     persistTradingState();
-    setFeedback("ok", (dict) =>
-      dict.msg_limit_filled_auto(filledOne.side, filledOne.symbol, filledOne.qty, filledOne.price)
-    );
+    setFeedback("ok", (d) => d.msg_limit_filled_auto(filledOne.side, filledOne.symbol, filledOne.qty, filledOne.price));
   }
 }
 
 function handlePlaceOrder() {
-  if (state.breached) {
-    setFeedback("err", (dict) => dict.msg_breached_block);
-    return;
-  }
+  if (state.breached) { setFeedback("err", (d) => d.msg_breached_block); return; }
   const info = getInstrumentInfo(state.selected);
-  if (!info) {
-    setFeedback("err", (dict) => dict.msg_select_first);
-    return;
-  }
-
+  if (!info) { setFeedback("err", (d) => d.msg_select_first); return; }
   const rawQty = Math.floor(Number(document.getElementById("ord-qty-input").value));
-  if (!Number.isFinite(rawQty) || rawQty < 1) {
-    setFeedback("err", (dict) => dict.msg_invalid_qty);
-    return;
-  }
-  if (info.kind === "option" && rawQty > MAX_DEMO_LOTS_PER_ORDER) {
-    setFeedback("err", (dict) => dict.msg_max_lots);
-    return;
-  }
+  if (!Number.isFinite(rawQty) || rawQty < 1) { setFeedback("err", (d) => d.msg_invalid_qty); return; }
+  if (info.kind !== "equity" && rawQty > MAX_DEMO_LOTS_PER_ORDER) { setFeedback("err", (d) => d.msg_max_lots); return; }
 
-  const totalUnits = info.kind === "option" ? rawQty * info.lotSize : rawQty;
-  const orderType = state.orderType;
+  const totalUnits = info.kind === "equity" ? rawQty : rawQty * info.lotSize;
   let execPrice = info.ltp;
-
-  if (orderType === "LIMIT") {
+  if (state.orderType === "LIMIT") {
     const lp = Number(document.getElementById("ord-limit-price").value);
-    if (!Number.isFinite(lp) || lp <= 0) {
-      setFeedback("err", (dict) => dict.msg_invalid_limit);
-      return;
-    }
+    if (!Number.isFinite(lp) || lp <= 0) { setFeedback("err", (d) => d.msg_invalid_limit); return; }
     execPrice = round2(lp);
   }
 
+  // फक्त नवीन पोझिशन किंवा वाढ/फ्लिप असेल तरच SL/TP तपासा
+  const existing = findPosition(info.instrumentKey, state.product);
+  const signedOrder = state.orderSide === "BUY" ? totalUnits : -totalUnits;
+  const opensOrFlips = !existing || Math.sign(existing.qty) === Math.sign(signedOrder) || totalUnits > Math.abs(existing.qty);
+  const slRaw = document.getElementById("ord-sl-price").value;
+  const tpRaw = document.getElementById("ord-tp-price").value;
+  let slVal = null, tpVal = null;
+  if (opensOrFlips && (slRaw.trim() !== "" || tpRaw.trim() !== "")) {
+    const check = validateSlTp(state.orderSide, execPrice, slRaw, tpRaw);
+    if (!check.ok) { setFeedback("err", check.errFn); return; }
+    slVal = check.slPrice; tpVal = check.tpPrice;
+  }
+
   if (info.kind === "equity" && state.product === "CNC" && state.orderSide === "SELL") {
-    const existing = findPosition(info.instrumentKey, "CNC");
-    const heldQty = existing && existing.qty > 0 ? existing.qty : 0;
-    const pendingSellQty = state.pendingOrders
-      .filter((o) => o.ref.kind === "equity" && o.ref.symbol === info.symbol && o.product === "CNC" && o.side === "SELL")
-      .reduce((sum, o) => sum + o.qty, 0);
-    if (totalUnits > Math.max(0, heldQty - pendingSellQty)) {
-      setFeedback("err", (dict) => dict.msg_cnc_short_block);
-      return;
-    }
+    const held = existing && existing.qty > 0 ? existing.qty : 0;
+    const pendSell = state.pendingOrders.filter((o) => o.ref.kind === "equity" && o.ref.symbol === info.symbol && o.product === "CNC" && o.side === "SELL").reduce((s, o) => s + o.qty, 0);
+    if (totalUnits > Math.max(0, held - pendSell)) { setFeedback("err", (d) => d.msg_cnc_short_block); return; }
   }
 
   const extraMargin = calculateExtraMargin(info, state.product, state.orderSide, execPrice, totalUnits);
   const metrics = computeAccountMetrics();
-
   if (extraMargin > 0 && extraMargin > metrics.availableMargin) {
-    setFeedback("err", (dict) =>
-      dict.msg_insufficient_margin(formatINR(extraMargin), formatINR(metrics.availableMargin))
-    );
+    setFeedback("err", (d) => d.msg_insufficient_margin(formatINR(extraMargin), formatINR(metrics.availableMargin)));
     return;
   }
 
-  const isMarketableLimit =
-    orderType === "LIMIT" &&
-    ((state.orderSide === "BUY" && execPrice >= info.ltp) ||
-      (state.orderSide === "SELL" && execPrice <= info.ltp));
-
-  if (orderType === "MARKET" || isMarketableLimit) {
-    fillOrder({ ref: { ...state.selected }, side: state.orderSide, product: state.product, qty: totalUnits, fillPrice: info.ltp });
-    const usedSide = state.orderSide;
-    const usedPrice = formatPrice(info.ltp);
-    setFeedback("ok", (dict) => dict.msg_order_filled(usedSide, info.symbol, totalUnits, usedPrice));
+  const isMarketable = state.orderType === "LIMIT" && ((state.orderSide === "BUY" && execPrice >= info.ltp) || (state.orderSide === "SELL" && execPrice <= info.ltp));
+  if (state.orderType === "MARKET" || isMarketable) {
+    fillOrder({ ref: { ...state.selected }, side: state.orderSide, product: state.product, qty: totalUnits, fillPrice: info.ltp, slPrice: slVal, tpPrice: tpVal });
+    const s = state.orderSide, p = formatPrice(info.ltp);
+    setFeedback("ok", (d) => d.msg_order_filled(s, info.symbol, totalUnits, p));
   } else {
     state.pendingOrders.unshift({
       id: `ORD_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
-      ref: { ...state.selected },
-      symbol: info.symbol,
-      side: state.orderSide,
-      orderType: "LIMIT",
-      product: state.product,
-      qty: totalUnits,
-      limitPrice: execPrice,
-      marginBlocked: extraMargin
+      ref: { ...state.selected }, symbol: info.symbol, side: state.orderSide, product: state.product,
+      qty: totalUnits, limitPrice: execPrice, marginBlocked: extraMargin, slPrice: slVal, tpPrice: tpVal
     });
     persistTradingState();
-    const usedSide = state.orderSide;
-    const usedLimit = formatPrice(execPrice);
-    setFeedback("info", (dict) => dict.msg_limit_placed(usedSide, info.symbol, totalUnits, usedLimit));
+    const s = state.orderSide, l = formatPrice(execPrice);
+    setFeedback("info", (d) => d.msg_limit_placed(s, info.symbol, totalUnits, l));
   }
-
   renderAll();
 }
 
 function closeSinglePosition(pos) {
   const live = getInstrumentInfo(pos.ref);
-  fillOrder({
-    ref: pos.ref,
-    side: pos.qty > 0 ? "SELL" : "BUY",
-    product: pos.product,
-    qty: Math.abs(pos.qty),
-    fillPrice: live ? live.ltp : pos.avgPrice
-  });
-  setFeedback("ok", (dict) => dict.msg_pos_closed(pos.symbol));
+  fillOrder({ ref: pos.ref, side: pos.qty > 0 ? "SELL" : "BUY", product: pos.product, qty: Math.abs(pos.qty), fillPrice: live ? live.ltp : pos.avgPrice });
+  setFeedback("ok", (d) => d.msg_pos_closed(pos.symbol));
   renderAll();
 }
 
 function closeAllPositions() {
   if (state.positions.length === 0) return;
-  const snapshot = [...state.positions];
-  snapshot.forEach((pos) => {
+  [...state.positions].forEach((pos) => {
     const live = getInstrumentInfo(pos.ref);
-    fillOrder({
-      ref: pos.ref,
-      side: pos.qty > 0 ? "SELL" : "BUY",
-      product: pos.product,
-      qty: Math.abs(pos.qty),
-      fillPrice: live ? live.ltp : pos.avgPrice
-    });
+    fillOrder({ ref: pos.ref, side: pos.qty > 0 ? "SELL" : "BUY", product: pos.product, qty: Math.abs(pos.qty), fillPrice: live ? live.ltp : pos.avgPrice });
   });
-  setFeedback("ok", (dict) => dict.msg_all_closed);
+  setFeedback("ok", (d) => d.msg_all_closed);
   renderAll();
 }
 
 function resetDemoAccount() {
-  state.stage = "PHASE1";
-  state.positions = [];
-  state.pendingOrders = [];
-  state.closedTrades = [];
-  state.realizedGrossPnl = 0;
-  state.chargeTotals = emptyChargeTotals();
-  state.breached = false;
-  state.breachReason = null;
-  state.tradingDays = [];
-  state.demoPayouts = [];
-  state.stocks = initStocks();
+  state.stage = "PHASE1"; state.positions = []; state.pendingOrders = []; state.closedTrades = [];
+  state.realizedGrossPnl = 0; state.chargeTotals = emptyChargeTotals(); state.breached = false; state.breachReason = null;
+  state.tradingDays = []; state.demoPayouts = []; state.stocks = initStocks();
   INDEX_CONFIG.NIFTY.spot = INDEX_CONFIG.NIFTY.baseSpot;
   INDEX_CONFIG.BANKNIFTY.spot = INDEX_CONFIG.BANKNIFTY.baseSpot;
+  state.futures = initFutures();
   state.optionBooks = initAllOptionBooks();
   state.equityHistory = freshEquityHistory(state.plan.capital);
   persistTradingState();
-  setFeedback("info", (dict) => dict.msg_reset_done);
+  setFeedback("info", (d) => d.msg_reset_done);
   renderAll();
+}
+
+function syncFuturesToSpot(withNoise = false) {
+  state.futures.forEach((f) => {
+    const cfg = INDEX_CONFIG[f.index];
+    if (withNoise) {
+      f.basisPct = Math.max(0.0008, Math.min(0.012, f.basisPct + (Math.random() - 0.5) * 0.0004));
+      f.oi = Math.max(100000, f.oi + Math.round((Math.random() - 0.5) * 28000));
+    }
+    f.ltp = round2(cfg.spot * (1 + f.basisPct));
+  });
 }
 
 function applyMarketShock(pct) {
   const factor = 1 + pct / 100;
-  state.stocks.forEach((s) => {
-    s.ltp = round2(Math.max(1, s.ltp * factor));
-  });
-
-  Object.keys(INDEX_CONFIG).forEach((idxKey) => {
-    const cfg = INDEX_CONFIG[idxKey];
-    cfg.spot = round2(Math.max(cfg.baseSpot * 0.9, Math.min(cfg.baseSpot * 1.1, cfg.spot * factor)));
+  state.stocks.forEach((s) => { s.ltp = round2(Math.max(1, s.ltp * factor)); });
+  Object.keys(INDEX_CONFIG).forEach((k) => {
+    const cfg = INDEX_CONFIG[k];
+    cfg.spot = round2(Math.max(cfg.baseSpot * 0.88, Math.min(cfg.baseSpot * 1.12, cfg.spot * factor)));
     const atm = Math.round(cfg.spot / cfg.step) * cfg.step;
-
     ["near", "monthly"].forEach((exp) => {
-      const book = state.optionBooks[`${idxKey}:${exp}`];
-      book.forEach((row) => {
+      state.optionBooks[`${k}:${exp}`].forEach((row) => {
         row.isAtm = row.strike === atm;
-        const ceIntr = Math.max(0, cfg.spot - row.strike);
-        const peIntr = Math.max(0, row.strike - cfg.spot);
-        row.ce.ltp = round2(Math.max(0.5, ceIntr + row.ce.timeVal * (pct < 0 ? 1.05 : 0.96)));
-        row.pe.ltp = round2(Math.max(0.5, peIntr + row.pe.timeVal * (pct < 0 ? 1.08 : 0.94)));
+        row.ce.ltp = round2(Math.max(0.5, Math.max(0, cfg.spot - row.strike) + row.ce.timeVal * (pct < 0 ? 1.05 : 0.96)));
+        row.pe.ltp = round2(Math.max(0.5, Math.max(0, row.strike - cfg.spot) + row.pe.timeVal * (pct < 0 ? 1.08 : 0.94)));
       });
     });
   });
-
+  syncFuturesToSpot(false);
   processPendingOrders();
+  processSlTpTriggers();
   checkAccountRisk();
   recordEquityPoint(true);
   persistTradingState();
-  setFeedback("info", (dict) => dict.msg_shock_applied(pct));
+  if (!state.feedback.textFn || state.feedback.type === "info") {
+    setFeedback("info", (d) => d.msg_shock_applied(pct));
+  }
   renderAll();
 }
 
-// =======================================================
-// ७. Equity Curve चार्ट (Pure HTML5 Canvas)
-// =======================================================
+// Equity Curve Canvas
 function drawEquityChart(hoverIndex = -1) {
   const wrap = document.getElementById("equity-chart-wrap");
   const canvas = document.getElementById("equity-chart");
   if (!wrap || !canvas) return;
-
   const dpr = window.devicePixelRatio || 1;
-  const width = Math.max(300, wrap.clientWidth);
-  const height = Math.max(180, wrap.clientHeight);
-
+  const width = Math.max(300, wrap.clientWidth), height = Math.max(180, wrap.clientHeight);
   if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
+    canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
   }
-
   const ctx = canvas.getContext("2d");
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, width, height);
 
-  const rules = getStageRules();
-  const baseCap = state.plan.capital;
-  const ddFloor = baseCap - rules.maxDdAmt;
-  const targetLine = rules.hasTarget ? baseCap + rules.targetAmt : null;
+  const rules = getStageRules(), baseCap = state.plan.capital;
+  const ddFloor = baseCap - rules.maxDdAmt, targetLine = rules.hasTarget ? baseCap + rules.targetAmt : null;
   const pts = state.equityHistory;
-
-  const vals = pts.map((p) => p.equity);
-  vals.push(baseCap, ddFloor);
+  const vals = pts.map((p) => p.equity).concat([baseCap, ddFloor]);
   if (targetLine !== null) vals.push(targetLine);
+  const rawMin = Math.min(...vals), rawMax = Math.max(...vals);
+  const padY = Math.max(1000, rawMax - rawMin) * 0.14;
+  const yMin = rawMin - padY, yMax = rawMax + padY;
+  const m = { top: 18, right: 20, bottom: 26, left: 74 };
+  const plotW = width - m.left - m.right, plotH = height - m.top - m.bottom;
+  const xOf = (i) => pts.length <= 1 ? m.left + plotW * 0.04 : m.left + (i / (pts.length - 1)) * plotW;
+  const yOf = (v) => m.top + ((yMax - v) / (yMax - yMin)) * plotH;
 
-  const rawMin = Math.min(...vals);
-  const rawMax = Math.max(...vals);
-  const span = Math.max(1000, rawMax - rawMin);
-  const padY = span * 0.14;
-  const yMin = rawMin - padY;
-  const yMax = rawMax + padY;
-
-  const margin = { top: 18, right: 20, bottom: 26, left: 74 };
-  const plotW = width - margin.left - margin.right;
-  const plotH = height - margin.top - margin.bottom;
-
-  const xOf = (idx) => {
-    if (pts.length <= 1) return margin.left + plotW * 0.04;
-    return margin.left + (idx / (pts.length - 1)) * plotW;
-  };
-  const yOf = (val) => margin.top + ((yMax - val) / (yMax - yMin)) * plotH;
-
-  // हॉरिझॉन्टल ग्रिड लाईन्स आणि Y अक्ष लेबल्स
-  ctx.font = '11px system-ui, -apple-system, "Segoe UI", sans-serif';
-  ctx.textAlign = "right";
-  ctx.textBaseline = "middle";
-  const gridLines = 4;
-  for (let i = 0; i <= gridLines; i++) {
-    const val = yMin + ((yMax - yMin) * i) / gridLines;
-    const y = yOf(val);
-    ctx.strokeStyle = "rgba(51, 65, 85, 0.45)";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(margin.left, y);
-    ctx.lineTo(width - margin.right, y);
-    ctx.stroke();
-    ctx.fillStyle = "#94a3b8";
-    ctx.fillText(formatCompactINR(val), margin.left - 8, y);
+  ctx.font = '11px system-ui, "Segoe UI", sans-serif';
+  ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  for (let i = 0; i <= 4; i++) {
+    const val = yMin + ((yMax - yMin) * i) / 4, y = yOf(val);
+    ctx.strokeStyle = "rgba(51, 65, 85, 0.45)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(m.left, y); ctx.lineTo(width - m.right, y); ctx.stroke();
+    ctx.fillStyle = "#94a3b8"; ctx.fillText(formatCompactINR(val), m.left - 8, y);
   }
 
-  function drawRefLine(val, color, label) {
+  function refLine(val, color, label) {
     const y = yOf(val);
-    ctx.save();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1.25;
-    ctx.setLineDash([5, 5]);
-    ctx.beginPath();
-    ctx.moveTo(margin.left, y);
-    ctx.lineTo(width - margin.right, y);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = color;
-    ctx.textAlign = "right";
-    ctx.textBaseline = "bottom";
-    ctx.fillText(label, width - margin.right - 2, y - 3);
-    ctx.restore();
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 1.25; ctx.setLineDash([5, 5]);
+    ctx.beginPath(); ctx.moveTo(m.left, y); ctx.lineTo(width - m.right, y); ctx.stroke();
+    ctx.setLineDash([]); ctx.fillStyle = color; ctx.textAlign = "right"; ctx.textBaseline = "bottom";
+    ctx.fillText(label, width - m.right - 2, y - 3); ctx.restore();
   }
-
   const dict = t();
-  drawRefLine(baseCap, "#64748b", dict.lg_base);
-  drawRefLine(ddFloor, "#f87171", `${dict.lg_dd} (${formatCompactINR(ddFloor)})`);
-  if (targetLine !== null) {
-    drawRefLine(targetLine, "#22c55e", `${dict.lg_target} (${formatCompactINR(targetLine)})`);
-  }
+  refLine(baseCap, "#64748b", dict.lg_base);
+  refLine(ddFloor, "#f87171", `${dict.lg_dd} (${formatCompactINR(ddFloor)})`);
+  if (targetLine !== null) refLine(targetLine, "#22c55e", `${dict.lg_target} (${formatCompactINR(targetLine)})`);
 
-  // इक्विटी कर्व्ह एरिया + लाईन
-  const latestEq = pts[pts.length - 1].equity;
-  const lineColor = latestEq >= baseCap ? "#22c55e" : "#f87171";
-
+  const lineColor = pts[pts.length - 1].equity >= baseCap ? "#22c55e" : "#f87171";
   state.chartCoords = pts.map((p, i) => ({ x: xOf(i), y: yOf(p.equity), data: p }));
-
   if (state.chartCoords.length > 1) {
-    const grad = ctx.createLinearGradient(0, margin.top, 0, height - margin.bottom);
-    if (latestEq >= baseCap) {
-      grad.addColorStop(0, "rgba(34, 197, 94, 0.28)");
-      grad.addColorStop(1, "rgba(34, 197, 94, 0.0)");
-    } else {
-      grad.addColorStop(0, "rgba(248, 113, 113, 0.28)");
-      grad.addColorStop(1, "rgba(248, 113, 113, 0.0)");
-    }
-
-    ctx.beginPath();
-    ctx.moveTo(state.chartCoords[0].x, yOf(yMin));
+    const grad = ctx.createLinearGradient(0, m.top, 0, height - m.bottom);
+    grad.addColorStop(0, pts[pts.length - 1].equity >= baseCap ? "rgba(34,197,94,0.28)" : "rgba(248,113,113,0.28)");
+    grad.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.beginPath(); ctx.moveTo(state.chartCoords[0].x, yOf(yMin));
     state.chartCoords.forEach((c) => ctx.lineTo(c.x, c.y));
-    ctx.lineTo(state.chartCoords[state.chartCoords.length - 1].x, yOf(yMin));
-    ctx.closePath();
-    ctx.fillStyle = grad;
-    ctx.fill();
-
-    ctx.beginPath();
-    state.chartCoords.forEach((c, idx) => {
-      if (idx === 0) ctx.moveTo(c.x, c.y);
-      else ctx.lineTo(c.x, c.y);
-    });
-    ctx.strokeStyle = lineColor;
-    ctx.lineWidth = 2.4;
-    ctx.stroke();
+    ctx.lineTo(state.chartCoords[state.chartCoords.length - 1].x, yOf(yMin)); ctx.closePath();
+    ctx.fillStyle = grad; ctx.fill();
+    ctx.beginPath(); state.chartCoords.forEach((c, i) => i === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y));
+    ctx.strokeStyle = lineColor; ctx.lineWidth = 2.4; ctx.stroke();
   }
+  const lc = state.chartCoords[state.chartCoords.length - 1];
+  ctx.beginPath(); ctx.arc(lc.x, lc.y, 4.5, 0, Math.PI * 2); ctx.fillStyle = lineColor; ctx.fill();
+  ctx.strokeStyle = "#091020"; ctx.lineWidth = 2; ctx.stroke();
 
-  // शेवटचा पॉईंट हायलाईट
-  const lastC = state.chartCoords[state.chartCoords.length - 1];
-  ctx.beginPath();
-  ctx.arc(lastC.x, lastC.y, 4.5, 0, Math.PI * 2);
-  ctx.fillStyle = lineColor;
-  ctx.fill();
-  ctx.strokeStyle = "#0a1122";
-  ctx.lineWidth = 2;
-  ctx.stroke();
+  ctx.fillStyle = "#64748b"; ctx.textBaseline = "top"; ctx.textAlign = "left"; ctx.fillText(pts[0].t, m.left, height - m.bottom + 7);
+  if (pts.length > 1) { ctx.textAlign = "right"; ctx.fillText(pts[pts.length - 1].t, width - m.right, height - m.bottom + 7); }
 
-  // X अक्ष पहिली व शेवटची वेळ
-  ctx.fillStyle = "#64748b";
-  ctx.textBaseline = "top";
-  ctx.textAlign = "left";
-  ctx.fillText(pts[0].t, margin.left, height - margin.bottom + 7);
-  if (pts.length > 1) {
-    ctx.textAlign = "right";
-    ctx.fillText(pts[pts.length - 1].t, width - margin.right, height - margin.bottom + 7);
-  }
-
-  // हॉवर इंडिकेटर
   if (hoverIndex >= 0 && hoverIndex < state.chartCoords.length) {
     const hc = state.chartCoords[hoverIndex];
-    ctx.save();
-    ctx.strokeStyle = "rgba(56, 189, 248, 0.55)";
-    ctx.lineWidth = 1;
-    ctx.setLineDash([3, 3]);
-    ctx.beginPath();
-    ctx.moveTo(hc.x, margin.top);
-    ctx.lineTo(hc.x, height - margin.bottom);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.beginPath();
-    ctx.arc(hc.x, hc.y, 6, 0, Math.PI * 2);
-    ctx.fillStyle = "#38bdf8";
-    ctx.fill();
-    ctx.restore();
+    ctx.save(); ctx.strokeStyle = "rgba(56,189,248,0.55)"; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(hc.x, m.top); ctx.lineTo(hc.x, height - m.bottom); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(hc.x, hc.y, 6, 0, Math.PI * 2); ctx.fillStyle = "#38bdf8"; ctx.fill(); ctx.restore();
   }
-
-  document.getElementById("chart-subtitle").textContent = dict.chart_sub_fmt(
-    dict[`stage_${state.stage}`],
-    pts.length
-  );
+  document.getElementById("chart-subtitle").textContent = dict.chart_sub_fmt(dict[`stage_${state.stage}`], pts.length);
   document.getElementById("lg-target-wrap").classList.toggle("hidden", !rules.hasTarget);
 }
 
-// =======================================================
-// ८. ट्रेडर सर्टिफिकेट (Canvas PNG जनरेटर)
-// =======================================================
+// Certificate Canvas
 function drawRoundedRect(ctx, x, y, w, h, r) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.lineTo(x + w - r, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-  ctx.lineTo(x + w, y + h - r);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  ctx.lineTo(x + r, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-  ctx.lineTo(x, y + r);
-  ctx.quadraticCurveTo(x, y, x + r, y);
-  ctx.closePath();
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+}
+
+function wrapCanvasText(ctx, text, x, y, maxW, lh) {
+  const words = text.split(" "); let line = "", cy = y;
+  for (let i = 0; i < words.length; i++) {
+    const test = line + words[i] + " ";
+    if (ctx.measureText(test).width > maxW && i > 0) { ctx.fillText(line.trim(), x, cy); line = words[i] + " "; cy += lh; }
+    else line = test;
+  }
+  ctx.fillText(line.trim(), x, cy);
 }
 
 function renderCertificateCanvas(cert) {
   const canvas = document.getElementById("certificate-canvas");
   if (!canvas || !cert) return;
-  const ctx = canvas.getContext("2d");
-  const W = canvas.width;
-  const H = canvas.height;
-  const dict = t();
-
-  // बॅकग्राउंड
-  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-  bgGrad.addColorStop(0, "#071022");
-  bgGrad.addColorStop(0.5, "#0d1b36");
-  bgGrad.addColorStop(1, "#061124");
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, W, H);
-
-  const glow = ctx.createRadialGradient(W / 2, H * 0.35, 30, W / 2, H * 0.35, 480);
-  if (cert.type === "DEMO_PAYOUT") {
-    glow.addColorStop(0, "rgba(250, 204, 21, 0.16)");
-  } else {
-    glow.addColorStop(0, "rgba(34, 197, 94, 0.16)");
-  }
-  glow.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, W, H);
-
-  // बाहेरील आणि आतील गोल्ड फ्रेम
+  const ctx = canvas.getContext("2d"), W = canvas.width, H = canvas.height, dict = t();
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#071022"); bg.addColorStop(0.5, "#0d1b36"); bg.addColorStop(1, "#061124");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   const accent = cert.type === "DEMO_PAYOUT" ? "#facc15" : "#4ade80";
-  ctx.strokeStyle = "rgba(250, 204, 21, 0.72)";
-  ctx.lineWidth = 4;
-  drawRoundedRect(ctx, 34, 34, W - 68, H - 68, 22);
-  ctx.stroke();
+  ctx.strokeStyle = "rgba(250,204,21,0.72)"; ctx.lineWidth = 4; drawRoundedRect(ctx, 34, 34, W - 68, H - 68, 22); ctx.stroke();
+  ctx.strokeStyle = "rgba(56,189,248,0.35)"; ctx.lineWidth = 1.5; drawRoundedRect(ctx, 50, 50, W - 100, H - 100, 16); ctx.stroke();
 
-  ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
-  ctx.lineWidth = 1.5;
-  drawRoundedRect(ctx, 50, 50, W - 100, H - 100, 16);
-  ctx.stroke();
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(-0.32);
+  ctx.font = "800 84px system-ui, sans-serif"; ctx.fillStyle = "rgba(148,163,184,0.065)";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("DEMO / SIMULATOR", 0, 0); ctx.restore();
 
-  // स्पष्ट DEMO वॉटरमार्क
-  ctx.save();
-  ctx.translate(W / 2, H / 2);
-  ctx.rotate(-0.32);
-  ctx.font = "800 84px system-ui, sans-serif";
-  ctx.fillStyle = "rgba(148, 163, 184, 0.065)";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText("DEMO / SIMULATOR", 0, 0);
-  ctx.restore();
-
-  // टॉप ब्रँड बॅज
-  ctx.fillStyle = "rgba(56, 189, 248, 0.16)";
-  drawRoundedRect(ctx, W / 2 - 190, 92, 380, 42, 21);
-  ctx.fill();
-  ctx.strokeStyle = "rgba(56, 189, 248, 0.5)";
-  ctx.lineWidth = 1.2;
-  ctx.stroke();
-
-  ctx.fillStyle = "#bae6fd";
-  ctx.font = '700 18px "Segoe UI", system-ui, sans-serif';
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
+  ctx.fillStyle = "rgba(56,189,248,0.16)"; drawRoundedRect(ctx, W / 2 - 190, 92, 380, 42, 21); ctx.fill();
+  ctx.strokeStyle = "rgba(56,189,248,0.5)"; ctx.lineWidth = 1.2; ctx.stroke();
+  ctx.fillStyle = "#bae6fd"; ctx.font = '700 18px "Segoe UI", system-ui, sans-serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   ctx.fillText("INDIAPROP SIM • DEMO PROTOTYPE", W / 2, 113);
 
-  // टायटल
-  ctx.fillStyle = accent;
-  ctx.font = '800 44px "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif';
+  ctx.fillStyle = accent; ctx.font = '800 44px "Noto Sans Devanagari", "Segoe UI", sans-serif';
   ctx.fillText(dict[`cert_title_${cert.type}`], W / 2, 198);
-
-  // सबटायटल
-  ctx.fillStyle = "#94a3b8";
-  ctx.font = '500 22px "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif';
+  ctx.fillStyle = "#94a3b8"; ctx.font = '500 22px "Noto Sans Devanagari", "Segoe UI", sans-serif';
   ctx.fillText(dict.cert_subtitle, W / 2, 268);
+  ctx.fillStyle = "#f8fafc"; ctx.font = '800 58px "Noto Sans Devanagari", "Segoe UI", sans-serif';
+  ctx.fillText((state.traderName || "").trim() || dict.cert_default_trader, W / 2, 344);
 
-  // ट्रेडरचे नाव
-  const displayName = (state.traderName || "").trim() || dict.cert_default_trader;
-  ctx.fillStyle = "#f8fafc";
-  ctx.font = '800 58px "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif';
-  ctx.fillText(displayName, W / 2, 344);
+  ctx.strokeStyle = "rgba(250,204,21,0.6)"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(W / 2 - 260, 388); ctx.lineTo(W / 2 + 260, 388); ctx.stroke();
+  ctx.fillStyle = accent; ctx.font = '800 48px "Segoe UI", system-ui, sans-serif';
+  ctx.fillText(cert.type === "DEMO_PAYOUT" ? formatINR(cert.payoutAmt || 0, false, 2) : formatINR(cert.netPnl || 0, true, 0), W / 2, 456);
 
-  // नावाखाली गोल्ड रेघ
-  ctx.strokeStyle = "rgba(250, 204, 21, 0.6)";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(W / 2 - 260, 388);
-  ctx.lineTo(W / 2 + 260, 388);
-  ctx.stroke();
-
-  // मुख्य अचिव्हमेंट रक्कम
-  const heroVal =
-    cert.type === "DEMO_PAYOUT"
-      ? formatINR(cert.payoutAmt || 0, false, 2)
-      : formatINR(cert.netPnl || 0, true, 0);
-  ctx.fillStyle = accent;
-  ctx.font = '800 48px "Segoe UI", system-ui, sans-serif';
-  ctx.fillText(heroVal, W / 2, 456);
-
-  // वर्णन (ओळ तुटून बसण्यासाठी wrap)
   const modelName = dict[cert.modelNameKey || "model_2step_name"];
-  const bodyText =
-    cert.type === "DEMO_PAYOUT"
-      ? dict.cert_body_payout(
-          formatINR(cert.capital),
-          formatINR(cert.payoutAmt || 0, false, 2),
-          cert.profitSplit,
-          formatINR(cert.netPnl || 0, false, 2)
-        )
-      : dict.cert_body_pass(
-          dict[`stage_${cert.stageKey}`],
-          modelName,
-          formatINR(cert.capital),
-          formatINR(cert.netPnl || 0, true, 2),
-          cert.tradingDaysCount
-        );
+  const body = cert.type === "DEMO_PAYOUT"
+    ? dict.cert_body_payout(formatINR(cert.capital), formatINR(cert.payoutAmt || 0, false, 2), cert.profitSplit, formatINR(cert.netPnl || 0, false, 2))
+    : dict.cert_body_pass(dict[`stage_${cert.stageKey}`], modelName, formatINR(cert.capital), formatINR(cert.netPnl || 0, true, 2), cert.tradingDaysCount);
+  ctx.fillStyle = "#cbd5e1"; ctx.font = '500 22px "Noto Sans Devanagari", "Segoe UI", sans-serif';
+  wrapCanvasText(ctx, body, W / 2, 514, 920, 32);
 
-  ctx.fillStyle = "#cbd5e1";
-  ctx.font = '500 22px "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif';
-  wrapCanvasText(ctx, bodyText, W / 2, 514, 920, 32);
-
-  // फूटर तपशील
-  ctx.strokeStyle = "rgba(148, 163, 184, 0.28)";
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(110, 606);
-  ctx.lineTo(W - 110, 606);
-  ctx.stroke();
-
-  const cols = [
-    [dict.cert_label_date, cert.issuedAt, 230],
-    [dict.cert_label_id, cert.id, W / 2],
-    [dict.cert_label_sign, dict.cert_sign_value, W - 230]
-  ];
-  cols.forEach(([lbl, val, x]) => {
-    ctx.fillStyle = "#94a3b8";
-    ctx.font = '600 16px "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif';
-    ctx.fillText(lbl, x, 636);
-    ctx.fillStyle = "#f1f5f9";
-    ctx.font = '700 20px "Segoe UI", system-ui, sans-serif';
-    ctx.fillText(val, x, 668);
+  ctx.strokeStyle = "rgba(148,163,184,0.28)"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(110, 606); ctx.lineTo(W - 110, 606); ctx.stroke();
+  [[dict.cert_label_date, cert.issuedAt, 230], [dict.cert_label_id, cert.id, W / 2], [dict.cert_label_sign, dict.cert_sign_value, W - 230]].forEach(([l, v, x]) => {
+    ctx.fillStyle = "#94a3b8"; ctx.font = '600 16px "Noto Sans Devanagari", "Segoe UI", sans-serif'; ctx.fillText(l, x, 636);
+    ctx.fillStyle = "#f1f5f9"; ctx.font = '700 20px "Segoe UI", system-ui, sans-serif'; ctx.fillText(v, x, 668);
   });
-}
-
-function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-  const words = text.split(" ");
-  let line = "";
-  let curY = y;
-  for (let i = 0; i < words.length; i++) {
-    const testLine = line + words[i] + " ";
-    if (ctx.measureText(testLine).width > maxWidth && i > 0) {
-      ctx.fillText(line.trim(), x, curY);
-      line = words[i] + " ";
-      curY += lineHeight;
-    } else {
-      line = testLine;
-    }
-  }
-  ctx.fillText(line.trim(), x, curY);
 }
 
 function renderCertModal() {
   document.getElementById("cert-count").textContent = String(state.certificates.length);
-  const nameInput = document.getElementById("cert-trader-name");
-  if (document.activeElement !== nameInput) {
-    nameInput.value = state.traderName;
-  }
-
-  const tabsEl = document.getElementById("cert-tabs");
-  const emptyEl = document.getElementById("cert-empty-state");
-  const printWrap = document.getElementById("certificate-print-area");
-  const actBar = document.getElementById("cert-actions-bar");
-
-  tabsEl.innerHTML = "";
+  const nameIn = document.getElementById("cert-trader-name");
+  if (document.activeElement !== nameIn) nameIn.value = state.traderName;
+  const tabs = document.getElementById("cert-tabs"), empty = document.getElementById("cert-empty-state");
+  const printWrap = document.getElementById("certificate-print-area"), actBar = document.getElementById("cert-actions-bar");
+  tabs.innerHTML = "";
   if (state.certificates.length === 0) {
-    emptyEl.classList.remove("hidden");
-    printWrap.classList.add("hidden");
-    actBar.classList.add("hidden");
-    return;
+    empty.classList.remove("hidden"); printWrap.classList.add("hidden"); actBar.classList.add("hidden"); return;
   }
-
-  emptyEl.classList.add("hidden");
-  printWrap.classList.remove("hidden");
-  actBar.classList.remove("hidden");
-
-  if (state.activeCertIndex >= state.certificates.length) {
-    state.activeCertIndex = 0;
-  }
-
+  empty.classList.add("hidden"); printWrap.classList.remove("hidden"); actBar.classList.remove("hidden");
+  if (state.activeCertIndex >= state.certificates.length) state.activeCertIndex = 0;
   const dict = t();
-  state.certificates.forEach((c, idx) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "tab-btn" + (idx === state.activeCertIndex ? " active" : "");
-    btn.textContent = `${dict[`cert_tab_${c.type}`]} (#${state.certificates.length - idx})`;
-    btn.addEventListener("click", () => {
-      state.activeCertIndex = idx;
-      renderCertModal();
-    });
-    tabsEl.appendChild(btn);
+  state.certificates.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "tab-btn" + (i === state.activeCertIndex ? " active" : "");
+    b.textContent = `${dict[`cert_tab_${c.type}`]} (#${state.certificates.length - i})`;
+    b.addEventListener("click", () => { state.activeCertIndex = i; renderCertModal(); });
+    tabs.appendChild(b);
   });
-
   renderCertificateCanvas(state.certificates[state.activeCertIndex]);
 }
 
-function openCertModal(index = 0) {
-  state.activeCertIndex = index;
-  document.getElementById("cert-modal").classList.remove("hidden");
-  renderCertModal();
+function openCertModal(i = 0) { state.activeCertIndex = i; document.getElementById("cert-modal").classList.remove("hidden"); renderCertModal(); }
+function closeCertModal() { document.getElementById("cert-modal").classList.add("hidden"); }
+
+// SL/TP Edit Modal
+function openSlTpModal(pos) {
+  state.editingPosRef = { instrumentKey: pos.instrumentKey, product: pos.product };
+  const live = getInstrumentInfo(pos.ref);
+  const ltp = live ? live.ltp : pos.avgPrice;
+  document.getElementById("sltp-pos-symbol").textContent = `${pos.symbol} (${pos.product})`;
+  document.getElementById("sltp-pos-meta").textContent = t().meta_sltp_pos(pos.qty > 0 ? `LONG +${pos.qty}` : `SHORT ${pos.qty}`, formatPrice(pos.avgPrice), formatPrice(ltp));
+  document.getElementById("sltp-input-sl").value = pos.slPrice !== null ? String(pos.slPrice) : "";
+  document.getElementById("sltp-input-tp").value = pos.tpPrice !== null ? String(pos.tpPrice) : "";
+  const fb = document.getElementById("sltp-feedback");
+  fb.textContent = ""; fb.className = "order-feedback";
+  document.getElementById("sltp-modal").classList.remove("hidden");
 }
 
-function closeCertModal() {
-  document.getElementById("cert-modal").classList.add("hidden");
-}
+function closeSlTpModal() { state.editingPosRef = null; document.getElementById("sltp-modal").classList.add("hidden"); }
 
-// =======================================================
-// ९. UI रेंडरिंग फंक्शन्स
-// =======================================================
+// UI Renderers
 function renderStageStepper() {
-  const dict = t();
-  const p = state.plan;
-  const wrap = document.getElementById("stage-stepper");
+  const dict = t(), p = state.plan, wrap = document.getElementById("stage-stepper");
   wrap.innerHTML = "";
-
-  const steps =
-    p.phase2Pct > 0
-      ? [
-          { key: "PHASE1", title: dict.stage_PHASE1, sub: dict.stage_sub_eval(p.phase1Pct) },
-          { key: "PHASE2", title: dict.stage_PHASE2, sub: dict.stage_sub_eval(p.phase2Pct) },
-          { key: "FUNDED", title: dict.stage_FUNDED, sub: dict.stage_sub_funded(p.profitSplit) }
-        ]
-      : [
-          { key: "PHASE1", title: dict.stage_PHASE1, sub: dict.stage_sub_eval(p.phase1Pct) },
-          { key: "FUNDED", title: dict.stage_FUNDED, sub: dict.stage_sub_funded(p.profitSplit) }
-        ];
-
-  const orderIdx = steps.findIndex((s) => s.key === state.stage);
-
+  const steps = p.phase2Pct > 0
+    ? [{ key: "PHASE1", title: dict.stage_PHASE1, sub: dict.stage_sub_eval(p.phase1Pct) }, { key: "PHASE2", title: dict.stage_PHASE2, sub: dict.stage_sub_eval(p.phase2Pct) }, { key: "FUNDED", title: dict.stage_FUNDED, sub: dict.stage_sub_funded(p.profitSplit) }]
+    : [{ key: "PHASE1", title: dict.stage_PHASE1, sub: dict.stage_sub_eval(p.phase1Pct) }, { key: "FUNDED", title: dict.stage_FUNDED, sub: dict.stage_sub_funded(p.profitSplit) }];
+  const curIdx = steps.findIndex((s) => s.key === state.stage);
   steps.forEach((s, idx) => {
     const card = document.createElement("div");
-    let cls = "stage-step";
-    let chipCls = "stage-chip locked";
-    let chipText = dict.stage_chip_locked;
-
-    if (idx < orderIdx) {
-      cls += " done";
-      chipCls = "stage-chip done";
-      chipText = dict.stage_chip_done;
-    } else if (idx === orderIdx) {
-      if (s.key === "FUNDED") {
-        cls += " funded-now";
-        chipCls = "stage-chip funded";
-        chipText = dict.stage_chip_funded;
-      } else {
-        cls += " current";
-        chipCls = "stage-chip current";
-        chipText = dict.stage_chip_current;
-      }
-    }
-
+    let cls = "stage-step", chipCls = "stage-chip locked", chipTxt = dict.stage_chip_locked;
+    if (idx < curIdx) { cls += " done"; chipCls = "stage-chip done"; chipTxt = dict.stage_chip_done; }
+    else if (idx === curIdx) { cls += s.key === "FUNDED" ? " funded-now" : " current"; chipCls = s.key === "FUNDED" ? "stage-chip funded" : "stage-chip current"; chipTxt = s.key === "FUNDED" ? dict.stage_chip_funded : dict.stage_chip_current; }
     card.className = cls;
-    const left = document.createElement("div");
-    left.className = "stage-step-left";
-    const strong = document.createElement("strong");
-    strong.textContent = s.title;
-    const small = document.createElement("small");
-    small.textContent = s.sub;
-    left.append(strong, small);
-
-    const chip = document.createElement("span");
-    chip.className = chipCls;
-    chip.textContent = chipText;
-
-    card.append(left, chip);
-    wrap.appendChild(card);
+    const left = document.createElement("div"); left.className = "stage-step-left";
+    const st = document.createElement("strong"); st.textContent = s.title;
+    const sm = document.createElement("small"); sm.textContent = s.sub;
+    left.append(st, sm);
+    const chip = document.createElement("span"); chip.className = chipCls; chip.textContent = chipTxt;
+    card.append(left, chip); wrap.appendChild(card);
   });
 }
 
 function renderPlanAndRisk() {
-  const dict = t();
-  const p = state.plan;
-  const rules = getStageRules();
-  const metrics = computeAccountMetrics();
-
+  const dict = t(), p = state.plan, rules = getStageRules(), m = computeAccountMetrics();
   document.getElementById("default-plan-banner").classList.toggle("hidden", !state.isDefaultPlan);
   document.getElementById("cert-count").textContent = String(state.certificates.length);
-
   document.getElementById("kpi-capital").textContent = formatINR(p.capital);
-  document.getElementById("kpi-equity").textContent = formatINR(metrics.equity);
-  document.getElementById("kpi-margin").textContent = formatINR(metrics.availableMargin);
-  document.getElementById("kpi-used-margin").textContent = `${dict.used_margin_prefix} ${formatINR(metrics.usedMargin)}`;
-  document.getElementById("kpi-charges").textContent = formatINR(metrics.totalCharges, false, 2);
+  document.getElementById("kpi-equity").textContent = formatINR(m.equity);
+  document.getElementById("kpi-margin").textContent = formatINR(m.availableMargin);
+  document.getElementById("kpi-used-margin").textContent = `${dict.used_margin_prefix} ${formatINR(m.usedMargin)}`;
+  document.getElementById("kpi-charges").textContent = formatINR(m.totalCharges, false, 2);
 
   const unEl = document.getElementById("kpi-unrealized-pnl");
-  unEl.textContent = formatINR(metrics.unrealizedPnl, true);
-  unEl.className = "kpi-value" + (metrics.unrealizedPnl > 0 ? " pos-text" : metrics.unrealizedPnl < 0 ? " neg-text" : "");
-
+  unEl.textContent = formatINR(m.unrealizedPnl, true); unEl.className = "kpi-value" + (m.unrealizedPnl > 0 ? " pos-text" : m.unrealizedPnl < 0 ? " neg-text" : "");
   const rlEl = document.getElementById("kpi-realized-pnl");
-  rlEl.textContent = formatINR(metrics.realizedNetClosed, true);
-  rlEl.className = "kpi-value" + (metrics.realizedNetClosed > 0 ? " pos-text" : metrics.realizedNetClosed < 0 ? " neg-text" : "");
+  rlEl.textContent = formatINR(m.realizedNetClosed, true); rlEl.className = "kpi-value" + (m.realizedNetClosed > 0 ? " pos-text" : m.realizedNetClosed < 0 ? " neg-text" : "");
 
-  // टार्गेट किंवा Funded पेआउट बॉक्स
-  const targetBlock = document.getElementById("target-meter-block");
-  const fundedBox = document.getElementById("funded-payout-box");
-  let targetPct = 0;
-
+  const tb = document.getElementById("target-meter-block"), fb = document.getElementById("funded-payout-box");
   if (rules.hasTarget) {
-    targetBlock.classList.remove("hidden");
-    fundedBox.classList.add("hidden");
-    const profitAmt = Math.max(0, metrics.netPnl);
-    targetPct = Math.min(100, (profitAmt / rules.targetAmt) * 100);
+    tb.classList.remove("hidden"); fb.classList.add("hidden");
+    const pr = Math.max(0, m.netPnl), pct = Math.min(100, (pr / rules.targetAmt) * 100);
     document.getElementById("meter-target-title").textContent = dict.meter_target_title(dict[`stage_${state.stage}`]);
-    document.getElementById("meter-target-label").textContent = `${formatINR(profitAmt)} / ${formatINR(rules.targetAmt)}`;
-    document.getElementById("meter-target-fill").style.width = `${targetPct}%`;
-    document.getElementById("meter-target-pct").textContent = `${targetPct.toFixed(1)}% ${dict.reached_word}`;
+    document.getElementById("meter-target-label").textContent = `${formatINR(pr)} / ${formatINR(rules.targetAmt)}`;
+    document.getElementById("meter-target-fill").style.width = `${pct}%`;
+    document.getElementById("meter-target-pct").textContent = `${pct.toFixed(1)}% ${dict.reached_word}`;
   } else {
-    targetBlock.classList.add("hidden");
-    fundedBox.classList.remove("hidden");
-    const eligibleShare = metrics.netPnl > 0 ? round2((metrics.netPnl * p.profitSplit) / 100) : 0;
-    const totalLogged = round2(state.demoPayouts.reduce((s, x) => s + x.amount, 0));
+    tb.classList.add("hidden"); fb.classList.remove("hidden");
     document.getElementById("funded-split-badge").textContent = dict.funded_split_fmt(p.profitSplit);
-    document.getElementById("funded-net-profit").textContent = formatINR(metrics.netPnl, true, 2);
-    document.getElementById("funded-share-amt").textContent = formatINR(eligibleShare, false, 2);
-    document.getElementById("funded-total-payouts").textContent = formatINR(totalLogged, false, 2);
-    document.getElementById("btn-request-payout").disabled = state.breached || metrics.netPnl <= 0;
+    document.getElementById("funded-net-profit").textContent = formatINR(m.netPnl, true, 2);
+    document.getElementById("funded-share-amt").textContent = formatINR(m.netPnl > 0 ? round2((m.netPnl * p.profitSplit) / 100) : 0, false, 2);
+    document.getElementById("funded-total-payouts").textContent = formatINR(round2(state.demoPayouts.reduce((s, x) => s + x.amount, 0)), false, 2);
+    document.getElementById("btn-request-payout").disabled = state.breached || m.netPnl <= 0;
   }
 
-  // ड्रॉडाऊन मीटर्स
-  const lossAmt = Math.max(0, -metrics.netPnl);
-  const dailyPct = Math.min(100, (lossAmt / rules.dailyDdAmt) * 100);
-  const maxPct = Math.min(100, (lossAmt / rules.maxDdAmt) * 100);
+  const loss = Math.max(0, -m.netPnl);
+  const dPct = Math.min(100, (loss / rules.dailyDdAmt) * 100), mPct = Math.min(100, (loss / rules.maxDdAmt) * 100);
+  const df = document.getElementById("meter-daily-fill"); df.style.width = `${dPct}%`; df.className = "meter-fill " + (dPct >= 100 ? "danger" : dPct >= 75 ? "warn" : "safe");
+  document.getElementById("meter-daily-label").textContent = `${formatINR(loss)} / ${formatINR(rules.dailyDdAmt)}`;
+  document.getElementById("meter-daily-pct").textContent = `${dPct.toFixed(1)}% ${dict.used_word} · ${formatINR(Math.max(0, rules.dailyDdAmt - loss))} ${dict.remaining_word}`;
+  const mf = document.getElementById("meter-max-fill"); mf.style.width = `${mPct}%`; mf.className = "meter-fill " + (mPct >= 100 ? "danger" : mPct >= 75 ? "warn" : "safe");
+  document.getElementById("meter-max-label").textContent = `${formatINR(loss)} / ${formatINR(rules.maxDdAmt)}`;
+  document.getElementById("meter-max-pct").textContent = `${mPct.toFixed(1)}% ${dict.used_word} · ${formatINR(Math.max(0, rules.maxDdAmt - loss))} ${dict.remaining_word}`;
 
-  const dailyFill = document.getElementById("meter-daily-fill");
-  dailyFill.style.width = `${dailyPct}%`;
-  dailyFill.className = "meter-fill " + (dailyPct >= 100 ? "danger" : dailyPct >= 75 ? "warn" : "safe");
-  document.getElementById("meter-daily-label").textContent = `${formatINR(lossAmt)} / ${formatINR(rules.dailyDdAmt)}`;
-  document.getElementById("meter-daily-pct").textContent =
-    `${dailyPct.toFixed(1)}% ${dict.used_word} · ${formatINR(Math.max(0, rules.dailyDdAmt - lossAmt))} ${dict.remaining_word}`;
+  const done = state.tradingDays.length, req = rules.minDays, daysFill = document.getElementById("meter-days-fill");
+  document.getElementById("days-tracker-sub").textContent = req === 0 ? dict.days_sub_zero : dict.days_sub_fmt(done, req);
+  daysFill.style.width = req === 0 ? "100%" : `${Math.min(100, (done / req) * 100)}%`;
+  const pills = document.getElementById("trading-days-pills"); pills.innerHTML = "";
+  if (done === 0) { const sp = document.createElement("span"); sp.className = "day-empty"; sp.textContent = dict.days_empty; pills.appendChild(sp); }
+  else state.tradingDays.forEach((d) => { const sp = document.createElement("span"); sp.className = "day-pill" + (d.simulated ? " sim" : ""); sp.textContent = d.simulated ? `${d.date} (${dict.day_sim_tag})` : d.date; pills.appendChild(sp); });
 
-  const maxFill = document.getElementById("meter-max-fill");
-  maxFill.style.width = `${maxPct}%`;
-  maxFill.className = "meter-fill " + (maxPct >= 100 ? "danger" : maxPct >= 75 ? "warn" : "safe");
-  document.getElementById("meter-max-label").textContent = `${formatINR(lossAmt)} / ${formatINR(rules.maxDdAmt)}`;
-  document.getElementById("meter-max-pct").textContent =
-    `${maxPct.toFixed(1)}% ${dict.used_word} · ${formatINR(Math.max(0, rules.maxDdAmt - lossAmt))} ${dict.remaining_word}`;
-
-  // डेली ट्रेडिंग डेज ट्रॅकर
-  const daysDone = state.tradingDays.length;
-  const reqDays = rules.minDays;
-  const daysFill = document.getElementById("meter-days-fill");
-  if (reqDays === 0) {
-    document.getElementById("days-tracker-sub").textContent = dict.days_sub_zero;
-    daysFill.style.width = "100%";
-  } else {
-    document.getElementById("days-tracker-sub").textContent = dict.days_sub_fmt(daysDone, reqDays);
-    daysFill.style.width = `${Math.min(100, (daysDone / reqDays) * 100)}%`;
-  }
-
-  const pillsWrap = document.getElementById("trading-days-pills");
-  pillsWrap.innerHTML = "";
-  if (state.tradingDays.length === 0) {
-    const empty = document.createElement("span");
-    empty.className = "day-empty";
-    empty.textContent = dict.days_empty;
-    pillsWrap.appendChild(empty);
-  } else {
-    state.tradingDays.forEach((d) => {
-      const span = document.createElement("span");
-      span.className = "day-pill" + (d.simulated ? " sim" : "");
-      span.textContent = d.simulated ? `${d.date} (${dict.day_sim_tag})` : d.date;
-      pillsWrap.appendChild(span);
-    });
-  }
-
-  // बॅज, अलर्ट बॅनर आणि प्रमोशन बटण
-  const badge = document.getElementById("account-status-badge");
-  const alertBanner = document.getElementById("account-alert-banner");
-  const alertText = document.getElementById("account-alert-text");
-  const bannerPromote = document.getElementById("banner-promote-btn");
-  const bannerCert = document.getElementById("banner-cert-btn");
-  const promoteCta = document.getElementById("btn-promote-stage");
-
-  bannerPromote.classList.add("hidden");
-  bannerCert.classList.add("hidden");
-  promoteCta.classList.add("hidden");
-
-  const eligible = canPromoteStage(metrics);
+  const badge = document.getElementById("account-status-badge"), ab = document.getElementById("account-alert-banner"), at = document.getElementById("account-alert-text");
+  const bp = document.getElementById("banner-promote-btn"), bc = document.getElementById("banner-cert-btn"), pc = document.getElementById("btn-promote-stage");
+  bp.classList.add("hidden"); bc.classList.add("hidden"); pc.classList.add("hidden");
   if (state.breached) {
-    badge.className = "status-badge breached";
-    badge.textContent = dict.status_breached;
-    alertBanner.className = "alert-banner breached";
-    alertText.textContent = state.breachReason === "max" ? dict.alert_breached_max : dict.alert_breached_daily;
-  } else if (eligible) {
-    badge.className = "status-badge passed";
-    badge.textContent = dict.status_passed;
-    alertBanner.className = "alert-banner passed";
-    alertText.textContent = dict.alert_ready_promote(dict[`stage_${state.stage}`], dict[`stage_${rules.nextStage}`]);
-    bannerPromote.textContent = dict[`promote_to_${rules.nextStage}`];
-    bannerPromote.classList.remove("hidden");
-    promoteCta.textContent = dict[`promote_to_${rules.nextStage}`];
-    promoteCta.classList.remove("hidden");
-  } else if (rules.hasTarget && metrics.netPnl >= rules.targetAmt && daysDone < reqDays) {
-    badge.className = "status-badge warning";
-    badge.textContent = dict.status_wait_days;
-    alertBanner.className = "alert-banner waiting";
-    alertText.textContent = dict.alert_wait_days(dict[`stage_${state.stage}`], reqDays - daysDone);
+    badge.className = "status-badge breached"; badge.textContent = dict.status_breached;
+    ab.className = "alert-banner breached"; at.textContent = state.breachReason === "max" ? dict.alert_breached_max : dict.alert_breached_daily;
+  } else if (canPromoteStage(m)) {
+    badge.className = "status-badge passed"; badge.textContent = dict.status_passed;
+    ab.className = "alert-banner passed"; at.textContent = dict.alert_ready_promote(dict[`stage_${state.stage}`], dict[`stage_${rules.nextStage}`]);
+    bp.textContent = dict[`promote_to_${rules.nextStage}`]; bp.classList.remove("hidden");
+    pc.textContent = dict[`promote_to_${rules.nextStage}`]; pc.classList.remove("hidden");
+  } else if (rules.hasTarget && m.netPnl >= rules.targetAmt && done < req) {
+    badge.className = "status-badge warning"; badge.textContent = dict.status_wait_days;
+    ab.className = "alert-banner waiting"; at.textContent = dict.alert_wait_days(dict[`stage_${state.stage}`], req - done);
   } else if (state.stage === "FUNDED") {
-    badge.className = "status-badge funded";
-    badge.textContent = dict.status_funded;
-    if (state.certificates.length > 0) {
-      alertBanner.className = "alert-banner passed";
-      alertText.textContent = `${dict.stage_FUNDED} — ${dict.funded_split_fmt(p.profitSplit)}`;
-      bannerCert.classList.remove("hidden");
-    } else {
-      alertBanner.className = "alert-banner hidden";
-    }
-  } else if (dailyPct >= 75 || maxPct >= 75) {
-    badge.className = "status-badge warning";
-    badge.textContent = dict.status_warning;
-    alertBanner.className = "alert-banner hidden";
-  } else {
-    badge.className = "status-badge active";
-    badge.textContent = dict.status_active;
-    alertBanner.className = "alert-banner hidden";
-  }
+    badge.className = "status-badge funded"; badge.textContent = dict.status_funded;
+    if (state.certificates.length > 0) { ab.className = "alert-banner passed"; at.textContent = `${dict.stage_FUNDED} — ${dict.funded_split_fmt(p.profitSplit)}`; bc.classList.remove("hidden"); }
+    else ab.className = "alert-banner hidden";
+  } else if (dPct >= 75 || mPct >= 75) { badge.className = "status-badge warning"; badge.textContent = dict.status_warning; ab.className = "alert-banner hidden"; }
+  else { badge.className = "status-badge active"; badge.textContent = dict.status_active; ab.className = "alert-banner hidden"; }
 
-  const modelKey = p.modelNameKey === "model_1step_name" ? "model_1step_name" : "model_2step_name";
-  document.getElementById("plan-model-name").textContent = dict[modelKey];
+  document.getElementById("plan-model-name").textContent = dict[p.modelNameKey === "model_1step_name" ? "model_1step_name" : "model_2step_name"];
   document.getElementById("plan-stage-name").textContent = dict[`stage_${state.stage}`];
   document.getElementById("plan-split-text").textContent = `${p.profitSplit}%`;
   document.getElementById("plan-fee-text").textContent = formatINR(p.totalFee);
 }
 
 function populateProductOptions() {
-  const dict = t();
-  const sel = document.getElementById("ord-product");
-  const info = getInstrumentInfo(state.selected);
-  const isOpt = info && info.kind === "option";
-
-  const validValues = isOpt ? ["MIS", "NRML"] : ["MIS", "CNC"];
-  if (!validValues.includes(state.product)) state.product = "MIS";
-
+  const dict = t(), sel = document.getElementById("ord-product"), info = getInstrumentInfo(state.selected);
+  const kind = info ? info.kind : "equity";
+  const valid = kind === "equity" ? ["MIS", "CNC"] : ["MIS", "NRML"];
+  if (!valid.includes(state.product)) state.product = "MIS";
   sel.innerHTML = "";
-  const opts = isOpt
-    ? [
-        { value: "MIS", label: dict.prod_mis_opt },
-        { value: "NRML", label: dict.prod_nrml_opt }
-      ]
-    : [
-        { value: "MIS", label: dict.prod_mis_eq },
-        { value: "CNC", label: dict.prod_cnc_eq }
-      ];
-
-  opts.forEach((o) => {
-    const el = document.createElement("option");
-    el.value = o.value;
-    el.textContent = o.label;
-    sel.appendChild(el);
-  });
+  const opts = kind === "future"
+    ? [{ value: "MIS", label: dict.prod_mis_fut }, { value: "NRML", label: dict.prod_nrml_fut }]
+    : kind === "option"
+      ? [{ value: "MIS", label: dict.prod_mis_opt }, { value: "NRML", label: dict.prod_nrml_opt }]
+      : [{ value: "MIS", label: dict.prod_mis_eq }, { value: "CNC", label: dict.prod_cnc_eq }];
+  opts.forEach((o) => { const el = document.createElement("option"); el.value = o.value; el.textContent = o.label; sel.appendChild(el); });
   sel.value = state.product;
 }
 
 function renderQtyChips() {
-  const info = getInstrumentInfo(state.selected);
-  const isOpt = info && info.kind === "option";
-  const presets = isOpt ? [1, 2, 5, 10] : [1, 10, 50, 100];
-  const container = document.getElementById("qty-chips");
-  container.innerHTML = "";
-
-  presets.forEach((val) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn-chip";
-    btn.textContent = isOpt ? `${val} lot` : `${val}`;
-    btn.addEventListener("click", () => {
-      state.qtyInput = val;
-      document.getElementById("ord-qty-input").value = String(val);
-      renderOrderBox();
-    });
-    container.appendChild(btn);
+  const info = getInstrumentInfo(state.selected), isLot = info && info.kind !== "equity";
+  const container = document.getElementById("qty-chips"); container.innerHTML = "";
+  (isLot ? [1, 2, 5, 10] : [1, 10, 50, 100]).forEach((v) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn-chip";
+    b.textContent = isLot ? `${v} lot` : String(v);
+    b.addEventListener("click", () => { state.qtyInput = v; document.getElementById("ord-qty-input").value = String(v); renderOrderBox(); });
+    container.appendChild(b);
   });
 }
 
 function renderOrderBox() {
-  const dict = t();
-  const info = getInstrumentInfo(state.selected);
-  const metrics = computeAccountMetrics();
-
+  const dict = t(), info = getInstrumentInfo(state.selected), m = computeAccountMetrics();
   document.getElementById("side-buy-btn").classList.toggle("active", state.orderSide === "BUY");
   document.getElementById("side-sell-btn").classList.toggle("active", state.orderSide === "SELL");
-  const limitInput = document.getElementById("ord-limit-price");
-  limitInput.disabled = state.orderType !== "LIMIT";
-
+  const limIn = document.getElementById("ord-limit-price"); limIn.disabled = state.orderType !== "LIMIT";
   const btn = document.getElementById("place-order-btn");
   btn.className = `place-order-btn ${state.orderSide === "BUY" ? "buy" : "sell"}`;
 
@@ -2194,232 +1353,153 @@ function renderOrderBox() {
     document.getElementById("ord-ltp").textContent = "—";
     document.getElementById("ord-chg").textContent = "—";
     document.getElementById("ord-meta").textContent = dict.sel_empty_hint;
-    btn.textContent = dict.place_btn_idle;
-    btn.disabled = true;
-    return;
+    btn.textContent = dict.place_btn_idle; btn.disabled = true; return;
   }
 
   document.getElementById("ord-symbol").textContent = info.symbol;
-  document.getElementById("ord-type-tag").textContent =
-    info.kind === "equity" ? dict.type_equity : info.side === "ce" ? dict.type_option_ce : dict.type_option_pe;
+  document.getElementById("ord-type-tag").textContent = info.kind === "equity" ? dict.type_equity : info.kind === "future" ? dict.type_future : info.side === "ce" ? dict.type_option_ce : dict.type_option_pe;
   document.getElementById("ord-ltp").textContent = `₹${formatPrice(info.ltp)}`;
-  const chgEl = document.getElementById("ord-chg");
-  chgEl.textContent = formatSignedPct(info.chgPct);
-  chgEl.className = info.chgPct >= 0 ? "pos-text" : "neg-text";
+  const chgEl = document.getElementById("ord-chg"); chgEl.textContent = formatSignedPct(info.chgPct); chgEl.className = info.chgPct >= 0 ? "pos-text" : "neg-text";
+
+  const pcts = getQuickSlTpPcts(info.kind);
+  document.getElementById("btn-quick-sl").textContent = `SL ${state.orderSide === "BUY" ? "-" : "+"}${pcts.sl}%`;
+  document.getElementById("btn-quick-tp").textContent = `TP ${state.orderSide === "BUY" ? "+" : "-"}${pcts.tp}%`;
 
   if (info.kind === "equity") {
     document.getElementById("ord-meta").textContent = dict.meta_equity(info.name);
     document.getElementById("ord-qty-label").textContent = dict.lbl_qty_shares;
+  } else if (info.kind === "future") {
+    const expL = info.expiry === "next" ? dict.exp_next : dict.exp_near;
+    document.getElementById("ord-meta").textContent = dict.meta_future(info.index, expL, info.lotSize, formatPrice(info.spot), formatCompactOI(info.oi));
+    document.getElementById("ord-qty-label").textContent = dict.lbl_qty_lots;
   } else {
-    const expLbl = info.expiry === "monthly" ? dict.exp_monthly : dict.exp_near;
-    document.getElementById("ord-meta").textContent = dict.meta_option(
-      info.index,
-      expLbl,
-      info.lotSize,
-      formatCompactOI(info.oi),
-      info.iv.toFixed(1)
-    );
+    const expL = info.expiry === "monthly" ? dict.exp_monthly : dict.exp_near;
+    document.getElementById("ord-meta").textContent = dict.meta_option(info.index, expL, info.lotSize, formatCompactOI(info.oi), info.iv.toFixed(1));
     document.getElementById("ord-qty-label").textContent = dict.lbl_qty_lots;
   }
 
   const rawQty = Math.max(0, Math.floor(Number(document.getElementById("ord-qty-input").value) || 0));
-  const totalUnits = info.kind === "option" ? rawQty * info.lotSize : rawQty;
-  document.getElementById("ord-qty-hint").textContent =
-    info.kind === "option" ? dict.lot_qty_hint(rawQty, info.lotSize, totalUnits) : dict.eq_qty_hint(totalUnits);
-
-  const previewPrice =
-    state.orderType === "LIMIT" && Number(limitInput.value) > 0 ? Number(limitInput.value) : info.ltp;
-
-  const extraMargin =
-    totalUnits > 0 ? calculateExtraMargin(info, state.product, state.orderSide, previewPrice, totalUnits) : 0;
-  const chg = calculateCharges({
-    kind: info.kind,
-    product: state.product,
-    side: state.orderSide,
-    price: previewPrice,
-    qty: totalUnits
-  });
-  const taxesOnly = round2(chg.total - chg.brokerage);
+  const units = info.kind === "equity" ? rawQty : rawQty * info.lotSize;
+  document.getElementById("ord-qty-hint").textContent = info.kind === "equity" ? dict.eq_qty_hint(units) : dict.lot_qty_hint(rawQty, info.lotSize, units);
+  const price = state.orderType === "LIMIT" && Number(limIn.value) > 0 ? Number(limIn.value) : info.ltp;
+  const exMar = units > 0 ? calculateExtraMargin(info, state.product, state.orderSide, price, units) : 0;
+  const chg = calculateCharges({ kind: info.kind, product: state.product, side: state.orderSide, price, qty: units });
 
   document.getElementById("prev-value").textContent = formatINR(chg.turnover);
-  const reqEl = document.getElementById("prev-margin");
-  reqEl.textContent = formatINR(extraMargin);
-  reqEl.className = extraMargin > metrics.availableMargin ? "neg-text" : "";
-  document.getElementById("prev-avail-margin").textContent = formatINR(metrics.availableMargin);
+  const reqEl = document.getElementById("prev-margin"); reqEl.textContent = formatINR(exMar); reqEl.className = exMar > m.availableMargin ? "neg-text" : "";
+  document.getElementById("prev-avail-margin").textContent = formatINR(m.availableMargin);
   document.getElementById("prev-brokerage").textContent = formatINR(chg.brokerage, false, 2);
-  document.getElementById("prev-taxes").textContent = formatINR(taxesOnly, false, 2);
+  document.getElementById("prev-taxes").textContent = formatINR(round2(chg.total - chg.brokerage), false, 2);
   document.getElementById("prev-total-charges").textContent = formatINR(chg.total, false, 2);
-
   document.getElementById("det-stt").textContent = formatINR(chg.stt, false, 2);
   document.getElementById("det-exch").textContent = formatINR(chg.exch, false, 2);
   document.getElementById("det-sebi").textContent = formatINR(chg.sebi, false, 2);
   document.getElementById("det-stamp").textContent = formatINR(chg.stamp, false, 2);
   document.getElementById("det-gst").textContent = formatINR(chg.gst, false, 2);
 
-  if (state.breached) {
-    btn.textContent = dict.place_btn_breached;
-    btn.disabled = true;
-  } else {
-    btn.textContent = dict.place_btn_fmt(state.orderSide, info.symbol);
-    btn.disabled = false;
-  }
+  btn.textContent = state.breached ? dict.place_btn_breached : dict.place_btn_fmt(state.orderSide, info.symbol);
+  btn.disabled = state.breached;
+}
+
+function renderFutures() {
+  const dict = t(), tbody = document.getElementById("futures-body");
+  tbody.innerHTML = "";
+  state.futures.forEach((f) => {
+    const cfg = INDEX_CONFIG[f.index], basis = f.ltp - cfg.spot;
+    const chg = f.ltp - f.prevClose, chgPct = (chg / f.prevClose) * 100;
+    const lotMar = round2(f.ltp * cfg.demoLotSize * FUTURE_MARGIN_PCT_MIS);
+    const isSel = state.selected && state.selected.kind === "future" && state.selected.futId === f.id;
+    const tr = document.createElement("tr");
+    tr.className = "stock-row" + (isSel ? " selected" : "");
+    tr.addEventListener("click", () => selectInstrument({ kind: "future", futId: f.id }));
+
+    const cells = [
+      { txt: f.label, cls: "align-left stock-sym" },
+      { txt: f.expiry === "next" ? dict.exp_next : dict.exp_near },
+      { txt: formatPrice(cfg.spot) },
+      { txt: `${basis >= 0 ? "+" : ""}${basis.toFixed(2)}`, cls: basis >= 0 ? "pos-text" : "neg-text" },
+      { txt: String(cfg.demoLotSize) },
+      { txt: formatCompactOI(f.oi) },
+      { txt: formatPrice(f.ltp), cls: "stock-sym" },
+      { txt: `${chg >= 0 ? "+" : ""}${chg.toFixed(2)} (${formatSignedPct(chgPct)})`, cls: chg >= 0 ? "pos-text" : "neg-text" },
+      { txt: formatINR(lotMar), cls: "accent-blue" }
+    ];
+    cells.forEach((c) => { const td = document.createElement("td"); if (c.cls) td.className = c.cls; td.textContent = c.txt; tr.appendChild(td); });
+    tbody.appendChild(tr);
+  });
 }
 
 function renderWatchlist() {
-  const dict = t();
-  const tbody = document.getElementById("watchlist-body");
+  const dict = t(), tbody = document.getElementById("watchlist-body");
   tbody.innerHTML = "";
-
   const q = state.searchQuery.trim().toLowerCase();
-  const filtered = state.stocks.filter((s) => {
-    const matchesSector = state.sectorFilter === "all" || s.sector === state.sectorFilter;
-    const matchesText = !q || s.symbol.toLowerCase().includes(q) || s.name.toLowerCase().includes(q);
-    return matchesSector && matchesText;
-  });
-
+  const filtered = state.stocks.filter((s) => (state.sectorFilter === "all" || s.sector === state.sectorFilter) && (!q || s.symbol.toLowerCase().includes(q) || s.name.toLowerCase().includes(q)));
   document.getElementById("watchlist-count").textContent = `${filtered.length} / ${state.stocks.length}`;
-
   if (filtered.length === 0) {
-    const tr = document.createElement("tr");
-    const td = document.createElement("td");
-    td.colSpan = 3;
-    td.className = "empty-cell";
-    td.textContent = dict.empty_watchlist;
-    tr.appendChild(td);
-    tbody.appendChild(tr);
-    return;
+    const tr = document.createElement("tr"), td = document.createElement("td");
+    td.colSpan = 3; td.className = "empty-cell"; td.textContent = dict.empty_watchlist; tr.appendChild(td); tbody.appendChild(tr); return;
   }
-
-  filtered.forEach((stock) => {
-    const chg = stock.ltp - stock.prevClose;
-    const chgPct = (chg / stock.prevClose) * 100;
-    const isSel =
-      state.selected && state.selected.kind === "equity" && state.selected.symbol === stock.symbol;
-
+  filtered.forEach((s) => {
+    const chg = s.ltp - s.prevClose, pct = (chg / s.prevClose) * 100;
     const tr = document.createElement("tr");
-    tr.className = "stock-row" + (isSel ? " selected" : "");
-    tr.addEventListener("click", () => selectInstrument({ kind: "equity", symbol: stock.symbol }));
-
-    const tdSym = document.createElement("td");
-    tdSym.className = "align-left";
-    const symSpan = document.createElement("span");
-    symSpan.className = "stock-sym";
-    symSpan.textContent = stock.symbol;
-    const nameSpan = document.createElement("span");
-    nameSpan.className = "stock-name";
-    nameSpan.textContent = stock.name;
-    tdSym.append(symSpan, nameSpan);
-
-    const tdLtp = document.createElement("td");
-    tdLtp.textContent = formatPrice(stock.ltp);
-
-    const tdChg = document.createElement("td");
-    tdChg.className = chg >= 0 ? "pos-text" : "neg-text";
-    tdChg.textContent = `${chg >= 0 ? "+" : ""}${chg.toFixed(2)} (${formatSignedPct(chgPct)})`;
-
-    tr.append(tdSym, tdLtp, tdChg);
-    tbody.appendChild(tr);
+    tr.className = "stock-row" + (state.selected && state.selected.kind === "equity" && state.selected.symbol === s.symbol ? " selected" : "");
+    tr.addEventListener("click", () => selectInstrument({ kind: "equity", symbol: s.symbol }));
+    const td1 = document.createElement("td"); td1.className = "align-left";
+    const sp1 = document.createElement("span"); sp1.className = "stock-sym"; sp1.textContent = s.symbol;
+    const sp2 = document.createElement("span"); sp2.className = "stock-name"; sp2.textContent = s.name; td1.append(sp1, sp2);
+    const td2 = document.createElement("td"); td2.textContent = formatPrice(s.ltp);
+    const td3 = document.createElement("td"); td3.className = chg >= 0 ? "pos-text" : "neg-text"; td3.textContent = `${chg >= 0 ? "+" : ""}${chg.toFixed(2)} (${formatSignedPct(pct)})`;
+    tr.append(td1, td2, td3); tbody.appendChild(tr);
   });
 }
 
 function makeOptionLtpCell(row, side, isItm) {
   const td = document.createElement("td");
   if (isItm) td.className = side === "ce" ? "itm-ce" : "itm-pe";
-  const opt = row[side];
-
-  const isSel =
-    state.selected &&
-    state.selected.kind === "option" &&
-    state.selected.index === state.activeIndex &&
-    state.selected.expiry === state.activeExpiry &&
-    state.selected.strike === row.strike &&
-    state.selected.side === side;
-
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "ltp-btn" + (isSel ? " selected" : "");
-  btn.textContent = formatPrice(opt.ltp);
-  btn.addEventListener("click", () =>
-    selectInstrument({
-      kind: "option",
-      index: state.activeIndex,
-      expiry: state.activeExpiry,
-      bookKey: `${state.activeIndex}:${state.activeExpiry}`,
-      strike: row.strike,
-      side
-    })
-  );
-  td.appendChild(btn);
-  return td;
+  const isSel = state.selected && state.selected.kind === "option" && state.selected.index === state.activeIndex && state.selected.expiry === state.activeExpiry && state.selected.strike === row.strike && state.selected.side === side;
+  const b = document.createElement("button"); b.type = "button"; b.className = "ltp-btn" + (isSel ? " selected" : "");
+  b.textContent = formatPrice(row[side].ltp);
+  b.addEventListener("click", () => selectInstrument({ kind: "option", index: state.activeIndex, expiry: state.activeExpiry, bookKey: `${state.activeIndex}:${state.activeExpiry}`, strike: row.strike, side }));
+  td.appendChild(b); return td;
 }
 
 function renderOptionChain() {
-  const cfg = INDEX_CONFIG[state.activeIndex];
-  const book = state.optionBooks[`${state.activeIndex}:${state.activeExpiry}`];
-  const tbody = document.getElementById("oc-body");
-  tbody.innerHTML = "";
-
-  let totalCeOi = 0;
-  let totalPeOi = 0;
-
+  const cfg = INDEX_CONFIG[state.activeIndex], book = state.optionBooks[`${state.activeIndex}:${state.activeExpiry}`];
+  const tbody = document.getElementById("oc-body"); tbody.innerHTML = "";
+  let tCe = 0, tPe = 0;
   book.forEach((row) => {
-    totalCeOi += row.ce.oi;
-    totalPeOi += row.pe.oi;
-
-    const ceItm = row.strike < cfg.spot;
-    const peItm = row.strike > cfg.spot;
-    const ceChgPct = ((row.ce.ltp - row.ce.baseLtp) / row.ce.baseLtp) * 100;
-    const peChgPct = ((row.pe.ltp - row.pe.baseLtp) / row.pe.baseLtp) * 100;
-
-    const tr = document.createElement("tr");
-    if (row.isAtm) tr.className = "atm-row";
-
-    const tdCeOi = document.createElement("td");
-    tdCeOi.textContent = formatCompactOI(row.ce.oi);
-    if (ceItm) tdCeOi.className = "itm-ce";
-
-    const tdCeIv = document.createElement("td");
-    tdCeIv.textContent = row.ce.iv.toFixed(1);
-    if (ceItm) tdCeIv.className = "itm-ce";
-
-    const tdCeChg = document.createElement("td");
-    tdCeChg.textContent = formatSignedPct(ceChgPct);
-    tdCeChg.className = `${ceItm ? "itm-ce " : ""}${ceChgPct >= 0 ? "pos-text" : "neg-text"}`;
-
-    const tdCeLtp = makeOptionLtpCell(row, "ce", ceItm);
-
-    const tdStrike = document.createElement("td");
-    tdStrike.className = "strike-cell";
-    tdStrike.textContent = String(row.strike);
-    if (row.isAtm) {
-      const atm = document.createElement("span");
-      atm.className = "atm-tag";
-      atm.textContent = "ATM";
-      tdStrike.appendChild(atm);
-    }
-
-    const tdPeLtp = makeOptionLtpCell(row, "pe", peItm);
-
-    const tdPeChg = document.createElement("td");
-    tdPeChg.textContent = formatSignedPct(peChgPct);
-    tdPeChg.className = `${peItm ? "itm-pe " : ""}${peChgPct >= 0 ? "pos-text" : "neg-text"}`;
-
-    const tdPeIv = document.createElement("td");
-    tdPeIv.textContent = row.pe.iv.toFixed(1);
-    if (peItm) tdPeIv.className = "itm-pe";
-
-    const tdPeOi = document.createElement("td");
-    tdPeOi.textContent = formatCompactOI(row.pe.oi);
-    if (peItm) tdPeOi.className = "itm-pe";
-
-    tr.append(tdCeOi, tdCeIv, tdCeChg, tdCeLtp, tdStrike, tdPeLtp, tdPeChg, tdPeIv, tdPeOi);
+    tCe += row.ce.oi; tPe += row.pe.oi;
+    const ceItm = row.strike < cfg.spot, peItm = row.strike > cfg.spot;
+    const ceChg = ((row.ce.ltp - row.ce.baseLtp) / row.ce.baseLtp) * 100;
+    const peChg = ((row.pe.ltp - row.pe.baseLtp) / row.pe.baseLtp) * 100;
+    const tr = document.createElement("tr"); if (row.isAtm) tr.className = "atm-row";
+    const mk = (txt, cls) => { const td = document.createElement("td"); if (cls) td.className = cls; td.textContent = txt; return td; };
+    const tdSt = mk(String(row.strike), "strike-cell");
+    if (row.isAtm) { const tag = document.createElement("span"); tag.className = "atm-tag"; tag.textContent = "ATM"; tdSt.appendChild(tag); }
+    tr.append(
+      mk(formatCompactOI(row.ce.oi), ceItm ? "itm-ce" : ""),
+      mk(row.ce.iv.toFixed(1), ceItm ? "itm-ce" : ""),
+      mk(formatSignedPct(ceChg), `${ceItm ? "itm-ce " : ""}${ceChg >= 0 ? "pos-text" : "neg-text"}`),
+      makeOptionLtpCell(row, "ce", ceItm),
+      tdSt,
+      makeOptionLtpCell(row, "pe", peItm),
+      mk(formatSignedPct(peChg), `${peItm ? "itm-pe " : ""}${peChg >= 0 ? "pos-text" : "neg-text"}`),
+      mk(row.pe.iv.toFixed(1), peItm ? "itm-pe" : ""),
+      mk(formatCompactOI(row.pe.oi), peItm ? "itm-pe" : "")
+    );
     tbody.appendChild(tr);
   });
-
   document.getElementById("oc-spot-price").textContent = formatPrice(cfg.spot);
-  const pcr = totalCeOi > 0 ? totalPeOi / totalCeOi : 1;
-  document.getElementById("oc-pcr").textContent = pcr.toFixed(2);
+  document.getElementById("oc-pcr").textContent = (tCe > 0 ? tPe / tCe : 1).toFixed(2);
   document.getElementById("oc-lot-size").textContent = String(cfg.demoLotSize);
+}
+
+function buildSlTpCell(sl, tp) {
+  const td = document.createElement("td"); td.className = "sltp-cell";
+  if (sl === null && tp === null) { td.textContent = "—"; return td; }
+  if (sl !== null) { const s = document.createElement("span"); s.className = "sl-txt"; s.textContent = `SL: ₹${formatPrice(sl)}`; td.appendChild(s); }
+  if (tp !== null) { const p = document.createElement("span"); p.className = "tp-txt"; p.textContent = `TP: ₹${formatPrice(tp)}`; td.appendChild(p); }
+  return td;
 }
 
 function renderBlotter() {
@@ -2427,240 +1507,78 @@ function renderBlotter() {
   document.getElementById("count-positions").textContent = String(state.positions.length);
   document.getElementById("count-pending").textContent = String(state.pendingOrders.length);
   document.getElementById("count-trades").textContent = String(state.closedTrades.length);
+  document.getElementById("btn-close-all").classList.toggle("hidden", !(state.activeTab === "positions" && state.positions.length > 0));
 
-  document.getElementById("btn-close-all").classList.toggle(
-    "hidden",
-    !(state.activeTab === "positions" && state.positions.length > 0)
-  );
-
-  const posBody = document.getElementById("positions-body");
-  posBody.innerHTML = "";
+  const pBody = document.getElementById("positions-body"); pBody.innerHTML = "";
   if (state.positions.length === 0) {
+    const tr = document.createElement("tr"), td = document.createElement("td"); td.colSpan = 9; td.className = "empty-cell"; td.textContent = dict.empty_positions; tr.appendChild(td); pBody.appendChild(tr);
+  } else state.positions.forEach((pos) => {
+    const live = getInstrumentInfo(pos.ref), ltp = live ? live.ltp : pos.avgPrice, mtm = round2((ltp - pos.avgPrice) * pos.qty);
     const tr = document.createElement("tr");
-    const td = document.createElement("td");
-    td.colSpan = 8;
-    td.className = "empty-cell";
-    td.textContent = dict.empty_positions;
-    tr.appendChild(td);
-    posBody.appendChild(tr);
-  } else {
-    state.positions.forEach((pos) => {
-      const live = getInstrumentInfo(pos.ref);
-      const ltp = live ? live.ltp : pos.avgPrice;
-      const mtm = round2((ltp - pos.avgPrice) * pos.qty);
-      const tr = document.createElement("tr");
-
-      const tdSym = document.createElement("td");
-      tdSym.className = "align-left";
-      tdSym.textContent = pos.symbol;
-
-      const tdProd = document.createElement("td");
-      tdProd.textContent = pos.product;
-
-      const tdQty = document.createElement("td");
-      tdQty.className = pos.qty > 0 ? "pos-text" : "neg-text";
-      tdQty.textContent = pos.qty > 0 ? `+${pos.qty}` : String(pos.qty);
-
-      const tdAvg = document.createElement("td");
-      tdAvg.textContent = formatPrice(pos.avgPrice);
-
-      const tdLtp = document.createElement("td");
-      tdLtp.textContent = formatPrice(ltp);
-
-      const tdMar = document.createElement("td");
-      tdMar.textContent = formatINR(pos.marginBlocked);
-
-      const tdMtm = document.createElement("td");
-      tdMtm.className = mtm > 0 ? "pos-text" : mtm < 0 ? "neg-text" : "";
-      tdMtm.textContent = formatINR(mtm, true, 2);
-
-      const tdAct = document.createElement("td");
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn-chip neg";
-      btn.textContent = dict.btn_exit;
-      btn.addEventListener("click", () => closeSinglePosition(pos));
-      tdAct.appendChild(btn);
-
-      tr.append(tdSym, tdProd, tdQty, tdAvg, tdLtp, tdMar, tdMtm, tdAct);
-      posBody.appendChild(tr);
-    });
-  }
-
-  const pendBody = document.getElementById("pending-body");
-  pendBody.innerHTML = "";
-  if (state.pendingOrders.length === 0) {
-    const tr = document.createElement("tr");
-    const td = document.createElement("td");
-    td.colSpan = 9;
-    td.className = "empty-cell";
-    td.textContent = dict.empty_pending;
-    tr.appendChild(td);
-    pendBody.appendChild(tr);
-  } else {
-    state.pendingOrders.forEach((ord) => {
-      const live = getInstrumentInfo(ord.ref);
-      const ltp = live ? live.ltp : ord.limitPrice;
-      const tr = document.createElement("tr");
-
-      const tdSym = document.createElement("td");
-      tdSym.className = "align-left";
-      tdSym.textContent = ord.symbol;
-
-      const tdSide = document.createElement("td");
-      const badge = document.createElement("span");
-      badge.className = `badge-side ${ord.side === "BUY" ? "buy" : "sell"}`;
-      badge.textContent = ord.side;
-      tdSide.appendChild(badge);
-
-      const tdType = document.createElement("td");
-      tdType.textContent = ord.orderType;
-
-      const tdProd = document.createElement("td");
-      tdProd.textContent = ord.product;
-
-      const tdQty = document.createElement("td");
-      tdQty.textContent = String(ord.qty);
-
-      const tdLim = document.createElement("td");
-      tdLim.textContent = formatPrice(ord.limitPrice);
-
-      const tdLtp = document.createElement("td");
-      tdLtp.textContent = formatPrice(ltp);
-
-      const tdMar = document.createElement("td");
-      tdMar.textContent = formatINR(ord.marginBlocked);
-
-      const tdAct = document.createElement("td");
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn-chip";
-      btn.textContent = dict.btn_cancel;
-      btn.addEventListener("click", () => {
-        state.pendingOrders = state.pendingOrders.filter((o) => o.id !== ord.id);
-        persistTradingState();
-        setFeedback("info", (d) => d.msg_pending_cancelled);
-        renderAll();
-      });
-      tdAct.appendChild(btn);
-
-      tr.append(tdSym, tdSide, tdType, tdProd, tdQty, tdLim, tdLtp, tdMar, tdAct);
-      pendBody.appendChild(tr);
-    });
-  }
-
-  const trBody = document.getElementById("trades-body");
-  trBody.innerHTML = "";
-  if (state.closedTrades.length === 0) {
-    const tr = document.createElement("tr");
-    const td = document.createElement("td");
-    td.colSpan = 10;
-    td.className = "empty-cell";
-    td.textContent = dict.empty_trades;
-    tr.appendChild(td);
-    trBody.appendChild(tr);
-  } else {
-    state.closedTrades.forEach((item) => {
-      const tr = document.createElement("tr");
-
-      const tdTime = document.createElement("td");
-      tdTime.className = "align-left";
-      tdTime.textContent = item.time;
-
-      const tdSym = document.createElement("td");
-      tdSym.className = "align-left";
-      tdSym.textContent = item.autoClose ? `${item.symbol} [AUTO]` : item.symbol;
-
-      const tdSide = document.createElement("td");
-      const badge = document.createElement("span");
-      badge.className = `badge-side ${item.closeSide === "BUY" ? "buy" : "sell"}`;
-      badge.textContent = item.closeSide;
-      tdSide.appendChild(badge);
-
-      const tdProd = document.createElement("td");
-      tdProd.textContent = item.product;
-
-      const tdQty = document.createElement("td");
-      tdQty.textContent = String(item.qty);
-
-      const tdEn = document.createElement("td");
-      tdEn.textContent = formatPrice(item.entryPrice);
-
-      const tdEx = document.createElement("td");
-      tdEx.textContent = formatPrice(item.exitPrice);
-
-      const tdGross = document.createElement("td");
-      tdGross.className = item.grossPnl > 0 ? "pos-text" : item.grossPnl < 0 ? "neg-text" : "";
-      tdGross.textContent = formatINR(item.grossPnl, true, 2);
-
-      const tdChg = document.createElement("td");
-      tdChg.className = "neg-text";
-      tdChg.textContent = formatINR(item.charges, false, 2);
-
-      const tdNet = document.createElement("td");
-      tdNet.className = item.netPnl > 0 ? "pos-text" : item.netPnl < 0 ? "neg-text" : "";
-      tdNet.textContent = formatINR(item.netPnl, true, 2);
-
-      tr.append(tdTime, tdSym, tdSide, tdProd, tdQty, tdEn, tdEx, tdGross, tdChg, tdNet);
-      trBody.appendChild(tr);
-    });
-  }
-
-  const chgBody = document.getElementById("charges-body");
-  chgBody.innerHTML = "";
-  const rows = [
-    [dict.lbl_brokerage, state.chargeTotals.brokerage],
-    [dict.lbl_stt, state.chargeTotals.stt],
-    [dict.lbl_exch, state.chargeTotals.exch],
-    [dict.lbl_sebi, state.chargeTotals.sebi],
-    [dict.lbl_stamp, state.chargeTotals.stamp],
-    [dict.lbl_gst, state.chargeTotals.gst]
-  ];
-  rows.forEach(([label, val]) => {
-    const tr = document.createElement("tr");
-    const tdL = document.createElement("td");
-    tdL.className = "align-left";
-    tdL.textContent = label;
-    const tdV = document.createElement("td");
-    tdV.textContent = formatINR(val, false, 2);
-    tr.append(tdL, tdV);
-    chgBody.appendChild(tr);
+    const mk = (txt, cls) => { const td = document.createElement("td"); if (cls) td.className = cls; td.textContent = txt; return td; };
+    const tdAct = document.createElement("td"); const grp = document.createElement("div"); grp.className = "act-group";
+    const editBtn = document.createElement("button"); editBtn.type = "button"; editBtn.className = "btn-chip"; editBtn.textContent = "SL/TP"; editBtn.addEventListener("click", () => openSlTpModal(pos));
+    const exitBtn = document.createElement("button"); exitBtn.type = "button"; exitBtn.className = "btn-chip neg"; exitBtn.textContent = dict.btn_exit; exitBtn.addEventListener("click", () => closeSinglePosition(pos));
+    grp.append(editBtn, exitBtn); tdAct.appendChild(grp);
+    tr.append(mk(pos.symbol, "align-left"), mk(pos.product), mk(pos.qty > 0 ? `+${pos.qty}` : String(pos.qty), pos.qty > 0 ? "pos-text" : "neg-text"), mk(formatPrice(pos.avgPrice)), mk(formatPrice(ltp)), buildSlTpCell(pos.slPrice ?? null, pos.tpPrice ?? null), mk(formatINR(pos.marginBlocked)), mk(formatINR(mtm, true, 2), mtm > 0 ? "pos-text" : mtm < 0 ? "neg-text" : ""), tdAct);
+    pBody.appendChild(tr);
   });
-  const totTr = document.createElement("tr");
-  totTr.className = "charges-total-row";
-  const totL = document.createElement("td");
-  totL.className = "align-left";
-  totL.textContent = dict.chg_total_label;
-  const totV = document.createElement("td");
-  totV.textContent = formatINR(state.chargeTotals.total, false, 2);
-  totTr.append(totL, totV);
-  chgBody.appendChild(totTr);
+
+  const pendBody = document.getElementById("pending-body"); pendBody.innerHTML = "";
+  if (state.pendingOrders.length === 0) {
+    const tr = document.createElement("tr"), td = document.createElement("td"); td.colSpan = 9; td.className = "empty-cell"; td.textContent = dict.empty_pending; tr.appendChild(td); pendBody.appendChild(tr);
+  } else state.pendingOrders.forEach((ord) => {
+    const live = getInstrumentInfo(ord.ref), tr = document.createElement("tr");
+    const mk = (txt, cls) => { const td = document.createElement("td"); if (cls) td.className = cls; td.textContent = txt; return td; };
+    const tdSide = document.createElement("td"), bdg = document.createElement("span"); bdg.className = `badge-side ${ord.side === "BUY" ? "buy" : "sell"}`; bdg.textContent = ord.side; tdSide.appendChild(bdg);
+    const tdAct = document.createElement("td"), cb = document.createElement("button"); cb.type = "button"; cb.className = "btn-chip"; cb.textContent = dict.btn_cancel;
+    cb.addEventListener("click", () => { state.pendingOrders = state.pendingOrders.filter((o) => o.id !== ord.id); persistTradingState(); setFeedback("info", (d) => d.msg_pending_cancelled); renderAll(); });
+    tdAct.appendChild(cb);
+    tr.append(mk(ord.symbol, "align-left"), tdSide, mk(ord.product), mk(String(ord.qty)), mk(formatPrice(ord.limitPrice)), buildSlTpCell(ord.slPrice ?? null, ord.tpPrice ?? null), mk(formatPrice(live ? live.ltp : ord.limitPrice)), mk(formatINR(ord.marginBlocked)), tdAct);
+    pendBody.appendChild(tr);
+  });
+
+  const trBody = document.getElementById("trades-body"); trBody.innerHTML = "";
+  if (state.closedTrades.length === 0) {
+    const tr = document.createElement("tr"), td = document.createElement("td"); td.colSpan = 10; td.className = "empty-cell"; td.textContent = dict.empty_trades; tr.appendChild(td); trBody.appendChild(tr);
+  } else state.closedTrades.forEach((item) => {
+    const tr = document.createElement("tr");
+    const mk = (txt, cls) => { const td = document.createElement("td"); if (cls) td.className = cls; td.textContent = txt; return td; };
+    const tdSym = document.createElement("td"); tdSym.className = "align-left"; tdSym.textContent = item.symbol;
+    if (item.tag) { const tg = document.createElement("span"); tg.className = `tag-mini ${item.tag === "SL" ? "sl" : item.tag === "TP" ? "tp" : ""}`; tg.textContent = item.tag; tdSym.appendChild(tg); }
+    const tdSide = document.createElement("td"), bdg = document.createElement("span"); bdg.className = `badge-side ${item.closeSide === "BUY" ? "buy" : "sell"}`; bdg.textContent = item.closeSide; tdSide.appendChild(bdg);
+    tr.append(mk(item.time, "align-left"), tdSym, tdSide, mk(item.product), mk(String(item.qty)), mk(formatPrice(item.entryPrice)), mk(formatPrice(item.exitPrice)), mk(formatINR(item.grossPnl, true, 2), item.grossPnl > 0 ? "pos-text" : item.grossPnl < 0 ? "neg-text" : ""), mk(formatINR(item.charges, false, 2), "neg-text"), mk(formatINR(item.netPnl, true, 2), item.netPnl > 0 ? "pos-text" : item.netPnl < 0 ? "neg-text" : ""));
+    trBody.appendChild(tr);
+  });
+
+  const cBody = document.getElementById("charges-body"); cBody.innerHTML = "";
+  [[dict.lbl_brokerage, state.chargeTotals.brokerage], [dict.lbl_stt, state.chargeTotals.stt], [dict.lbl_exch, state.chargeTotals.exch], [dict.lbl_sebi, state.chargeTotals.sebi], [dict.lbl_stamp, state.chargeTotals.stamp], [dict.lbl_gst, state.chargeTotals.gst]].forEach(([lbl, val]) => {
+    const tr = document.createElement("tr"), l = document.createElement("td"), v = document.createElement("td");
+    l.className = "align-left"; l.textContent = lbl; v.textContent = formatINR(val, false, 2); tr.append(l, v); cBody.appendChild(tr);
+  });
+  const tTr = document.createElement("tr"); tTr.className = "charges-total-row";
+  const tl = document.createElement("td"), tv = document.createElement("td");
+  tl.className = "align-left"; tl.textContent = dict.chg_total_label; tv.textContent = formatINR(state.chargeTotals.total, false, 2); tTr.append(tl, tv); cBody.appendChild(tTr);
 }
 
 function updateSimStatusUI() {
-  const dict = t();
+  const d = t();
   document.getElementById("sim-status-dot").classList.toggle("running", state.simRunning);
-  document.getElementById("sim-status-text").textContent = state.simRunning
-    ? dict.sim_live
-    : dict.sim_paused;
-  document.getElementById("toggle-sim-btn").textContent = state.simRunning
-    ? dict.pause_btn
-    : dict.resume_btn;
+  document.getElementById("sim-status-text").textContent = state.simRunning ? d.sim_live : d.sim_paused;
+  document.getElementById("toggle-sim-btn").textContent = state.simRunning ? d.pause_btn : d.resume_btn;
 }
 
 function selectInstrument(ref) {
   const prevKind = state.selected ? state.selected.kind : null;
   state.selected = ref;
   const info = getInstrumentInfo(ref);
-
   if (info && info.kind !== prevKind) {
-    state.qtyInput = info.kind === "option" ? 1 : 10;
+    state.qtyInput = info.kind === "equity" ? 10 : 1;
     document.getElementById("ord-qty-input").value = String(state.qtyInput);
   }
-  if (info) {
-    document.getElementById("ord-limit-price").value = info.ltp.toFixed(2);
-  }
-
+  if (info) document.getElementById("ord-limit-price").value = info.ltp.toFixed(2);
+  document.getElementById("ord-sl-price").value = "";
+  document.getElementById("ord-tp-price").value = "";
   populateProductOptions();
   renderQtyChips();
   setFeedback("", null);
@@ -2668,158 +1586,80 @@ function selectInstrument(ref) {
 }
 
 function renderAll() {
-  renderStageStepper();
-  renderPlanAndRisk();
-  drawEquityChart();
-  renderOrderBox();
-  renderWatchlist();
-  renderOptionChain();
-  renderBlotter();
-  if (!document.getElementById("cert-modal").classList.contains("hidden")) {
-    renderCertModal();
-  }
+  renderStageStepper(); renderPlanAndRisk(); drawEquityChart(); renderOrderBox();
+  renderFutures(); renderWatchlist(); renderOptionChain(); renderBlotter();
+  if (!document.getElementById("cert-modal").classList.contains("hidden")) renderCertModal();
 }
 
-// =======================================================
-// १०. लाइव्ह मार्केट टिक लूप
-// =======================================================
 function runMarketTick() {
   if (!state.simRunning) return;
-
-  state.stocks.forEach((s) => {
-    const move = (Math.random() - 0.5) * 0.004;
-    s.ltp = round2(Math.max(1, s.ltp * (1 + move)));
-  });
-
-  Object.keys(INDEX_CONFIG).forEach((idxKey) => {
-    const cfg = INDEX_CONFIG[idxKey];
-    const delta = (Math.random() - 0.5) * (idxKey === "NIFTY" ? 20 : 48);
-    cfg.spot = round2(Math.max(cfg.baseSpot * 0.9, Math.min(cfg.baseSpot * 1.1, cfg.spot + delta)));
+  state.stocks.forEach((s) => { s.ltp = round2(Math.max(1, s.ltp * (1 + (Math.random() - 0.5) * 0.004))); });
+  Object.keys(INDEX_CONFIG).forEach((k) => {
+    const cfg = INDEX_CONFIG[k], d = (Math.random() - 0.5) * (k === "NIFTY" ? 20 : 48);
+    cfg.spot = round2(Math.max(cfg.baseSpot * 0.9, Math.min(cfg.baseSpot * 1.1, cfg.spot + d)));
     const atm = Math.round(cfg.spot / cfg.step) * cfg.step;
-
     ["near", "monthly"].forEach((exp) => {
-      const book = state.optionBooks[`${idxKey}:${exp}`];
-      book.forEach((row) => {
+      state.optionBooks[`${k}:${exp}`].forEach((row) => {
         row.isAtm = row.strike === atm;
-        const ceShift = (Math.random() - 0.5) * 0.025 + (delta > 0 ? 0.008 : -0.008);
-        const peShift = (Math.random() - 0.5) * 0.025 + (delta < 0 ? 0.008 : -0.008);
-        row.ce.ltp = round2(Math.max(0.5, row.ce.ltp * (1 + ceShift)));
-        row.pe.ltp = round2(Math.max(0.5, row.pe.ltp * (1 + peShift)));
+        row.ce.ltp = round2(Math.max(0.5, row.ce.ltp * (1 + (Math.random() - 0.5) * 0.025 + (d > 0 ? 0.008 : -0.008))));
+        row.pe.ltp = round2(Math.max(0.5, row.pe.ltp * (1 + (Math.random() - 0.5) * 0.025 + (d < 0 ? 0.008 : -0.008))));
         row.ce.oi = Math.max(10000, row.ce.oi + Math.round((Math.random() - 0.5) * 14000));
         row.pe.oi = Math.max(10000, row.pe.oi + Math.round((Math.random() - 0.5) * 14000));
       });
     });
   });
-
+  syncFuturesToSpot(true);
   processPendingOrders();
+  processSlTpTriggers();
   checkAccountRisk();
-  if (state.positions.length > 0) {
-    recordEquityPoint(false);
-    persistTradingState();
-  }
+  if (state.positions.length > 0) { recordEquityPoint(false); persistTradingState(); }
   renderAll();
 }
 
-// =======================================================
-// ११. भाषा स्विचिंग आणि इव्हेंट बाइंडिंग
-// =======================================================
 function applyLanguage(lang) {
   state.lang = lang === "en" ? "en" : "mr";
   localStorage.setItem("indiaPropLang", state.lang);
-
-  const dict = t();
-  document.documentElement.lang = state.lang;
-  document.title = dict.page_title;
-
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.getAttribute("data-i18n");
-    if (dict[key] && typeof dict[key] === "string") el.textContent = dict[key];
-  });
-
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-    const key = el.getAttribute("data-i18n-placeholder");
-    if (dict[key]) el.setAttribute("placeholder", dict[key]);
-  });
-
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    const isActive = btn.dataset.lang === state.lang;
-    btn.classList.toggle("active", isActive);
-    btn.setAttribute("aria-pressed", String(isActive));
-  });
-
-  populateProductOptions();
-  renderQtyChips();
-  updateSimStatusUI();
-  renderFeedback();
-  renderAll();
+  const d = t(); document.documentElement.lang = state.lang; document.title = d.page_title;
+  document.querySelectorAll("[data-i18n]").forEach((el) => { const k = el.getAttribute("data-i18n"); if (typeof d[k] === "string") el.textContent = d[k]; });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { const k = el.getAttribute("data-i18n-placeholder"); if (d[k]) el.setAttribute("placeholder", d[k]); });
+  document.querySelectorAll(".lang-btn").forEach((b) => { const a = b.dataset.lang === state.lang; b.classList.toggle("active", a); b.setAttribute("aria-pressed", String(a)); });
+  populateProductOptions(); renderQtyChips(); updateSimStatusUI(); renderFeedback(); renderAll();
 }
 
 function initChartTooltip() {
-  const canvas = document.getElementById("equity-chart");
-  const tooltip = document.getElementById("equity-tooltip");
-  const wrap = document.getElementById("equity-chart-wrap");
-
+  const canvas = document.getElementById("equity-chart"), tt = document.getElementById("equity-tooltip"), wrap = document.getElementById("equity-chart-wrap");
   canvas.addEventListener("mousemove", (e) => {
     if (state.chartCoords.length === 0) return;
-    const rect = canvas.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    let nearest = 0;
-    let bestDist = Infinity;
-    state.chartCoords.forEach((c, idx) => {
-      const d = Math.abs(c.x - mx);
-      if (d < bestDist) {
-        bestDist = d;
-        nearest = idx;
-      }
-    });
-
-    const item = state.chartCoords[nearest];
-    const dict = t();
-    tooltip.innerHTML = "";
-    const line1 = document.createElement("div");
-    line1.textContent = `${item.data.t}`;
-    const line2 = document.createElement("div");
-    line2.textContent = `${dict.tooltip_equity}: ${formatINR(item.data.equity, false, 2)}`;
-    const line3 = document.createElement("div");
-    line3.className = item.data.pnl > 0 ? "pos-text" : item.data.pnl < 0 ? "neg-text" : "";
-    line3.textContent = `${dict.tooltip_pnl}: ${formatINR(item.data.pnl, true, 2)}`;
-    tooltip.append(line1, line2, line3);
-    tooltip.classList.remove("hidden");
-
-    const maxLeft = wrap.clientWidth - tooltip.offsetWidth - 10;
-    tooltip.style.left = `${Math.max(10, Math.min(maxLeft, item.x + 12))}px`;
-    tooltip.style.top = `${Math.max(10, item.y - tooltip.offsetHeight - 10)}px`;
-    drawEquityChart(nearest);
+    const mx = e.clientX - canvas.getBoundingClientRect().left;
+    let best = 0, dist = Infinity;
+    state.chartCoords.forEach((c, i) => { const cd = Math.abs(c.x - mx); if (cd < dist) { dist = cd; best = i; } });
+    const item = state.chartCoords[best], d = t(); tt.innerHTML = "";
+    const l1 = document.createElement("div"); l1.textContent = item.data.t;
+    const l2 = document.createElement("div"); l2.textContent = `${d.tooltip_equity}: ${formatINR(item.data.equity, false, 2)}`;
+    const l3 = document.createElement("div"); l3.className = item.data.pnl > 0 ? "pos-text" : item.data.pnl < 0 ? "neg-text" : ""; l3.textContent = `${d.tooltip_pnl}: ${formatINR(item.data.pnl, true, 2)}`;
+    tt.append(l1, l2, l3); tt.classList.remove("hidden");
+    tt.style.left = `${Math.max(10, Math.min(wrap.clientWidth - tt.offsetWidth - 10, item.x + 12))}px`;
+    tt.style.top = `${Math.max(10, item.y - tt.offsetHeight - 10)}px`;
+    drawEquityChart(best);
   });
+  canvas.addEventListener("mouseleave", () => { tt.classList.add("hidden"); drawEquityChart(-1); });
+}
 
-  canvas.addEventListener("mouseleave", () => {
-    tooltip.classList.add("hidden");
-    drawEquityChart(-1);
-  });
+function getEntryRefPrice() {
+  const info = getInstrumentInfo(state.selected);
+  if (!info) return null;
+  const limVal = Number(document.getElementById("ord-limit-price").value);
+  return state.orderType === "LIMIT" && limVal > 0 ? limVal : info.ltp;
 }
 
 function initEvents() {
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
-  });
-
-  document.getElementById("toggle-sim-btn").addEventListener("click", () => {
-    state.simRunning = !state.simRunning;
-    updateSimStatusUI();
-  });
-
+  document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLanguage(b.dataset.lang)));
+  document.getElementById("toggle-sim-btn").addEventListener("click", () => { state.simRunning = !state.simRunning; updateSimStatusUI(); });
   document.getElementById("btn-shock-down").addEventListener("click", () => applyMarketShock(-2));
   document.getElementById("btn-shock-up").addEventListener("click", () => applyMarketShock(2));
   document.getElementById("btn-reset-account").addEventListener("click", resetDemoAccount);
   document.getElementById("banner-reset-btn").addEventListener("click", resetDemoAccount);
-
-  document.getElementById("btn-add-demo-day").addEventListener("click", () => {
-    const dt = recordTradingDay(true);
-    persistTradingState();
-    setFeedback("info", (dict) => dict.msg_demo_day_added(dt));
-    renderAll();
-  });
-
+  document.getElementById("btn-add-demo-day").addEventListener("click", () => { const dt = recordTradingDay(true); persistTradingState(); setFeedback("info", (d) => d.msg_demo_day_added(dt)); renderAll(); });
   document.getElementById("btn-promote-stage").addEventListener("click", promoteToNextStage);
   document.getElementById("banner-promote-btn").addEventListener("click", promoteToNextStage);
   document.getElementById("btn-request-payout").addEventListener("click", handleDemoPayout);
@@ -2827,119 +1667,84 @@ function initEvents() {
   document.getElementById("btn-open-certs").addEventListener("click", () => openCertModal(0));
   document.getElementById("banner-cert-btn").addEventListener("click", () => openCertModal(0));
   document.getElementById("btn-close-cert-modal").addEventListener("click", closeCertModal);
-  document.getElementById("cert-modal").addEventListener("click", (e) => {
-    if (e.target.id === "cert-modal") closeCertModal();
-  });
-
-  document.getElementById("cert-trader-name").addEventListener("input", (e) => {
-    state.traderName = e.target.value;
-    persistTradingState();
-    if (state.certificates.length > 0) {
-      renderCertificateCanvas(state.certificates[state.activeCertIndex]);
-    }
-  });
-
+  document.getElementById("cert-modal").addEventListener("click", (e) => { if (e.target.id === "cert-modal") closeCertModal(); });
+  document.getElementById("cert-trader-name").addEventListener("input", (e) => { state.traderName = e.target.value; persistTradingState(); if (state.certificates.length > 0) renderCertificateCanvas(state.certificates[state.activeCertIndex]); });
   document.getElementById("btn-download-cert").addEventListener("click", () => {
-    const cert = state.certificates[state.activeCertIndex];
-    if (!cert) return;
-    const canvas = document.getElementById("certificate-canvas");
-    const link = document.createElement("a");
-    link.download = `indiaprop-${cert.type.toLowerCase()}-${cert.id.toLowerCase()}.png`;
-    link.href = canvas.toDataURL("image/png");
-    link.click();
+    const cert = state.certificates[state.activeCertIndex]; if (!cert) return;
+    const link = document.createElement("a"); link.download = `indiaprop-${cert.type.toLowerCase()}-${cert.id.toLowerCase()}.png`;
+    link.href = document.getElementById("certificate-canvas").toDataURL("image/png"); link.click();
   });
-
   document.getElementById("btn-print-cert").addEventListener("click", () => window.print());
+  document.getElementById("btn-clear-certs").addEventListener("click", () => { state.certificates = []; state.activeCertIndex = 0; persistTradingState(); renderCertModal(); renderPlanAndRisk(); });
 
-  document.getElementById("btn-clear-certs").addEventListener("click", () => {
-    state.certificates = [];
-    state.activeCertIndex = 0;
-    persistTradingState();
-    renderCertModal();
-    renderPlanAndRisk();
+  // SL/TP क्विक बटणे आणि एडिट मॉडेल
+  document.getElementById("btn-quick-sl").addEventListener("click", () => {
+    const info = getInstrumentInfo(state.selected), base = getEntryRefPrice(); if (!info || !base) return;
+    const pct = getQuickSlTpPcts(info.kind).sl / 100;
+    document.getElementById("ord-sl-price").value = round2(Math.max(0.05, state.orderSide === "BUY" ? base * (1 - pct) : base * (1 + pct))).toFixed(2);
+  });
+  document.getElementById("btn-quick-tp").addEventListener("click", () => {
+    const info = getInstrumentInfo(state.selected), base = getEntryRefPrice(); if (!info || !base) return;
+    const pct = getQuickSlTpPcts(info.kind).tp / 100;
+    document.getElementById("ord-tp-price").value = round2(Math.max(0.05, state.orderSide === "BUY" ? base * (1 + pct) : base * (1 - pct))).toFixed(2);
+  });
+  document.getElementById("btn-clear-sltp").addEventListener("click", () => { document.getElementById("ord-sl-price").value = ""; document.getElementById("ord-tp-price").value = ""; });
+
+  document.getElementById("btn-close-sltp-modal").addEventListener("click", closeSlTpModal);
+  document.getElementById("sltp-modal").addEventListener("click", (e) => { if (e.target.id === "sltp-modal") closeSlTpModal(); });
+  document.getElementById("btn-save-sltp").addEventListener("click", () => {
+    if (!state.editingPosRef) return;
+    const pos = findPosition(state.editingPosRef.instrumentKey, state.editingPosRef.product); if (!pos) { closeSlTpModal(); return; }
+    const live = getInstrumentInfo(pos.ref), refPrice = live ? live.ltp : pos.avgPrice;
+    const check = validateSlTp(pos.qty > 0 ? "BUY" : "SELL", refPrice, document.getElementById("sltp-input-sl").value, document.getElementById("sltp-input-tp").value);
+    const fb = document.getElementById("sltp-feedback");
+    if (!check.ok) { fb.textContent = check.errFn(t()); fb.className = "order-feedback err"; return; }
+    pos.slPrice = check.slPrice; pos.tpPrice = check.tpPrice;
+    persistTradingState(); setFeedback("ok", (d) => d.msg_sltp_updated(pos.symbol)); closeSlTpModal(); renderAll();
+  });
+  document.getElementById("btn-remove-sltp").addEventListener("click", () => {
+    if (!state.editingPosRef) return;
+    const pos = findPosition(state.editingPosRef.instrumentKey, state.editingPosRef.product); if (!pos) { closeSlTpModal(); return; }
+    pos.slPrice = null; pos.tpPrice = null;
+    persistTradingState(); setFeedback("info", (d) => d.msg_sltp_removed(pos.symbol)); closeSlTpModal(); renderAll();
   });
 
-  document.getElementById("side-buy-btn").addEventListener("click", () => {
-    state.orderSide = "BUY";
-    renderOrderBox();
-  });
-  document.getElementById("side-sell-btn").addEventListener("click", () => {
-    state.orderSide = "SELL";
-    renderOrderBox();
-  });
-
+  document.getElementById("side-buy-btn").addEventListener("click", () => { state.orderSide = "BUY"; renderOrderBox(); });
+  document.getElementById("side-sell-btn").addEventListener("click", () => { state.orderSide = "SELL"; renderOrderBox(); });
   document.getElementById("ord-order-type").addEventListener("change", (e) => {
     state.orderType = e.target.value;
     const info = getInstrumentInfo(state.selected);
-    if (state.orderType === "LIMIT" && info) {
-      document.getElementById("ord-limit-price").value = info.ltp.toFixed(2);
-    }
+    if (state.orderType === "LIMIT" && info) document.getElementById("ord-limit-price").value = info.ltp.toFixed(2);
     renderOrderBox();
   });
-
-  document.getElementById("ord-product").addEventListener("change", (e) => {
-    state.product = e.target.value;
-    renderOrderBox();
-  });
-
+  document.getElementById("ord-product").addEventListener("change", (e) => { state.product = e.target.value; renderOrderBox(); });
   document.getElementById("ord-qty-input").addEventListener("input", renderOrderBox);
   document.getElementById("ord-limit-price").addEventListener("input", renderOrderBox);
   document.getElementById("place-order-btn").addEventListener("click", handlePlaceOrder);
   document.getElementById("btn-close-all").addEventListener("click", closeAllPositions);
+  document.getElementById("stock-search").addEventListener("input", (e) => { state.searchQuery = e.target.value; renderWatchlist(); });
+  document.getElementById("sector-filter").addEventListener("change", (e) => { state.sectorFilter = e.target.value; renderWatchlist(); });
 
-  document.getElementById("stock-search").addEventListener("input", (e) => {
-    state.searchQuery = e.target.value;
-    renderWatchlist();
-  });
+  const bN = document.getElementById("idx-nifty-btn"), bB = document.getElementById("idx-banknifty-btn");
+  [bN, bB].forEach((b) => b.addEventListener("click", () => {
+    state.activeIndex = b.dataset.index; bN.classList.toggle("active", state.activeIndex === "NIFTY"); bB.classList.toggle("active", state.activeIndex === "BANKNIFTY"); renderOptionChain();
+  }));
+  document.getElementById("expiry-select").addEventListener("change", (e) => { state.activeExpiry = e.target.value; renderOptionChain(); });
 
-  document.getElementById("sector-filter").addEventListener("change", (e) => {
-    state.sectorFilter = e.target.value;
-    renderWatchlist();
-  });
-
-  const btnNifty = document.getElementById("idx-nifty-btn");
-  const btnBank = document.getElementById("idx-banknifty-btn");
-  [btnNifty, btnBank].forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.activeIndex = btn.dataset.index;
-      btnNifty.classList.toggle("active", state.activeIndex === "NIFTY");
-      btnBank.classList.toggle("active", state.activeIndex === "BANKNIFTY");
-      renderOptionChain();
-    });
-  });
-
-  document.getElementById("expiry-select").addEventListener("change", (e) => {
-    state.activeExpiry = e.target.value;
-    renderOptionChain();
-  });
-
-  document.querySelectorAll(".tab-btn[data-tab]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.activeTab = btn.dataset.tab;
-      document.querySelectorAll(".tab-btn[data-tab]").forEach((b) => {
-        const active = b.dataset.tab === state.activeTab;
-        b.classList.toggle("active", active);
-        b.setAttribute("aria-selected", String(active));
-      });
-      ["positions", "pending", "trades", "charges"].forEach((name) => {
-        document.getElementById(`tab-panel-${name}`).classList.toggle("hidden", name !== state.activeTab);
-      });
-      renderBlotter();
-    });
-  });
+  document.querySelectorAll(".tab-btn[data-tab]").forEach((btn) => btn.addEventListener("click", () => {
+    state.activeTab = btn.dataset.tab;
+    document.querySelectorAll(".tab-btn[data-tab]").forEach((b) => { const a = b.dataset.tab === state.activeTab; b.classList.toggle("active", a); b.setAttribute("aria-selected", String(a)); });
+    ["positions", "pending", "trades", "charges"].forEach((n) => document.getElementById(`tab-panel-${n}`).classList.toggle("hidden", n !== state.activeTab));
+    renderBlotter();
+  }));
 
   window.addEventListener("resize", () => drawEquityChart());
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeCertModal();
-  });
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeCertModal(); closeSlTpModal(); } });
 }
 
-// इनिशियलायझेशन
 document.getElementById("ord-qty-input").value = String(state.qtyInput);
-const initialInfo = getInstrumentInfo(state.selected);
-if (initialInfo) {
-  document.getElementById("ord-limit-price").value = initialInfo.ltp.toFixed(2);
-}
+const initInfo = getInstrumentInfo(state.selected);
+if (initInfo) document.getElementById("ord-limit-price").value = initInfo.ltp.toFixed(2);
 initEvents();
 initChartTooltip();
 applyLanguage(state.lang);
