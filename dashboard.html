@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IndiaProp Sim | ट्रेडर डॅशबोर्ड (डेमो)</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="navbar dash-navbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <span class="brand-name">IndiaProp <small>Sim</small></span>
+    </div>
+    <nav class="nav-links">
+      <span class="badge-demo" data-i18n="badge_demo">फक्त डेमो / सिम्युलेटर</span>
+      <a href="index.html" data-i18n="nav_plans">चॅलेंज प्लॅन्स</a>
+      <a href="dashboard.html" class="nav-active" data-i18n="nav_dashboard">डॅशबोर्ड</a>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" id="lang-mr" data-lang="mr" aria-pressed="true">मराठी</button>
+        <button type="button" class="lang-btn" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="dash-container">
+    <!-- सेव्ह केलेला प्लॅन नसल्यास सूचना -->
+    <div id="default-plan-banner" class="banner-notice hidden">
+      <span data-i18n="default_banner_text">
+        सेव्ह केलेला प्लॅन सापडला नाही, त्यामुळे डिफॉल्ट ₹5,00,000 (2-Step) डेमो प्लॅन लोड केला आहे.
+      </span>
+      <a href="index.html" data-i18n="default_banner_link">प्लॅन निवडा →</a>
+    </div>
+
+    <!-- स्टेज प्रमोशन / ब्रीच / प्रतीक्षा अलर्ट बॅनर -->
+    <div id="account-alert-banner" class="alert-banner hidden" role="status">
+      <span id="account-alert-text"></span>
+      <div class="alert-actions">
+        <button type="button" class="btn-chip pos hidden" id="banner-promote-btn"></button>
+        <button type="button" class="btn-chip hidden" id="banner-cert-btn" data-i18n="btn_view_cert">सर्टिफिकेट पहा</button>
+        <button type="button" class="btn-chip" id="banner-reset-btn" data-i18n="btn_reset_account">अकाउंट रीसेट करा</button>
+      </div>
+    </div>
+
+    <!-- शीर्षक आणि स्टेज कंट्रोल्स -->
+    <section class="dash-top">
+      <div>
+        <h1 data-i18n="dash_heading">ट्रेडर डॅशबोर्ड</h1>
+        <p class="dash-sub" data-i18n="dash_subheading">
+          Equity Curve, Phase प्रमोशन, ट्रेडिंग डेज ट्रॅकर, सर्टिफिकेट, ऑर्डर बॉक्स आणि Option Chain
+        </p>
+      </div>
+      <div class="dash-actions">
+        <div class="sim-pill">
+          <span class="sim-dot running" id="sim-status-dot"></span>
+          <span id="sim-status-text">डेमो टिक सुरू</span>
+        </div>
+        <button type="button" class="btn-secondary" id="toggle-sim-btn">थांबवा</button>
+        <button type="button" class="btn-secondary neg-btn" id="btn-shock-down" data-i18n="shock_minus">मार्केट -2%</button>
+        <button type="button" class="btn-secondary pos-btn" id="btn-shock-up" data-i18n="shock_plus">मार्केट +2%</button>
+        <button type="button" class="btn-secondary cert-trigger-btn" id="btn-open-certs">
+          <span data-i18n="btn_certificates">सर्टिफिकेट्स</span>
+          <span class="inline-count" id="cert-count">0</span>
+        </button>
+        <button type="button" class="btn-secondary" id="btn-reset-account" data-i18n="btn_reset_account">अकाउंट रीसेट करा</button>
+        <a href="index.html" class="btn-secondary" data-i18n="btn_edit_plan">प्लॅन बदला</a>
+      </div>
+    </section>
+
+    <!-- स्टेज प्रोग्रेस स्टेपर -->
+    <section class="stage-bar" id="stage-stepper" aria-label="Evaluation stages"></section>
+
+    <!-- KPI कार्ड्स -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label" data-i18n="kpi_capital_label">सुरुवातीचे भांडवल</span>
+        <strong class="kpi-value" id="kpi-capital">₹5,00,000</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label" data-i18n="kpi_equity_label">सध्याची इक्विटी (Net)</span>
+        <strong class="kpi-value" id="kpi-equity">₹5,00,000</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label" data-i18n="kpi_unrealized_label">ओपन MTM (Unrealized)</span>
+        <strong class="kpi-value" id="kpi-unrealized-pnl">₹0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label" data-i18n="kpi_realized_label">बुक केलेला Net P&amp;L</span>
+        <strong class="kpi-value" id="kpi-realized-pnl">₹0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label" data-i18n="kpi_margin_label">उपलब्ध मार्जिन</span>
+        <strong class="kpi-value accent-blue" id="kpi-margin">₹5,00,000</strong>
+        <small class="kpi-sub" id="kpi-used-margin">वापरलेले: ₹0</small>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label" data-i18n="kpi_charges_label">एकूण अंदाजे चार्जेस</span>
+        <strong class="kpi-value neg-text" id="kpi-charges">₹0</strong>
+      </div>
+    </section>
+
+    <!-- इक्विटी कर्व्ह चार्ट -->
+    <section class="panel-card chart-panel">
+      <div class="panel-header wrap">
+        <div>
+          <h2 data-i18n="chart_title">इक्विटी कर्व्ह चार्ट (Equity Curve)</h2>
+          <small class="panel-sub" id="chart-subtitle"></small>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-item"><i class="lg-dot lg-eq"></i><span data-i18n="lg_equity">इक्विटी</span></span>
+          <span class="legend-item" id="lg-target-wrap"><i class="lg-line lg-target"></i><span data-i18n="lg_target">टार्गेट</span></span>
+          <span class="legend-item"><i class="lg-line lg-base"></i><span data-i18n="lg_base">मूळ भांडवल</span></span>
+          <span class="legend-item"><i class="lg-line lg-dd"></i><span data-i18n="lg_dd">मॅक्स DD</span></span>
+        </div>
+      </div>
+      <div class="chart-wrap" id="equity-chart-wrap">
+        <canvas id="equity-chart"></canvas>
+        <div id="equity-tooltip" class="chart-tooltip hidden"></div>
+      </div>
+    </section>
+
+    <!-- रिस्क मीटर्स + ऑर्डर बॉक्स -->
+    <section class="overview-grid">
+      <!-- डावीकडे: ड्रॉडाऊन मीटर्स, ट्रेडिंग डेज आणि स्टेज कंट्रोल -->
+      <div class="panel-card">
+        <div class="panel-header wrap">
+          <h2 data-i18n="risk_panel_title">प्रॉफिट टार्गेट आणि ड्रॉडाऊन मीटर्स</h2>
+          <span class="status-badge active" id="account-status-badge">सक्रिय</span>
+        </div>
+
+        <!-- इव्हॅल्युएशन टार्गेट मीटर (Phase 1 & 2) -->
+        <div class="meter-block" id="target-meter-block">
+          <div class="meter-top">
+            <span id="meter-target-title">प्रॉफिट टार्गेट प्रगती (Net P&amp;L)</span>
+            <strong id="meter-target-label">₹0 / ₹40,000</strong>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill green" id="meter-target-fill" style="width: 0%;"></div>
+          </div>
+          <small class="meter-foot" id="meter-target-pct">0% पूर्ण</small>
+        </div>
+
+        <!-- फंडेड स्टेज पेआउट बॉक्स (फक्त Funded मध्ये दिसतो) -->
+        <div class="funded-box hidden" id="funded-payout-box">
+          <div class="funded-top">
+            <span data-i18n="funded_box_title">फंडेड अकाउंट — डेमो पेआउट (सिम्युलेटेड)</span>
+            <strong class="accent" id="funded-split-badge">80% स्प्लिट</strong>
+          </div>
+          <div class="rule-row">
+            <span data-i18n="funded_current_profit">चालू Net नफा</span>
+            <strong id="funded-net-profit">₹0</strong>
+          </div>
+          <div class="rule-row">
+            <span data-i18n="funded_trader_share">पात्र डेमो पेआउट हिस्सा</span>
+            <strong class="accent" id="funded-share-amt">₹0</strong>
+          </div>
+          <div class="rule-row">
+            <span data-i18n="funded_total_logged">आतापर्यंत नोंदवलेले डेमो पेआउट्स</span>
+            <strong id="funded-total-payouts">₹0</strong>
+          </div>
+          <button type="button" class="cta-btn small-cta" id="btn-request-payout" data-i18n="btn_log_payout">
+            डेमो पेआउट नोंदवा आणि सर्टिफिकेट घ्या
+          </button>
+        </div>
+
+        <div class="meter-block">
+          <div class="meter-top">
+            <span data-i18n="meter_daily_title">डेली ड्रॉडाऊन वापर</span>
+            <strong id="meter-daily-label">₹0 / ₹20,000</strong>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill safe" id="meter-daily-fill" style="width: 0%;"></div>
+          </div>
+          <small class="meter-foot" id="meter-daily-pct">0% वापर</small>
+        </div>
+
+        <div class="meter-block">
+          <div class="meter-top">
+            <span data-i18n="meter_max_title">मॅक्स ड्रॉडाऊन वापर</span>
+            <strong id="meter-max-label">₹0 / ₹40,000</strong>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill safe" id="meter-max-fill" style="width: 0%;"></div>
+          </div>
+          <small class="meter-foot" id="meter-max-pct">0% वापर</small>
+        </div>
+
+        <!-- डेली ट्रेडिंग डेज ट्रॅकर -->
+        <div class="days-tracker-box">
+          <div class="days-header">
+            <div>
+              <strong data-i18n="days_tracker_title">डेली ट्रेडिंग डेज ट्रॅकर</strong>
+              <small id="days-tracker-sub"></small>
+            </div>
+            <button type="button" class="btn-chip pos" id="btn-add-demo-day" data-i18n="btn_add_demo_day">+1 डेमो दिवस</button>
+          </div>
+          <div class="meter-track compact-track">
+            <div class="meter-fill blue" id="meter-days-fill" style="width: 0%;"></div>
+          </div>
+          <div class="days-pills" id="trading-days-pills"></div>
+        </div>
+
+        <!-- प्रमोशन बटण (पात्र झाल्यावर सक्रिय होते) -->
+        <button type="button" class="promote-cta hidden" id="btn-promote-stage"></button>
+
+        <div class="plan-compact-box">
+          <div class="rule-row">
+            <span data-i18n="lbl_model">मॉडेल</span>
+            <strong id="plan-model-name">-</strong>
+          </div>
+          <div class="rule-row">
+            <span data-i18n="lbl_stage">सध्याचा टप्पा</span>
+            <strong id="plan-stage-name" class="accent-blue">-</strong>
+          </div>
+          <div class="rule-row">
+            <span data-i18n="lbl_split">प्रॉफिट स्प्लिट</span>
+            <strong id="plan-split-text" class="accent">-</strong>
+          </div>
+          <div class="rule-row">
+            <span data-i18n="lbl_fee">डेमो रजिस्ट्रेशन फी</span>
+            <strong id="plan-fee-text">-</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- उजवीकडे: Buy / Sell ऑर्डर बॉक्स -->
+      <div class="panel-card order-panel" id="order-panel">
+        <div class="panel-header">
+          <h2 data-i18n="order_panel_title">ऑर्डर बॉक्स (डेमो)</h2>
+          <span class="type-tag" id="ord-type-tag">—</span>
+        </div>
+
+        <div class="ord-instrument-head">
+          <div>
+            <strong class="ord-symbol" id="ord-symbol">—</strong>
+            <small class="ord-meta" id="ord-meta">वॉचलिस्ट किंवा Option Chain मधून शेअर / स्ट्राइक निवडा.</small>
+          </div>
+          <div class="ord-ltp-wrap">
+            <strong class="ord-ltp" id="ord-ltp">—</strong>
+            <small id="ord-chg">—</small>
+          </div>
+        </div>
+
+        <div class="side-toggle">
+          <button type="button" class="side-btn buy active" id="side-buy-btn" data-side="BUY" data-i18n="btn_side_buy">BUY (खरेदी)</button>
+          <button type="button" class="side-btn sell" id="side-sell-btn" data-side="SELL" data-i18n="btn_side_sell">SELL (विक्री)</button>
+        </div>
+
+        <div class="ord-form-grid">
+          <div class="ord-field">
+            <label for="ord-order-type" data-i18n="lbl_order_type">ऑर्डर प्रकार</label>
+            <select id="ord-order-type" class="control-select">
+              <option value="MARKET" data-i18n="opt_market">Market (चालू भाव)</option>
+              <option value="LIMIT" data-i18n="opt_limit">Limit (ठराविक भाव)</option>
+            </select>
+          </div>
+          <div class="ord-field">
+            <label for="ord-product" data-i18n="lbl_product">प्रॉडक्ट प्रकार</label>
+            <select id="ord-product" class="control-select"></select>
+          </div>
+        </div>
+
+        <div class="ord-form-grid">
+          <div class="ord-field">
+            <label for="ord-qty-input" id="ord-qty-label" data-i18n="lbl_qty_shares">प्रमाण (शेअर्स)</label>
+            <input type="number" id="ord-qty-input" class="control-input" min="1" step="1" value="10" />
+            <small class="field-hint" id="ord-qty-hint"></small>
+          </div>
+          <div class="ord-field" id="limit-price-wrap">
+            <label for="ord-limit-price" data-i18n="lbl_limit_price">Limit किंमत (₹)</label>
+            <input type="number" id="ord-limit-price" class="control-input" min="0.05" step="0.05" disabled />
+          </div>
+        </div>
+
+        <div class="qty-chips" id="qty-chips"></div>
+
+        <div class="ord-preview">
+          <div class="rule-row">
+            <span data-i18n="lbl_order_value">ऑर्डर व्हॅल्यू (Turnover)</span>
+            <strong id="prev-value">₹0</strong>
+          </div>
+          <div class="rule-row">
+            <span data-i18n="lbl_req_margin">लागणारे अतिरिक्त मार्जिन</span>
+            <strong id="prev-margin">₹0</strong>
+          </div>
+          <div class="rule-row">
+            <span data-i18n="lbl_avail_margin_inline">उपलब्ध मार्जिन</span>
+            <strong id="prev-avail-margin" class="accent-blue">₹0</strong>
+          </div>
+          <div class="rule-row divider-top">
+            <span data-i18n="lbl_est_brokerage">अंदाजे ब्रोकरेज</span>
+            <strong id="prev-brokerage">₹0.00</strong>
+          </div>
+          <div class="rule-row">
+            <span data-i18n="lbl_est_taxes">अंदाजे STT + कर + GST</span>
+            <strong id="prev-taxes">₹0.00</strong>
+          </div>
+          <div class="rule-row">
+            <span data-i18n="lbl_est_total_charges">एकूण अंदाजे ऑर्डर चार्जेस</span>
+            <strong id="prev-total-charges" class="neg-text">₹0.00</strong>
+          </div>
+
+          <details class="charge-details">
+            <summary data-i18n="details_charge_breakdown">चार्जेसचा तपशील पहा</summary>
+            <div class="details-body">
+              <div class="rule-row"><span data-i18n="lbl_stt">STT (डेमो अंदाज)</span><span id="det-stt">₹0.00</span></div>
+              <div class="rule-row"><span data-i18n="lbl_exch">एक्सचेंज शुल्क</span><span id="det-exch">₹0.00</span></div>
+              <div class="rule-row"><span data-i18n="lbl_sebi">SEBI फी</span><span id="det-sebi">₹0.00</span></div>
+              <div class="rule-row"><span data-i18n="lbl_stamp">स्टॅम्प ड्युटी</span><span id="det-stamp">₹0.00</span></div>
+              <div class="rule-row"><span data-i18n="lbl_gst">GST (18%)</span><span id="det-gst">₹0.00</span></div>
+              <small class="charge-disclaimer" data-i18n="charge_note">
+                हे फक्त डेमो/अंदाजे दर आहेत; प्रत्यक्ष नियम आणि दर बदलू शकतात.
+              </small>
+            </div>
+          </details>
+        </div>
+
+        <button type="button" class="place-order-btn buy" id="place-order-btn">BUY ऑर्डर टाका</button>
+        <p class="order-feedback" id="order-feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- मार्केट वर्कस्पेस: वॉचलिस्ट + Option Chain -->
+    <section class="market-grid">
+      <div class="panel-card">
+        <div class="panel-header wrap">
+          <div>
+            <h2 data-i18n="watchlist_title">Nifty 50 वॉचलिस्ट (सॅम्पल ५० शेअर्स)</h2>
+            <small class="panel-sub" data-i18n="watchlist_note">
+              डेमो किंमती — ऑर्डर बॉक्समध्ये लोड करण्यासाठी शेअरवर क्लिक करा.
+            </small>
+          </div>
+          <span class="count-pill" id="watchlist-count">50 / 50</span>
+        </div>
+
+        <div class="filter-bar">
+          <input
+            type="text"
+            id="stock-search"
+            class="control-input"
+            data-i18n-placeholder="search_placeholder"
+            placeholder="शेअर शोधा (उदा. RELIANCE, TCS)..."
+          />
+          <select id="sector-filter" class="control-select" aria-label="Sector filter">
+            <option value="all" data-i18n="sector_all">सर्व सेक्टर्स</option>
+            <option value="bank" data-i18n="sector_bank">बँकिंग आणि फायनान्स</option>
+            <option value="it" data-i18n="sector_it">IT आणि टेलिकॉम</option>
+            <option value="auto" data-i18n="sector_auto">ऑटो</option>
+            <option value="energy" data-i18n="sector_energy">एनर्जी, इन्फ्रा आणि डिफेन्स</option>
+            <option value="fmcg" data-i18n="sector_fmcg">FMCG, फार्मा आणि रिटेल</option>
+            <option value="metals" data-i18n="sector_metals">धातू, सिमेंट आणि पेंट्स</option>
+          </select>
+        </div>
+
+        <div class="table-scroll tall">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="align-left" data-i18n="th_symbol">शेअर</th>
+                <th data-i18n="th_ltp">भाव (₹)</th>
+                <th data-i18n="th_change">बदल</th>
+              </tr>
+            </thead>
+            <tbody id="watchlist-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header wrap">
+          <div>
+            <h2 data-i18n="oc_title">Option Chain (डेमो)</h2>
+            <small class="panel-sub" data-i18n="oc_note">
+              CE किंवा PE भावावर क्लिक करून ऑर्डर बॉक्समध्ये निवडा.
+            </small>
+          </div>
+          <div class="oc-controls">
+            <div class="seg-toggle">
+              <button type="button" class="seg-btn active" id="idx-nifty-btn" data-index="NIFTY">NIFTY</button>
+              <button type="button" class="seg-btn" id="idx-banknifty-btn" data-index="BANKNIFTY">BANKNIFTY</button>
+            </div>
+            <select id="expiry-select" class="control-select compact" aria-label="Expiry selector">
+              <option value="near" data-i18n="exp_near">जवळची एक्सपायरी (डेमो)</option>
+              <option value="monthly" data-i18n="exp_monthly">मासिक एक्सपायरी (डेमो)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="oc-stats">
+          <div class="oc-stat-chip">
+            <span data-i18n="oc_spot_label">सॅम्पल स्पॉट</span>
+            <strong id="oc-spot-price">24,000.00</strong>
+          </div>
+          <div class="oc-stat-chip">
+            <span data-i18n="oc_pcr_label">PCR (OI)</span>
+            <strong id="oc-pcr">1.00</strong>
+          </div>
+          <div class="oc-stat-chip">
+            <span data-i18n="oc_lot_label">डेमो लॉट साईज</span>
+            <strong id="oc-lot-size">75</strong>
+          </div>
+        </div>
+
+        <div class="table-scroll tall">
+          <table class="data-table oc-table">
+            <thead>
+              <tr class="group-row">
+                <th colspan="4" class="ce-head" data-i18n="oc_calls">CALLS (CE)</th>
+                <th class="strike-head" data-i18n="oc_strike">STRIKE</th>
+                <th colspan="4" class="pe-head" data-i18n="oc_puts">PUTS (PE)</th>
+              </tr>
+              <tr>
+                <th data-i18n="th_oi">OI</th>
+                <th data-i18n="th_iv">IV%</th>
+                <th data-i18n="th_chg_pct">बदल%</th>
+                <th data-i18n="th_ltp_short">LTP</th>
+                <th class="strike-head">—</th>
+                <th data-i18n="th_ltp_short">LTP</th>
+                <th data-i18n="th_chg_pct">बदल%</th>
+                <th data-i18n="th_iv">IV%</th>
+                <th data-i18n="th_oi">OI</th>
+              </tr>
+            </thead>
+            <tbody id="oc-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ट्रेडिंग ब्लॉटर -->
+    <section class="panel-card blotter-card">
+      <div class="panel-header wrap">
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="positions" role="tab" aria-selected="true">
+            <span data-i18n="tab_positions">ओपन पोझिशन्स</span>
+            <span class="tab-count" id="count-positions">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="pending" role="tab" aria-selected="false">
+            <span data-i18n="tab_pending">पेंडिंग ऑर्डर्स</span>
+            <span class="tab-count" id="count-pending">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="trades" role="tab" aria-selected="false">
+            <span data-i18n="tab_trades">ट्रेड हिस्ट्री</span>
+            <span class="tab-count" id="count-trades">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="charges" role="tab" aria-selected="false">
+            <span data-i18n="tab_charges">चार्जेस सारांश</span>
+          </button>
+        </div>
+
+        <button type="button" class="btn-chip neg hidden" id="btn-close-all" data-i18n="btn_close_all">
+          सर्व पोझिशन्स बंद करा
+        </button>
+      </div>
+
+      <div id="tab-panel-positions" class="table-scroll blotter-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="align-left" data-i18n="th_pos_symbol">इन्स्ट्रुमेंट</th>
+              <th data-i18n="th_pos_prod">प्रॉडक्ट</th>
+              <th data-i18n="th_pos_qty">Net Qty</th>
+              <th data-i18n="th_pos_avg">सरासरी भाव</th>
+              <th data-i18n="th_pos_ltp">LTP</th>
+              <th data-i18n="th_pos_margin">मार्जिन</th>
+              <th data-i18n="th_pos_mtm">लाइव्ह MTM</th>
+              <th data-i18n="th_action">कृती</th>
+            </tr>
+          </thead>
+          <tbody id="positions-body"></tbody>
+        </table>
+      </div>
+
+      <div id="tab-panel-pending" class="table-scroll blotter-scroll hidden">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="align-left" data-i18n="th_pend_symbol">इन्स्ट्रुमेंट</th>
+              <th data-i18n="th_pend_side">बाजू</th>
+              <th data-i18n="th_pend_type">प्रकार</th>
+              <th data-i18n="th_pend_prod">प्रॉडक्ट</th>
+              <th data-i18n="th_pend_qty">Qty</th>
+              <th data-i18n="th_pend_limit">Limit भाव</th>
+              <th data-i18n="th_pend_ltp">सध्याचा LTP</th>
+              <th data-i18n="th_pend_margin">राखीव मार्जिन</th>
+              <th data-i18n="th_action">कृती</th>
+            </tr>
+          </thead>
+          <tbody id="pending-body"></tbody>
+        </table>
+      </div>
+
+      <div id="tab-panel-trades" class="table-scroll blotter-scroll hidden">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="align-left" data-i18n="th_tr_time">वेळ</th>
+              <th class="align-left" data-i18n="th_tr_symbol">इन्स्ट्रुमेंट</th>
+              <th data-i18n="th_tr_action">क्लोज बाजू</th>
+              <th data-i18n="th_tr_prod">प्रॉडक्ट</th>
+              <th data-i18n="th_tr_qty">Qty</th>
+              <th data-i18n="th_tr_entry">एंट्री</th>
+              <th data-i18n="th_tr_exit">एक्झिट</th>
+              <th data-i18n="th_tr_gross">Gross P&amp;L</th>
+              <th data-i18n="th_tr_chg">चार्जेस</th>
+              <th data-i18n="th_tr_net">Net P&amp;L</th>
+            </tr>
+          </thead>
+          <tbody id="trades-body"></tbody>
+        </table>
+      </div>
+
+      <div id="tab-panel-charges" class="charges-summary hidden">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="align-left" data-i18n="chg_col_component">चार्जचा प्रकार</th>
+              <th data-i18n="chg_col_amount">अंदाजे रक्कम (₹)</th>
+            </tr>
+          </thead>
+          <tbody id="charges-body"></tbody>
+        </table>
+        <p class="charges-foot" data-i18n="charges_disclaimer">
+          टीप: ब्रोकरेज, STT, एक्सचेंज शुल्क, SEBI फी, स्टॅम्प ड्युटी आणि GST हे सर्व आकडे फक्त सिम्युलेशनसाठी अंदाजे आहेत.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ट्रेडर सर्टिफिकेट मॉडेल -->
+  <div id="cert-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="cert-modal-title" data-i18n="cert_modal_title">ट्रेडर सर्टिफिकेट (डेमो)</h2>
+          <small class="panel-sub" data-i18n="cert_modal_sub">प्रोटोटाइप प्रिव्ह्यू — यावर स्पष्ट DEMO वॉटरमार्क आहे.</small>
+        </div>
+        <button type="button" class="btn-chip" id="btn-close-cert-modal" aria-label="Close">✕</button>
+      </div>
+
+      <div class="cert-controls">
+        <div class="ord-field">
+          <label for="cert-trader-name" data-i18n="cert_name_label">सर्टिफिकेटवरील ट्रेडरचे नाव</label>
+          <input
+            type="text"
+            id="cert-trader-name"
+            class="control-input"
+            maxlength="40"
+            data-i18n-placeholder="cert_name_placeholder"
+            placeholder="तुमचे नाव लिहा..."
+          />
+        </div>
+        <div class="cert-tabs" id="cert-tabs"></div>
+      </div>
+
+      <div id="cert-empty-state" class="cert-empty hidden" data-i18n="cert_empty_msg">
+        अजून कोणतेही सर्टिफिकेट अनलॉक झालेले नाही. Phase 1 किंवा Phase 2 उत्तीर्ण झाल्यावर किंवा Funded पेआउट नोंदवल्यावर सर्टिफिकेट इथे तयार होईल.
+      </div>
+
+      <div id="certificate-print-area" class="cert-canvas-wrap">
+        <canvas id="certificate-canvas" width="1200" height="750"></canvas>
+      </div>
+
+      <div class="cert-actions" id="cert-actions-bar">
+        <button type="button" class="cta-btn small-cta" id="btn-download-cert" data-i18n="btn_download_png">PNG डाउनलोड करा</button>
+        <button type="button" class="btn-secondary" id="btn-print-cert" data-i18n="btn_print_cert">प्रिंट करा</button>
+        <button type="button" class="btn-secondary neg-btn" id="btn-clear-certs" data-i18n="btn_clear_certs">सर्व सर्टिफिकेट्स पुसा</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p data-i18n="footer_note">
+      डेमो प्रोटोटाइप: सर्व किमती, OI, IV, लॉट साईज, चार्जेस आणि सर्टिफिकेट्स फक्त सॉफ्टवेअर डिझाइन चाचणीसाठी काल्पनिक आहेत.
+    </p>
+  </footer>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
