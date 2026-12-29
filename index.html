@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IndiaProp Sim | भारतीय मार्केट प्रॉप प्लॅटफॉर्म (डेमो)</title>
+  <title>IndiaProp Sim | भारतीय मार्केट ट्रेडिंग इव्हॅल्युएशन</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -13,10 +13,11 @@
       <span class="brand-name">IndiaProp <small>Sim</small></span>
     </div>
     <nav class="nav-links">
-      <span class="badge-demo" data-i18n="badge_demo">फक्त डेमो / सिम्युलेटर</span>
-      <a href="#calculator" data-i18n="nav_plans">चॅलेंज प्लॅन्स</a>
-      <a href="#segments" data-i18n="nav_segments">मार्केट सेगमेंट्स</a>
-      <a href="dashboard.html" data-i18n="nav_dashboard">डॅशबोर्ड</a>
+      <span class="badge-demo" data-i18n="badge_demo">सिम्युलेटेड प्लॅटफॉर्म</span>
+      <a href="#segments" data-i18n="nav_segments">सेगमेंट्स</a>
+      <a href="#calculator" data-i18n="nav_plans">प्लॅन्स</a>
+      <a href="#how-it-works" data-i18n="nav_how">प्रक्रिया</a>
+      <a href="dashboard.html" class="nav-dash-link" data-i18n="nav_dashboard">डॅशबोर्ड</a>
       <div class="lang-switch" role="group" aria-label="Language switcher">
         <button type="button" class="lang-btn active" id="lang-mr" data-lang="mr" aria-pressed="true">मराठी</button>
         <button type="button" class="lang-btn" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -25,121 +26,192 @@
   </header>
 
   <main class="container">
+    <!-- Hero Section -->
     <section class="hero">
-      <p class="eyebrow" data-i18n="eyebrow">NSE F&amp;O आणि Nifty 50 इक्विटीसाठी कस्टम प्रोटोटाइप</p>
+      <p class="eyebrow" data-i18n="eyebrow">NSE F&amp;O • Index Futures • Nifty 50 Equities</p>
       <h1>
         <span data-i18n="hero_title_1">तुमची ट्रेडिंग शिस्त सिद्ध करा, </span>
-        <span class="highlight" data-i18n="hero_title_highlight">सिम्युलेटेड ₹ कॅपिटलसह</span>
+        <span class="highlight" data-i18n="hero_title_highlight">₹25 लाखांपर्यंतच्या सिम्युलेटेड कॅपिटलसह</span>
       </h1>
       <p class="hero-sub" data-i18n="hero_sub">
-        हा टप्पा १ चा वर्किंग UI प्रोटोटाइप आहे. यात 1-Step आणि 2-Step चॅलेंज नियम,
-        ₹ मधील अकाउंट साईज आणि ॲड-ऑन्सनुसार लाइव्ह फी कॅल्क्युलेट होते.
+        आधुनिक रिस्क मॅनेजमेंट, रिअल-टाइम MTM ट्रॅकिंग, Option Chain आणि पारदर्शक नियमांसह भारतीय बाजारासाठी तयार केलेला ट्रेडिंग इव्हॅल्युएशन अनुभव.
       </p>
+      <div class="hero-cta-group">
+        <a href="#calculator" class="btn-primary-hero" data-i18n="hero_cta_plans">चॅलेंज प्लॅन निवडा</a>
+        <a href="dashboard.html" class="btn-ghost-hero" data-i18n="hero_cta_dash">टर्मिनल उघडा →</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <strong data-i18n="stat1_val">90% पर्यंत</strong>
+          <span data-i18n="stat1_lbl">प्रॉफिट स्प्लिट</span>
+        </div>
+        <div class="stat-card">
+          <strong data-i18n="stat2_val">₹25 लाख</strong>
+          <span data-i18n="stat2_lbl">कमाल अकाउंट साईज</span>
+        </div>
+        <div class="stat-card">
+          <strong data-i18n="stat3_val">0 ते 5 दिवस</strong>
+          <span data-i18n="stat3_lbl">किमान ट्रेडिंग दिवस</span>
+        </div>
+        <div class="stat-card">
+          <strong data-i18n="stat4_val">लाइव्ह MTM</strong>
+          <span data-i18n="stat4_lbl">ऑटो ड्रॉडाऊन इंजिन</span>
+        </div>
+      </div>
     </section>
 
-    <section id="segments" class="segments-grid">
-      <div class="seg-card">
-        <h3 data-i18n="seg1_title">Nifty 50 &amp; Bank Nifty Options</h3>
-        <p data-i18n="seg1_desc">CE / PE स्ट्राइक सिलेक्शन, सॅम्पल Option Chain आणि लॉट साईजवर आधारित मार्जिन नियम.</p>
+    <!-- Market Segments -->
+    <section id="segments" class="section-block">
+      <div class="section-head">
+        <h2 data-i18n="seg_section_title">सर्व प्रमुख भारतीय मार्केट सेगमेंट्स एकाच ठिकाणी</h2>
+        <p data-i18n="seg_section_sub">स्पष्ट मार्जिन नियम आणि वेगवान ऑर्डर सिम्युलेशनसह तीनही श्रेणींमध्ये ट्रेड करा.</p>
       </div>
-      <div class="seg-card">
-        <h3 data-i18n="seg2_title">Index Futures</h3>
-        <p data-i18n="seg2_desc">SPAN + Exposure अंदाज मार्जिन, रिअल-टाइम MTM ट्रॅकिंग आणि एक्सपायरी स्क्वेअर-ऑफ नियम.</p>
-      </div>
-      <div class="seg-card">
-        <h3 data-i18n="seg3_title">Nifty 50 शेअर्स</h3>
-        <p data-i18n="seg3_desc">प्रमुख ५० कंपन्यांचे कॅश (CNC) आणि इंट्राडे (MIS) ट्रेडिंग सिम्युलेशन.</p>
+      <div class="segments-grid">
+        <div class="seg-card">
+          <span class="seg-tag green" data-i18n="seg1_tag">Options</span>
+          <h3 data-i18n="seg1_title">Nifty 50 &amp; Bank Nifty Options</h3>
+          <p data-i18n="seg1_desc">CE / PE स्ट्राइक सिलेक्शन, ATM हायलाईटसह Option Chain, OI/IV ट्रॅकिंग आणि लॉट-साईजवर आधारित मार्जिन गणना.</p>
+        </div>
+        <div class="seg-card">
+          <span class="seg-tag blue" data-i18n="seg2_tag">Futures</span>
+          <h3 data-i18n="seg2_title">Index Futures</h3>
+          <p data-i18n="seg2_desc">Nifty आणि Bank Nifty फ्युचर्ससाठी अंदाजे SPAN + Exposure मार्जिन, रिअल-टाइम MTM आणि Stop Loss / Target सपोर्ट.</p>
+        </div>
+        <div class="seg-card">
+          <span class="seg-tag gold" data-i18n="seg3_tag">Equities</span>
+          <h3 data-i18n="seg3_title">Nifty 50 शेअर्स</h3>
+          <p data-i18n="seg3_desc">प्रमुख ५० कंपन्यांची सेक्टर फिल्टरसह वॉचलिस्ट, इंट्राडे (MIS ~5x) आणि डिलिव्हरी (CNC 1x) ट्रेडिंग सिम्युलेशन.</p>
+        </div>
       </div>
     </section>
 
-    <section id="calculator" class="planner-card">
-      <div class="planner-left">
-        <h2 data-i18n="planner_title">तुमचा चॅलेंज प्लॅन निवडा</h2>
+    <!-- Challenge Planner -->
+    <section id="calculator" class="section-block">
+      <div class="planner-card">
+        <div class="planner-left">
+          <div class="planner-heading">
+            <h2 data-i18n="planner_title">तुमचा चॅलेंज प्लॅन निवडा</h2>
+            <p data-i18n="planner_sub">इव्हॅल्युएशन मॉडेल, ₹ अकाउंट साईज आणि हवे असलेले ॲड-ऑन्स निवडून नियम तपासा.</p>
+          </div>
 
-        <div class="field-group">
-          <label class="field-label" data-i18n="step1_label">१. इव्हॅल्युएशन मॉडेल</label>
-          <div class="toggle-group">
-            <button type="button" class="toggle-btn active" data-model="2step" id="model-2step" aria-pressed="true" data-i18n="model_2step_btn">
-              2-Step चॅलेंज
-            </button>
-            <button type="button" class="toggle-btn" data-model="1step" id="model-1step" aria-pressed="false" data-i18n="model_1step_btn">
-              1-Step चॅलेंज
-            </button>
+          <div class="field-group">
+            <label class="field-label" data-i18n="step1_label">१. इव्हॅल्युएशन मॉडेल</label>
+            <div class="toggle-group">
+              <button type="button" class="toggle-btn active" data-model="2step" id="model-2step" aria-pressed="true">
+                <strong data-i18n="model_2step_btn">2-Step चॅलेंज</strong>
+                <small data-i18n="model_2step_sub">8% / 5% टार्गेट · कमी फी</small>
+              </button>
+              <button type="button" class="toggle-btn" data-model="1step" id="model-1step" aria-pressed="false">
+                <strong data-i18n="model_1step_btn">1-Step चॅलेंज</strong>
+                <small data-i18n="model_1step_sub">10% टार्गेट · जलद प्रमोशन</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" data-i18n="step2_label">२. अकाउंट साईज (₹ मध्ये)</label>
+            <div class="size-grid" id="size-buttons"></div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" data-i18n="step3_label">३. ऐच्छिक ॲड-ऑन्स (Add-ons)</label>
+            <label class="addon-row" for="addon-split">
+              <input type="checkbox" id="addon-split" />
+              <span>
+                <strong data-i18n="addon_split_title">90% प्रॉफिट स्प्लिट अपग्रेड</strong>
+                <small data-i18n="addon_split_desc">मूळ 80% ऐवजी 90% रिवॉर्ड शेअर (मूळ फीवर +15%)</small>
+              </span>
+            </label>
+            <label class="addon-row" for="addon-days">
+              <input type="checkbox" id="addon-days" />
+              <span>
+                <strong data-i18n="addon_days_title">किमान ट्रेडिंग दिवस काढा (0 दिवस)</strong>
+                <small data-i18n="addon_days_desc">टार्गेट पूर्ण होताच लगेच पुढील टप्प्यासाठी पात्र (मूळ फीवर +10%)</small>
+              </span>
+            </label>
           </div>
         </div>
 
-        <div class="field-group">
-          <label class="field-label" data-i18n="step2_label">२. अकाउंट साईज (₹ मध्ये)</label>
-          <div class="size-grid" id="size-buttons"></div>
-        </div>
+        <div class="planner-right">
+          <div>
+            <div class="summary-header">
+              <span class="summary-tag" id="summary-model">2-Step चॅलेंज</span>
+              <h3 id="summary-capital">₹5,00,000</h3>
+              <p class="summary-sub" data-i18n="summary_sub">सिम्युलेटेड ट्रेडिंग अकाउंट</p>
+            </div>
 
-        <div class="field-group">
-          <label class="field-label" data-i18n="step3_label">३. ऐच्छिक ॲड-ऑन्स (Add-ons)</label>
-          <label class="addon-row" for="addon-split">
-            <input type="checkbox" id="addon-split" />
-            <span>
-              <strong data-i18n="addon_split_title">90% प्रॉफिट स्प्लिट अपग्रेड</strong>
-              <small data-i18n="addon_split_desc">मूळ 80% ऐवजी 90% रिवॉर्ड शेअर (मूळ फीवर +15%)</small>
-            </span>
-          </label>
-          <label class="addon-row" for="addon-days">
-            <input type="checkbox" id="addon-days" />
-            <span>
-              <strong data-i18n="addon_days_title">किमान ट्रेडिंग दिवस काढा (0 दिवस)</strong>
-              <small data-i18n="addon_days_desc">टार्गेट पूर्ण होताच लगेच पुढील टप्प्यासाठी पात्र (मूळ फीवर +10%)</small>
-            </span>
-          </label>
+            <div class="rules-list">
+              <div class="rule-row">
+                <span data-i18n="rule_target">प्रॉफिट टार्गेट</span>
+                <strong id="summary-target">-</strong>
+              </div>
+              <div class="rule-row">
+                <span data-i18n="rule_daily_dd">डेली ड्रॉडाऊन लिमिट</span>
+                <strong id="summary-daily-dd" class="danger">-</strong>
+              </div>
+              <div class="rule-row">
+                <span data-i18n="rule_max_dd">मॅक्स ड्रॉडाऊन लिमिट</span>
+                <strong id="summary-max-dd" class="danger">-</strong>
+              </div>
+              <div class="rule-row">
+                <span data-i18n="rule_min_days">किमान ट्रेडिंग दिवस</span>
+                <strong id="summary-min-days">-</strong>
+              </div>
+              <div class="rule-row">
+                <span data-i18n="rule_split">प्रॉफिट स्प्लिट</span>
+                <strong id="summary-split" class="accent">-</strong>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="fee-box">
+              <div class="fee-label">
+                <span data-i18n="fee_label">अंदाजे डेमो रजिस्ट्रेशन फी</span>
+                <small id="summary-fee-breakdown">मूळ प्लॅन</small>
+              </div>
+              <div class="fee-amount" id="summary-fee">₹0</div>
+            </div>
+
+            <button type="button" class="cta-btn" id="start-demo-btn" data-i18n="cta_btn">
+              प्लॅन सेव्ह करा आणि डॅशबोर्ड उघडा
+            </button>
+            <p class="demo-status" id="demo-status" aria-live="polite"></p>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="planner-right">
-        <div class="summary-header">
-          <span class="summary-tag" id="summary-model">2-Step चॅलेंज</span>
-          <h3 id="summary-capital">₹5,00,000</h3>
-          <p class="summary-sub" data-i18n="summary_sub">सिम्युलेटेड ट्रेडिंग अकाउंट</p>
+    <!-- How It Works -->
+    <section id="how-it-works" class="section-block">
+      <div class="section-head">
+        <h2 data-i18n="how_title">हे कसे काम करते?</h2>
+      </div>
+      <div class="how-grid">
+        <div class="how-card">
+          <span class="how-num">01</span>
+          <h3 data-i18n="how1_title">तुमचा प्लॅन निवडा</h3>
+          <p data-i18n="how1_desc">1-Step किंवा 2-Step मॉडेल आणि ₹1 लाख ते ₹25 लाखांमधील योग्य अकाउंट साईज सिलेक्ट करा.</p>
         </div>
-
-        <div class="rules-list">
-          <div class="rule-row">
-            <span data-i18n="rule_target">प्रॉफिट टार्गेट</span>
-            <strong id="summary-target">-</strong>
-          </div>
-          <div class="rule-row">
-            <span data-i18n="rule_daily_dd">डेली ड्रॉडाऊन लिमिट</span>
-            <strong id="summary-daily-dd" class="danger">-</strong>
-          </div>
-          <div class="rule-row">
-            <span data-i18n="rule_max_dd">मॅक्स ड्रॉडाऊन लिमिट</span>
-            <strong id="summary-max-dd" class="danger">-</strong>
-          </div>
-          <div class="rule-row">
-            <span data-i18n="rule_min_days">किमान ट्रेडिंग दिवस</span>
-            <strong id="summary-min-days">-</strong>
-          </div>
-          <div class="rule-row">
-            <span data-i18n="rule_split">प्रॉफिट स्प्लिट</span>
-            <strong id="summary-split" class="accent">-</strong>
-          </div>
+        <div class="how-card">
+          <span class="how-num">02</span>
+          <h3 data-i18n="how2_title">शिस्तबद्ध ट्रेड करा</h3>
+          <p data-i18n="how2_desc">डॅशबोर्डवर Nifty 50 शेअर्स व F&amp;O सिम्युलेटेड ऑर्डर्स घेऊन डेली व मॅक्स ड्रॉडाऊन मर्यादेत ट्रेड करा.</p>
         </div>
-
-        <div class="fee-box">
-          <div class="fee-label">
-            <span data-i18n="fee_label">अंदाजे डेमो रजिस्ट्रेशन फी</span>
-            <small id="summary-fee-breakdown">मूळ प्लॅन</small>
-          </div>
-          <div class="fee-amount" id="summary-fee">₹0</div>
+        <div class="how-card">
+          <span class="how-num">03</span>
+          <h3 data-i18n="how3_title">टप्पा पास करा आणि ट्रॅक करा</h3>
+          <p data-i18n="how3_desc">टार्गेट व ट्रेडिंग दिवस पूर्ण होताच पुढच्या टप्प्यावर प्रमोट व्हा आणि सर्टिफिकेट PNG डाउनलोड करा.</p>
         </div>
-
-        <button type="button" class="cta-btn" id="start-demo-btn" data-i18n="cta_btn">
-          प्लॅन सेव्ह करा आणि डॅशबोर्ड उघडा
-        </button>
-        <p class="demo-status" id="demo-status" aria-live="polite"></p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p data-i18n="footer_note">डेमो प्रोटोटाइप: सर्व किमती, नियम आणि आकडे फक्त सॉफ्टवेअर डिझाइन चाचणीसाठी काल्पनिक आहेत.</p>
+    <p data-i18n="footer_note">
+      डेमो सिम्युलेटर: या साइटवरील सर्व किंमती, फी, नियम, पेआउट्स आणि सर्टिफिकेट्स केवळ सॉफ्टवेअर डिझाइन व शैक्षणिक चाचणीसाठी काल्पनिक आहेत.
+    </p>
   </footer>
 
   <script src="app.js"></script>
