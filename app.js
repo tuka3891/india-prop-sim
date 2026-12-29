@@ -1,4 +1,3 @@
-// मराठी आणि English दोन्ही भाषांसाठी शब्दकोश
 const TRANSLATIONS = {
   mr: {
     page_title: "IndiaProp Sim | भारतीय मार्केट ट्रेडिंग इव्हॅल्युएशन",
@@ -7,6 +6,7 @@ const TRANSLATIONS = {
     nav_plans: "प्लॅन्स",
     nav_how: "प्रक्रिया",
     nav_dashboard: "डॅशबोर्ड",
+    nav_login: "लॉगिन",
     eyebrow: "NSE F&O • Index Futures • Nifty 50 Equities",
     hero_title_1: "तुमची ट्रेडिंग शिस्त सिद्ध करा, ",
     hero_title_highlight: "₹25 लाखांपर्यंतच्या सिम्युलेटेड कॅपिटलसह",
@@ -81,6 +81,7 @@ const TRANSLATIONS = {
     nav_plans: "Plans",
     nav_how: "Process",
     nav_dashboard: "Dashboard",
+    nav_login: "Login",
     eyebrow: "NSE F&O • Index Futures • Nifty 50 Equities",
     hero_title_1: "Prove your trading discipline with ",
     hero_title_highlight: "up to ₹25 Lakh simulated capital",
@@ -150,7 +151,6 @@ const TRANSLATIONS = {
   }
 };
 
-// डेमो प्लॅन कॉन्फिगरेशन
 const CHALLENGE_MODELS = {
   "2step": {
     nameKey: "model_2step_name",
@@ -160,13 +160,7 @@ const CHALLENGE_MODELS = {
     maxDrawdownPct: 8,
     minDays: 5,
     baseSplit: 80,
-    fees: {
-      100000: 999,
-      250000: 2199,
-      500000: 3999,
-      1000000: 6999,
-      2500000: 14999
-    }
+    fees: { 100000: 999, 250000: 2199, 500000: 3999, 1000000: 6999, 2500000: 14999 }
   },
   "1step": {
     nameKey: "model_1step_name",
@@ -176,13 +170,7 @@ const CHALLENGE_MODELS = {
     maxDrawdownPct: 6,
     minDays: 3,
     baseSplit: 80,
-    fees: {
-      100000: 1499,
-      250000: 2999,
-      500000: 4999,
-      1000000: 8999,
-      2500000: 18999
-    }
+    fees: { 100000: 1499, 250000: 2999, 500000: 4999, 1000000: 8999, 2500000: 18999 }
   }
 };
 
@@ -216,7 +204,6 @@ function renderSizeButtons() {
   const t = getDict();
   const container = document.getElementById("size-buttons");
   container.innerHTML = "";
-
   ACCOUNT_SIZES.forEach((item) => {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -278,19 +265,12 @@ function updateSummary() {
 
   document.getElementById("summary-model").textContent = plan.modelName;
   document.getElementById("summary-capital").textContent = formatINR(plan.capital);
-
-  if (plan.phase2Pct > 0) {
-    document.getElementById("summary-target").textContent =
-      `${plan.phase1Pct}% (${formatINR(plan.phase1TargetAmt)}) / ${plan.phase2Pct}% (${formatINR(plan.phase2TargetAmt)})`;
-  } else {
-    document.getElementById("summary-target").textContent =
-      `${plan.phase1Pct}% (${formatINR(plan.phase1TargetAmt)})`;
-  }
-
-  document.getElementById("summary-daily-dd").textContent =
-    `${plan.dailyDdPct}% (${formatINR(plan.dailyDdAmt)})`;
-  document.getElementById("summary-max-dd").textContent =
-    `${plan.maxDdPct}% (${formatINR(plan.maxDdAmt)})`;
+  document.getElementById("summary-target").textContent =
+    plan.phase2Pct > 0
+      ? `${plan.phase1Pct}% (${formatINR(plan.phase1TargetAmt)}) / ${plan.phase2Pct}% (${formatINR(plan.phase2TargetAmt)})`
+      : `${plan.phase1Pct}% (${formatINR(plan.phase1TargetAmt)})`;
+  document.getElementById("summary-daily-dd").textContent = `${plan.dailyDdPct}% (${formatINR(plan.dailyDdAmt)})`;
+  document.getElementById("summary-max-dd").textContent = `${plan.maxDdPct}% (${formatINR(plan.maxDdAmt)})`;
   document.getElementById("summary-min-days").textContent =
     plan.minDays === 0 ? t.min_days_zero : `${plan.minDays} ${t.days_word}`;
   document.getElementById("summary-split").textContent = `${plan.profitSplit}%`;
@@ -298,14 +278,9 @@ function updateSummary() {
   document.getElementById("summary-fee-breakdown").textContent = plan.breakdownText;
 
   const statusEl = document.getElementById("demo-status");
-  if (state.lastSavedPlan) {
-    statusEl.textContent = t.saved_msg(
-      t[state.lastSavedPlan.modelNameKey],
-      formatINR(state.lastSavedPlan.capital)
-    );
-  } else {
-    statusEl.textContent = "";
-  }
+  statusEl.textContent = state.lastSavedPlan
+    ? t.saved_msg(t[state.lastSavedPlan.modelNameKey], formatINR(state.lastSavedPlan.capital))
+    : "";
 }
 
 function applyLanguage(lang) {
@@ -318,9 +293,7 @@ function applyLanguage(lang) {
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
-    if (t[key]) {
-      el.textContent = t[key];
-    }
+    if (t[key]) el.textContent = t[key];
   });
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -335,24 +308,19 @@ function applyLanguage(lang) {
 
 function initEvents() {
   document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      applyLanguage(btn.dataset.lang);
-    });
+    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
   });
 
   const btn2Step = document.getElementById("model-2step");
   const btn1Step = document.getElementById("model-1step");
-
   [btn2Step, btn1Step].forEach((btn) => {
     btn.addEventListener("click", () => {
       state.model = btn.dataset.model;
       state.lastSavedPlan = null;
-
       btn2Step.classList.toggle("active", state.model === "2step");
       btn2Step.setAttribute("aria-pressed", String(state.model === "2step"));
       btn1Step.classList.toggle("active", state.model === "1step");
       btn1Step.setAttribute("aria-pressed", String(state.model === "1step"));
-
       updateSummary();
     });
   });

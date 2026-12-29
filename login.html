@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IndiaProp Sim | लॉगिन / डेमो अकाउंट</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .auth-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .auth-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 28px;
+    }
+
+    .auth-head h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .auth-head p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .active-session-card {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(13, 21, 38, 0.95));
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .session-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .session-info strong {
+      display: block;
+      font-size: 1.04rem;
+    }
+
+    .session-info small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .session-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .auth-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .auth-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.4);
+    }
+
+    .auth-card h2 {
+      font-size: 1.18rem;
+      margin-bottom: 6px;
+    }
+
+    .card-sub {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 16px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #080e1c;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 18px;
+    }
+
+    .auth-tab {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .auth-tab.active {
+      background: rgba(56, 189, 248, 0.18);
+      color: #e0f2fe;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .auth-field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .auth-input {
+      background: #091020;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 0.92rem;
+      outline: none;
+      width: 100%;
+    }
+
+    .auth-input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .pin-note {
+      font-size: 0.74rem;
+      color: #fde68a;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .check-row input {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .auth-msg {
+      min-height: 20px;
+      font-size: 0.84rem;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .auth-msg.ok { color: var(--accent); }
+    .auth-msg.err { color: var(--danger); }
+    .auth-msg.info { color: var(--accent-blue); }
+
+    .demo-warn-box {
+      margin-top: 16px;
+      background: rgba(245, 158, 11, 0.09);
+      border: 1px dashed rgba(245, 158, 11, 0.42);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.78rem;
+      color: #fde68a;
+      line-height: 1.5;
+    }
+
+    .btn-ghost-sm {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s ease;
+    }
+
+    .btn-ghost-sm:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .btn-ghost-sm.danger {
+      color: var(--danger);
+    }
+
+    .btn-ghost-sm.primary {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #bbf7d0;
+    }
+
+    .profiles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .profile-item {
+      background: #091020;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .profile-item.is-active {
+      border-color: rgba(34, 197, 94, 0.55);
+      background: rgba(34, 197, 94, 0.06);
+    }
+
+    .profile-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(34, 197, 94, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.86rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .profile-meta {
+      min-width: 0;
+    }
+
+    .profile-meta strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .profile-meta small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.76rem;
+      word-break: break-all;
+    }
+
+    .profile-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .mini-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .mini-pill.active {
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.14);
+    }
+
+    .mini-pill.pin {
+      color: #fde68a;
+      border-color: rgba(250, 204, 21, 0.4);
+      background: rgba(250, 204, 21, 0.12);
+    }
+
+    .profile-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .empty-profiles {
+      background: #091020;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 26px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .nav-active {
+      color: var(--accent-blue) !important;
+      font-weight: 700 !important;
+    }
+
+    @media (max-width: 860px) {
+      .auth-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <span class="brand-name">IndiaProp <small>Sim</small></span>
+    </div>
+    <nav class="nav-links">
+      <span class="badge-demo" data-i18n="badge_demo">सिम्युलेटेड प्लॅटफॉर्म</span>
+      <a href="index.html" data-i18n="nav_plans">प्लॅन्स</a>
+      <a href="dashboard.html" data-i18n="nav_dashboard">डॅशबोर्ड</a>
+      <a href="login.html" class="nav-dash-link nav-active" data-i18n="nav_login">लॉगिन</a>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" id="lang-mr" data-lang="mr" aria-pressed="true">मराठी</button>
+        <button type="button" class="lang-btn" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="auth-container">
+    <section class="auth-head">
+      <h1 data-i18n="auth_heading">डेमो अकाउंट लॉगिन आणि स्विचर</h1>
+      <p data-i18n="auth_sub">
+        एकाच ब्राउझरवर वेगवेगळ्या लोकांसाठी स्वतंत्र प्लॅन, ट्रेड्स आणि इक्विटी डेटा जतन करण्यासाठी डेमो प्रोफाईल तयार करा किंवा स्विच करा.
+      </p>
+    </section>
+
+    <!-- सक्रिय लॉगिन कार्ड -->
+    <section id="active-session-card" class="active-session-card hidden" aria-live="polite">
+      <div class="session-left">
+        <div class="avatar" id="active-avatar">U</div>
+        <div class="session-info">
+          <strong id="active-name">-</strong>
+          <small id="active-email">-</small>
+          <small id="active-summary">-</small>
+        </div>
+      </div>
+      <div class="session-actions">
+        <a href="dashboard.html" class="btn-ghost-sm primary" data-i18n="btn_go_dash">डॅशबोर्ड उघडा →</a>
+        <a href="index.html" class="btn-ghost-sm" data-i18n="btn_go_plans">प्लॅन बदला</a>
+        <button type="button" class="btn-ghost-sm danger" id="btn-logout" data-i18n="btn_logout">लॉगआउट</button>
+      </div>
+    </section>
+
+    <section class="auth-grid">
+      <!-- डावीकडे: लॉगिन / साइनअप फॉर्म -->
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="tab-login" role="tab" aria-selected="true" data-i18n="tab_login">लॉगिन</button>
+          <button type="button" class="auth-tab" id="tab-signup" role="tab" aria-selected="false" data-i18n="tab_signup">नवीन अकाउंट</button>
+        </div>
+
+        <!-- लॉगिन फॉर्म -->
+        <form id="login-form" class="auth-form" novalidate>
+          <div class="auth-field">
+            <label for="login-email" data-i18n="lbl_email">ईमेल किंवा युझरनेम</label>
+            <input type="text" id="login-email" class="auth-input" autocomplete="username" data-i18n-placeholder="ph_email" placeholder="उदा. rohit@demo.com किंवा rohit" />
+          </div>
+          <div class="auth-field">
+            <label for="login-pin" data-i18n="lbl_pin_login">डेमो PIN (सेट केला असल्यास)</label>
+            <input type="password" id="login-pin" class="auth-input" autocomplete="current-password" data-i18n-placeholder="ph_pin_login" placeholder="PIN असल्यास टाका" />
+          </div>
+          <button type="submit" class="cta-btn" data-i18n="btn_login_submit">अकाउंटमध्ये लॉगिन करा</button>
+        </form>
+
+        <!-- साइनअप फॉर्म -->
+        <form id="signup-form" class="auth-form hidden" novalidate>
+          <div class="auth-field">
+            <label for="signup-name" data-i18n="lbl_name">पूर्ण नाव</label>
+            <input type="text" id="signup-name" class="auth-input" maxlength="40" autocomplete="name" data-i18n-placeholder="ph_name" placeholder="उदा. रोहित पाटील" />
+          </div>
+          <div class="auth-field">
+            <label for="signup-email" data-i18n="lbl_email">ईमेल किंवा युझरनेम</label>
+            <input type="text" id="signup-email" class="auth-input" maxlength="60" autocomplete="username" data-i18n-placeholder="ph_email" placeholder="उदा. rohit@demo.com किंवा rohit" />
+          </div>
+          <div class="auth-field">
+            <label for="signup-pin" data-i18n="lbl_pin_signup">डेमो PIN (ऐच्छिक, किमान 4 अक्षरे/अंक)</label>
+            <input type="password" id="signup-pin" class="auth-input" maxlength="16" autocomplete="new-password" data-i18n-placeholder="ph_pin_signup" placeholder="उदा. 1234 (ऐच्छिक)" />
+            <small class="pin-note" data-i18n="pin_safety_note">सुरक्षेसाठी खरा ईमेल किंवा बँकिंग पासवर्ड इथे कधीही टाकू नका.</small>
+          </div>
+          <label class="check-row hidden" id="import-wrap" for="signup-import">
+            <input type="checkbox" id="signup-import" checked />
+            <span data-i18n="lbl_import_existing">सध्या या ब्राउझरमध्ये असलेला डेमो प्लॅन आणि ट्रेड्स या नवीन अकाउंटमध्ये जोडा</span>
+          </label>
+          <button type="submit" class="cta-btn" data-i18n="btn_signup_submit">नवीन डेमो अकाउंट तयार करा</button>
+        </form>
+
+        <p id="auth-msg" class="auth-msg" aria-live="polite"></p>
+
+        <div class="demo-warn-box" data-i18n="demo_warn">
+          टीप: हा फक्त या ब्राउझरमधील लोकल डेमो लॉगिन पर्याय आहे (localStorage). येथे सेव्ह केलेले अकाउंट दुसऱ्या मोबाईल किंवा लॅपटॉपवर आपोआप सिंक होत नाही. खऱ्या क्रॉस-डिव्हाइस लॉगिनसाठी Firebase Auth किंवा Supabase Auth आवश्यक असते.
+        </div>
+      </div>
+
+      <!-- उजवीकडे: जतन केलेल्या डेमो प्रोफाईल्स -->
+      <div class="auth-card">
+        <h2 data-i18n="profiles_title">जतन केलेली डेमो प्रोफाईल्स</h2>
+        <p class="card-sub" data-i18n="profiles_sub">या ब्राउझरवरील दुसऱ्या अकाउंटवर लगेच स्विच करा.</p>
+        <div id="profiles-list" class="profiles-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="footer_note">
+      डेमो सिम्युलेटर: सर्व अकाउंट्स, किंमती, नियम, पेआउट्स आणि सर्टिफिकेट्स केवळ सॉफ्टवेअर डिझाइन चाचणीसाठी या ब्राउझरमध्ये लोकल सेव्ह होतात.
+    </p>
+  </footer>
+
+  <script>
+    const KEY_LANG = "indiaPropLang";
+    const KEY_PLAN = "indiaPropSelectedPlan";
+    const KEY_TRADING = "indiaPropTradingState_v5";
+    const KEY_PROFILES = "indiaPropProfiles_v1";
+    const KEY_ACTIVE = "indiaPropActiveUser";
+    const profileDataKey = (id) => `indiaPropProfileData_${id}`;
+
+    const I18N = {
+      mr: {
+        page_title: "IndiaProp Sim | लॉगिन / डेमो अकाउंट",
+        badge_demo: "सिम्युलेटेड प्लॅटफॉर्म",
+        nav_plans: "प्लॅन्स",
+        nav_dashboard: "डॅशबोर्ड",
+        nav_login: "लॉगिन",
+        auth_heading: "डेमो अकाउंट लॉगिन आणि स्विचर",
+        auth_sub: "एकाच ब्राउझरवर वेगवेगळ्या लोकांसाठी स्वतंत्र प्लॅन, ट्रेड्स आणि इक्विटी डेटा जतन करण्यासाठी डेमो प्रोफाईल तयार करा किंवा स्विच करा.",
+        btn_go_dash: "डॅशबोर्ड उघडा →",
+        btn_go_plans: "प्लॅन बदला",
+        btn_logout: "लॉगआउट",
+        tab_login: "लॉगिन",
+        tab_signup: "नवीन अकाउंट",
+        lbl_name: "पूर्ण नाव",
+        lbl_email: "ईमेल किंवा युझरनेम",
+        lbl_pin_login: "डेमो PIN (सेट केला असल्यास)",
+        lbl_pin_signup: "डेमो PIN (ऐच्छिक, किमान 4 अक्षरे/अंक)",
+        ph_name: "उदा. रोहित पाटील",
+        ph_email: "उदा. rohit@demo.com किंवा rohit",
+        ph_pin_login: "PIN असल्यास टाका",
+        ph_pin_signup: "उदा. 1234 (ऐच्छिक)",
+        pin_safety_note: "सुरक्षेसाठी खरा ईमेल किंवा बँकिंग पासवर्ड इथे कधीही टाकू नका.",
+        lbl_import_existing: "सध्या या ब्राउझरमध्ये असलेला डेमो प्लॅन आणि ट्रेड्स या नवीन अकाउंटमध्ये जोडा",
+        btn_login_submit: "अकाउंटमध्ये लॉगिन करा",
+        btn_signup_submit: "नवीन डेमो अकाउंट तयार करा",
+        demo_warn: "टीप: हा फक्त या ब्राउझरमधील लोकल डेमो लॉगिन पर्याय आहे (localStorage). येथे सेव्ह केलेले अकाउंट दुसऱ्या मोबाईल किंवा लॅपटॉपवर आपोआप सिंक होत नाही. खऱ्या क्रॉस-डिव्हाइस लॉगिनसाठी Firebase Auth किंवा Supabase Auth आवश्यक असते.",
+        profiles_title: "जतन केलेली डेमो प्रोफाईल्स",
+        profiles_sub: "या ब्राउझरवरील दुसऱ्या अकाउंटवर लगेच स्विच करा.",
+        profiles_empty: "अजून कोणतीही डेमो प्रोफाईल तयार केलेली नाही. डावीकडील 'नवीन अकाउंट' टॅबमधून पहिले अकाउंट तयार करा.",
+        pill_active: "सक्रिय",
+        pill_pin: "PIN लॉक",
+        btn_switch: "स्विच करा",
+        btn_enter_pin: "PIN टाका",
+        btn_delete: "पुसा",
+        no_plan: "प्लॅन निवडलेला नाही",
+        summary_fmt: (cap, st, trades) => `${cap} · ${st} · बंद ट्रेड्स: ${trades}`,
+        summary_plan_only: (cap) => `प्लॅन: ${cap} · अजून ट्रेड्स नाहीत`,
+        err_name_short: "कृपया किमान 2 अक्षरांचे नाव टाका.",
+        err_email_invalid: "कृपया वैध ईमेल किंवा युझरनेम टाका (किमान 3 अक्षरे, स्पेस नको).",
+        err_email_exists: "हा ईमेल किंवा युझरनेम आधीच वापरला गेला आहे. लॉगिन टॅब वापरा.",
+        err_pin_short: "डेमो PIN किमान 4 अक्षरांचा किंवा अंकांचा ठेवा (किंवा रिकामा सोडा).",
+        err_not_found: "हे अकाउंट सापडले नाही. स्पेलिंग तपासा किंवा नवीन अकाउंट तयार करा.",
+        err_wrong_pin: "चुकीचा डेमो PIN. कृपया पुन्हा प्रयत्न करा.",
+        msg_created: (name) => `स्वागत आहे, ${name}! डेमो अकाउंट तयार झाले — पुढे जात आहोत...`,
+        msg_logged_in: (name) => `${name} अकाउंटमध्ये लॉगिन झाले — पुढे जात आहोत...`,
+        msg_logged_out: "तुम्ही यशस्वीरित्या लॉगआउट झालात. तुमचा डेटा सुरक्षितपणे सेव्ह केला आहे.",
+        msg_pin_prompt: (name) => `${name} साठी डेमो PIN टाकून लॉगिन दाबा.`,
+        msg_deleted: (name) => `${name} चे डेमो प्रोफाईल पुसले.`,
+        confirm_delete: (name) => `${name} चे डेमो प्रोफाईल आणि त्यातील सर्व लोकल ट्रेड्स कायमचे पुसायचे का?`,
+        footer_note: "डेमो सिम्युलेटर: सर्व अकाउंट्स, किंमती, नियम, पेआउट्स आणि सर्टिफिकेट्स केवळ सॉफ्टवेअर डिझाइन चाचणीसाठी या ब्राउझरमध्ये लोकल सेव्ह होतात."
+      },
+      en: {
+        page_title: "IndiaProp Sim | Login / Demo Account",
+        badge_demo: "Simulated Platform",
+        nav_plans: "Plans",
+        nav_dashboard: "Dashboard",
+        nav_login: "Login",
+        auth_heading: "Demo Account Login & Switcher",
+        auth_sub: "Create or switch local demo profiles on this browser so each person keeps a separate plan, trades, and equity curve.",
+        btn_go_dash: "Open Dashboard →",
+        btn_go_plans: "Change Plan",
+        btn_logout: "Logout",
+        tab_login: "Login",
+        tab_signup: "Create Account",
+        lbl_name: "Full Name",
+        lbl_email: "Email or Username",
+        lbl_pin_login: "Demo PIN (if set)",
+        lbl_pin_signup: "Demo PIN (optional, min 4 chars)",
+        ph_name: "e.g., Rohit Patil",
+        ph_email: "e.g., rohit@demo.com or rohit",
+        ph_pin_login: "Enter PIN if set",
+        ph_pin_signup: "e.g., 1234 (optional)",
+        pin_safety_note: "Do NOT enter a real email or banking password here.",
+        lbl_import_existing: "Import the current browser's demo plan and trades into this new account",
+        btn_login_submit: "Login to Account",
+        btn_signup_submit: "Create Demo Account",
+        demo_warn: "Note: This is a browser-local demo login (localStorage). Accounts saved here do not sync across phones or laptops. Real cross-device login requires Firebase Auth or Supabase Auth.",
+        profiles_title: "Saved Demo Profiles",
+        profiles_sub: "Quickly switch between demo accounts saved on this browser.",
+        profiles_empty: "No demo profiles saved yet. Use the 'Create Account' tab to add the first one.",
+        pill_active: "Active",
+        pill_pin: "PIN Locked",
+        btn_switch: "Switch",
+        btn_enter_pin: "Enter PIN",
+        btn_delete: "Delete",
+        no_plan: "No plan selected",
+        summary_fmt: (cap, st, trades) => `${cap} · ${st} · Closed trades: ${trades}`,
+        summary_plan_only: (cap) => `Plan: ${cap} · No trades yet`,
+        err_name_short: "Please enter a name (at least 2 characters).",
+        err_email_invalid: "Please enter a valid email or username (min 3 chars, no spaces).",
+        err_email_exists: "This email or username already exists. Try the Login tab.",
+        err_pin_short: "Demo PIN must be at least 4 characters (or leave it empty).",
+        err_not_found: "Account not found. Check spelling or create a new demo account.",
+        err_wrong_pin: "Incorrect demo PIN. Please try again.",
+        msg_created: (name) => `Welcome, ${name}! Demo account created — redirecting...`,
+        msg_logged_in: (name) => `Logged in as ${name} — redirecting...`,
+        msg_logged_out: "Logged out safely. Your demo data is saved in this browser.",
+        msg_pin_prompt: (name) => `Enter the demo PIN for ${name} and click Login.`,
+        msg_deleted: (name) => `Deleted demo profile: ${name}.`,
+        confirm_delete: (name) => `Delete demo profile "${name}" and all its saved local trades?`,
+        footer_note: "Demo simulator: All accounts, prices, rules, payouts, and certificates are stored locally in this browser for design testing."
+      }
+    };
+
+    const state = {
+      lang: localStorage.getItem(KEY_LANG) === "en" ? "en" : "mr",
+      activeTab: "login",
+      msg: { type: "", textFn: null }
+    };
+
+    function t() {
+      return I18N[state.lang];
+    }
+
+    function formatINR(amt) {
+      return "₹" + Number(amt || 0).toLocaleString("en-IN");
+    }
+
+    function getProfiles() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(KEY_PROFILES) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveProfiles(list) {
+      localStorage.setItem(KEY_PROFILES, JSON.stringify(list));
+    }
+
+    function getActiveUserId() {
+      return localStorage.getItem(KEY_ACTIVE) || null;
+    }
+
+    function getActiveProfile() {
+      const id = getActiveUserId();
+      if (!id) return null;
+      return getProfiles().find((p) => p.id === id) || null;
+    }
+
+    function saveWorkspace(userId) {
+      if (!userId) return;
+      try {
+        localStorage.setItem(
+          profileDataKey(userId),
+          JSON.stringify({
+            planRaw: localStorage.getItem(KEY_PLAN) || null,
+            tradingRaw: localStorage.getItem(KEY_TRADING) || null,
+            updatedAt: new Date().toISOString()
+          })
+        );
+      } catch {
+        // storage quota full
+      }
+    }
+
+    function clearLiveWorkspace() {
+      localStorage.removeItem(KEY_PLAN);
+      localStorage.removeItem(KEY_TRADING);
+    }
+
+    function loadWorkspace(userId) {
+      clearLiveWorkspace();
+      const raw = localStorage.getItem(profileDataKey(userId));
+      if (!raw) return;
+      try {
+        const data = JSON.parse(raw);
+        if (data && data.planRaw) localStorage.setItem(KEY_PLAN, data.planRaw);
+        if (data && data.tradingRaw) localStorage.setItem(KEY_TRADING, data.tradingRaw);
+      } catch {
+        // ignore corrupt snapshot
+      }
+    }
+
+    function hasUnownedData() {
+      return !getActiveUserId() && (Boolean(localStorage.getItem(KEY_PLAN)) || Boolean(localStorage.getItem(KEY_TRADING)));
+    }
+
+    function fallbackHash(str) {
+      let h1 = 0xdeadbeef ^ str.length;
+      let h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+    }
+
+    async function hashPin(pin, salt, mode) {
+      const input = `${salt}:${pin}`;
+      const canSubtle = Boolean(window.crypto && window.crypto.subtle && window.TextEncoder);
+      if (canSubtle && mode !== "fb") {
+        const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
+        const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        return `sha256:${hex}`;
+      }
+      return `fb:${fallbackHash(input)}`;
+    }
+
+    async function verifyPin(pin, profile) {
+      if (!profile.pinHash) return true;
+      if (!pin) return false;
+      const mode = profile.pinHash.startsWith("sha256:") ? "sha256" : "fb";
+      const computed = await hashPin(pin, profile.pinSalt || "", mode);
+      return computed === profile.pinHash;
+    }
+
+    function getInitials(name) {
+      const parts = String(name || "U").trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return "U";
+      return (parts[0][0] + (parts[1] ? parts[1][0] : "")).toUpperCase();
+    }
+
+    function getProfileSummaryText(userId) {
+      const dict = t();
+      const raw = localStorage.getItem(profileDataKey(userId));
+      if (!raw) return dict.no_plan;
+      try {
+        const data = JSON.parse(raw);
+        if (!data || !data.planRaw) return dict.no_plan;
+        const plan = JSON.parse(data.planRaw);
+        const capText = formatINR(plan.capital);
+        if (data.tradingRaw) {
+          const tr = JSON.parse(data.tradingRaw);
+          const tradesCount = Array.isArray(tr.closedTrades) ? tr.closedTrades.length : 0;
+          return dict.summary_fmt(capText, tr.stage || "PHASE1", tradesCount);
+        }
+        return dict.summary_plan_only(capText);
+      } catch {
+        return dict.no_plan;
+      }
+    }
+
+    function setMsg(type, textFn) {
+      state.msg = { type, textFn };
+      renderMsg();
+    }
+
+    function renderMsg() {
+      const el = document.getElementById("auth-msg");
+      if (!state.msg.textFn) {
+        el.textContent = "";
+        el.className = "auth-msg";
+        return;
+      }
+      el.textContent = state.msg.textFn(t());
+      el.className = `auth-msg ${state.msg.type}`;
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab === "signup" ? "signup" : "login";
+      const isLogin = state.activeTab === "login";
+      document.getElementById("tab-login").classList.toggle("active", isLogin);
+      document.getElementById("tab-login").setAttribute("aria-selected", String(isLogin));
+      document.getElementById("tab-signup").classList.toggle("active", !isLogin);
+      document.getElementById("tab-signup").setAttribute("aria-selected", String(!isLogin));
+      document.getElementById("login-form").classList.toggle("hidden", !isLogin);
+      document.getElementById("signup-form").classList.toggle("hidden", isLogin);
+      document.getElementById("import-wrap").classList.toggle("hidden", isLogin || !hasUnownedData());
+    }
+
+    function renderActiveSession() {
+      const card = document.getElementById("active-session-card");
+      const active = getActiveProfile();
+      if (!active) {
+        card.classList.add("hidden");
+        return;
+      }
+      card.classList.remove("hidden");
+      document.getElementById("active-avatar").textContent = getInitials(active.name);
+      document.getElementById("active-name").textContent = active.name;
+      document.getElementById("active-email").textContent = active.email;
+      document.getElementById("active-summary").textContent = getProfileSummaryText(active.id);
+    }
+
+    function renderProfilesList() {
+      const dict = t();
+      const wrap = document.getElementById("profiles-list");
+      const list = getProfiles();
+      const activeId = getActiveUserId();
+      wrap.innerHTML = "";
+
+      if (list.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-profiles";
+        empty.textContent = dict.profiles_empty;
+        wrap.appendChild(empty);
+        return;
+      }
+
+      list.forEach((profile) => {
+        const isCurrent = profile.id === activeId;
+        const item = document.createElement("div");
+        item.className = "profile-item" + (isCurrent ? " is-active" : "");
+
+        const left = document.createElement("div");
+        left.className = "profile-left";
+
+        const av = document.createElement("div");
+        av.className = "avatar";
+        av.textContent = getInitials(profile.name);
+
+        const meta = document.createElement("div");
+        meta.className = "profile-meta";
+        const nm = document.createElement("strong");
+        nm.textContent = profile.name;
+        const em = document.createElement("small");
+        em.textContent = profile.email;
+        const sum = document.createElement("small");
+        sum.textContent = getProfileSummaryText(profile.id);
+
+        const badges = document.createElement("div");
+        badges.className = "profile-badges";
+        if (isCurrent) {
+          const ap = document.createElement("span");
+          ap.className = "mini-pill active";
+          ap.textContent = dict.pill_active;
+          badges.appendChild(ap);
+        }
+        if (profile.pinHash) {
+          const pp = document.createElement("span");
+          pp.className = "mini-pill pin";
+          pp.textContent = dict.pill_pin;
+          badges.appendChild(pp);
+        }
+
+        meta.append(nm, em, sum);
+        if (badges.childNodes.length > 0) meta.appendChild(badges);
+        left.append(av, meta);
+
+        const acts = document.createElement("div");
+        acts.className = "profile-actions";
+
+        if (!isCurrent) {
+          const swBtn = document.createElement("button");
+          swBtn.type = "button";
+          swBtn.className = "btn-ghost-sm primary";
+          swBtn.textContent = profile.pinHash ? dict.btn_enter_pin : dict.btn_switch;
+          swBtn.addEventListener("click", () => {
+            if (profile.pinHash) {
+              switchTab("login");
+              document.getElementById("login-email").value = profile.email;
+              document.getElementById("login-pin").value = "";
+              document.getElementById("login-pin").focus();
+              setMsg("info", (d) => d.msg_pin_prompt(profile.name));
+            } else {
+              completeSwitchTo(profile, "msg_logged_in");
+            }
+          });
+          acts.appendChild(swBtn);
+        }
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-ghost-sm danger";
+        delBtn.textContent = dict.btn_delete;
+        delBtn.addEventListener("click", () => {
+          if (!window.confirm(t().confirm_delete(profile.name))) return;
+          const next = getProfiles().filter((p) => p.id !== profile.id);
+          saveProfiles(next);
+          localStorage.removeItem(profileDataKey(profile.id));
+          if (profile.id === getActiveUserId()) {
+            localStorage.removeItem(KEY_ACTIVE);
+            clearLiveWorkspace();
+          }
+          setMsg("info", (d) => d.msg_deleted(profile.name));
+          renderAll();
+        });
+        acts.appendChild(delBtn);
+
+        item.append(left, acts);
+        wrap.appendChild(item);
+      });
+    }
+
+    function completeSwitchTo(profile, msgKey) {
+      const currentActive = getActiveUserId();
+      if (currentActive) saveWorkspace(currentActive);
+      localStorage.setItem(KEY_ACTIVE, profile.id);
+      loadWorkspace(profile.id);
+      renderAll();
+      setMsg("ok", (d) => d[msgKey](profile.name));
+      const dest = localStorage.getItem(KEY_PLAN) ? "dashboard.html" : "index.html";
+      setTimeout(() => { window.location.href = dest; }, 450);
+    }
+
+    function renderAll() {
+      renderActiveSession();
+      renderProfilesList();
+      document.getElementById("import-wrap").classList.toggle(
+        "hidden",
+        state.activeTab === "login" || !hasUnownedData()
+      );
+      renderMsg();
+    }
+
+    function applyLanguage(lang) {
+      state.lang = lang === "en" ? "en" : "mr";
+      localStorage.setItem(KEY_LANG, state.lang);
+      const dict = t();
+      document.documentElement.lang = state.lang;
+      document.title = dict.page_title;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] && typeof dict[key] === "string") el.textContent = dict[key];
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key]) el.setAttribute("placeholder", dict[key]);
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const isActive = btn.dataset.lang === state.lang;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+
+      renderAll();
+    }
+
+    function syncActiveWorkspaceOnVisit() {
+      const active = getActiveProfile();
+      if (active) {
+        saveWorkspace(active.id);
+      }
+    }
+
+    function initEvents() {
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+      });
+
+      document.getElementById("tab-login").addEventListener("click", () => {
+        setMsg("", null);
+        switchTab("login");
+      });
+      document.getElementById("tab-signup").addEventListener("click", () => {
+        setMsg("", null);
+        switchTab("signup");
+      });
+
+      document.getElementById("btn-logout").addEventListener("click", () => {
+        const activeId = getActiveUserId();
+        if (activeId) saveWorkspace(activeId);
+        localStorage.removeItem(KEY_ACTIVE);
+        clearLiveWorkspace();
+        setMsg("info", (d) => d.msg_logged_out);
+        renderAll();
+      });
+
+      document.getElementById("login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value.trim().toLowerCase();
+        const pin = document.getElementById("login-pin").value.trim();
+
+        if (email.length < 3 || /\s/.test(email)) {
+          setMsg("err", (d) => d.err_email_invalid);
+          return;
+        }
+        const profile = getProfiles().find((p) => p.email === email);
+        if (!profile) {
+          setMsg("err", (d) => d.err_not_found);
+          return;
+        }
+        const ok = await verifyPin(pin, profile);
+        if (!ok) {
+          setMsg("err", (d) => d.err_wrong_pin);
+          return;
+        }
+        completeSwitchTo(profile, "msg_logged_in");
+      });
+
+      document.getElementById("signup-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("signup-name").value.trim();
+        const email = document.getElementById("signup-email").value.trim().toLowerCase();
+        const pin = document.getElementById("signup-pin").value.trim();
+
+        if (name.length < 2) {
+          setMsg("err", (d) => d.err_name_short);
+          return;
+        }
+        if (email.length < 3 || /\s/.test(email)) {
+          setMsg("err", (d) => d.err_email_invalid);
+          return;
+        }
+        if (pin.length > 0 && pin.length < 4) {
+          setMsg("err", (d) => d.err_pin_short);
+          return;
+        }
+
+        const list = getProfiles();
+        if (list.some((p) => p.email === email)) {
+          setMsg("err", (d) => d.err_email_exists);
+          return;
+        }
+
+        const pinSalt = pin ? `${Math.random().toString(36).slice(2)}${Date.now().toString(36)}` : "";
+        const pinHash = pin ? await hashPin(pin, pinSalt) : "";
+        const newProfile = {
+          id: `u_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+          name,
+          email,
+          pinSalt,
+          pinHash,
+          createdAt: new Date().toISOString()
+        };
+
+        const shouldImport = hasUnownedData() && document.getElementById("signup-import").checked;
+        const currentActive = getActiveUserId();
+        if (currentActive) saveWorkspace(currentActive);
+
+        list.unshift(newProfile);
+        saveProfiles(list);
+
+        if (!shouldImport) {
+          clearLiveWorkspace();
+        }
+        localStorage.setItem(KEY_ACTIVE, newProfile.id);
+        saveWorkspace(newProfile.id);
+
+        document.getElementById("signup-form").reset();
+        renderAll();
+        setMsg("ok", (d) => d.msg_created(newProfile.name));
+        const dest = shouldImport && localStorage.getItem(KEY_PLAN) ? "dashboard.html" : "index.html";
+        setTimeout(() => { window.location.href = dest; }, 500);
+      });
+
+      window.addEventListener("pageshow", () => {
+        syncActiveWorkspaceOnVisit();
+        renderAll();
+      });
+    }
+
+    syncActiveWorkspaceOnVisit();
+    initEvents();
+    if (getProfiles().length === 0) {
+      switchTab("signup");
+    }
+    applyLanguage(state.lang);
+  </script>
+</body>
+</html>

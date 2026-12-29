@@ -4,6 +4,7 @@ const DASH_I18N = {
     badge_demo: "सिम्युलेटेड प्लॅटफॉर्म",
     nav_plans: "प्लॅन्स",
     nav_dashboard: "डॅशबोर्ड",
+    nav_login: "लॉगिन",
     default_banner_text: "सेव्ह केलेला प्लॅन सापडला नाही, त्यामुळे डिफॉल्ट ₹5,00,000 (2-Step) डेमो प्लॅन लोड केला आहे.",
     default_banner_link: "प्लॅन निवडा →",
     dash_heading: "ट्रेडर डॅशबोर्ड",
@@ -157,6 +158,7 @@ const DASH_I18N = {
     badge_demo: "Simulated Platform",
     nav_plans: "Plans",
     nav_dashboard: "Dashboard",
+    nav_login: "Login",
     default_banner_text: "No saved plan found, so a default ₹5,00,000 (2-Step) demo plan has been loaded.",
     default_banner_link: "Choose a Plan →",
     dash_heading: "Trader Dashboard",
@@ -397,8 +399,7 @@ function initFutures() {
     { id: "BANKNIFTY_NEXT", index: "BANKNIFTY", expiry: "next", label: "BANKNIFTY FUT (Next)", basisPct: 0.0072, oi: 840000 }
   ];
   return specs.map((sp) => {
-    const cfg = INDEX_CONFIG[sp.index];
-    const base = Number((cfg.baseSpot * (1 + sp.basisPct)).toFixed(2));
+    const base = Number((INDEX_CONFIG[sp.index].baseSpot * (1 + sp.basisPct)).toFixed(2));
     return { ...sp, baseBasisPct: sp.basisPct, prevClose: base, ltp: base };
   });
 }
@@ -582,8 +583,7 @@ function getInstrumentInfo(ref) {
   if (ref.kind === "future") {
     const f = state.futures.find((x) => x.id === ref.futId);
     if (!f) return null;
-    const cfg = INDEX_CONFIG[f.index];
-    const chg = f.ltp - f.prevClose;
+    const cfg = INDEX_CONFIG[f.index], chg = f.ltp - f.prevClose;
     return { kind: "future", instrumentKey: `FUT:${f.id}`, futId: f.id, index: f.index, expiry: f.expiry, symbol: f.label, ltp: f.ltp, prevClose: f.prevClose, chg, chgPct: (chg / f.prevClose) * 100, oi: f.oi, lotSize: cfg.demoLotSize, spot: cfg.spot };
   }
   const bookKey = ref.bookKey || `${ref.index}:${ref.expiry}`;
@@ -918,7 +918,6 @@ function handlePlaceOrder() {
     execPrice = round2(lp);
   }
 
-  // फक्त नवीन पोझिशन किंवा वाढ/फ्लिप असेल तरच SL/TP तपासा
   const existing = findPosition(info.instrumentKey, state.product);
   const signedOrder = state.orderSide === "BUY" ? totalUnits : -totalUnits;
   const opensOrFlips = !existing || Math.sign(existing.qty) === Math.sign(signedOrder) || totalUnits > Math.abs(existing.qty);
@@ -1031,7 +1030,6 @@ function applyMarketShock(pct) {
   renderAll();
 }
 
-// Equity Curve Canvas
 function drawEquityChart(hoverIndex = -1) {
   const wrap = document.getElementById("equity-chart-wrap");
   const canvas = document.getElementById("equity-chart");
@@ -1109,7 +1107,6 @@ function drawEquityChart(hoverIndex = -1) {
   document.getElementById("lg-target-wrap").classList.toggle("hidden", !rules.hasTarget);
 }
 
-// Certificate Canvas
 function drawRoundedRect(ctx, x, y, w, h, r) {
   ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
   ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h);
@@ -1199,7 +1196,6 @@ function renderCertModal() {
 function openCertModal(i = 0) { state.activeCertIndex = i; document.getElementById("cert-modal").classList.remove("hidden"); renderCertModal(); }
 function closeCertModal() { document.getElementById("cert-modal").classList.add("hidden"); }
 
-// SL/TP Edit Modal
 function openSlTpModal(pos) {
   state.editingPosRef = { instrumentKey: pos.instrumentKey, product: pos.product };
   const live = getInstrumentInfo(pos.ref);
@@ -1215,7 +1211,6 @@ function openSlTpModal(pos) {
 
 function closeSlTpModal() { state.editingPosRef = null; document.getElementById("sltp-modal").classList.add("hidden"); }
 
-// UI Renderers
 function renderStageStepper() {
   const dict = t(), p = state.plan, wrap = document.getElementById("stage-stepper");
   wrap.innerHTML = "";
@@ -1413,7 +1408,7 @@ function renderFutures() {
     tr.className = "stock-row" + (isSel ? " selected" : "");
     tr.addEventListener("click", () => selectInstrument({ kind: "future", futId: f.id }));
 
-    const cells = [
+    [
       { txt: f.label, cls: "align-left stock-sym" },
       { txt: f.expiry === "next" ? dict.exp_next : dict.exp_near },
       { txt: formatPrice(cfg.spot) },
@@ -1423,8 +1418,7 @@ function renderFutures() {
       { txt: formatPrice(f.ltp), cls: "stock-sym" },
       { txt: `${chg >= 0 ? "+" : ""}${chg.toFixed(2)} (${formatSignedPct(chgPct)})`, cls: chg >= 0 ? "pos-text" : "neg-text" },
       { txt: formatINR(lotMar), cls: "accent-blue" }
-    ];
-    cells.forEach((c) => { const td = document.createElement("td"); if (c.cls) td.className = c.cls; td.textContent = c.txt; tr.appendChild(td); });
+    ].forEach((c) => { const td = document.createElement("td"); if (c.cls) td.className = c.cls; td.textContent = c.txt; tr.appendChild(td); });
     tbody.appendChild(tr);
   });
 }
@@ -1677,7 +1671,6 @@ function initEvents() {
   document.getElementById("btn-print-cert").addEventListener("click", () => window.print());
   document.getElementById("btn-clear-certs").addEventListener("click", () => { state.certificates = []; state.activeCertIndex = 0; persistTradingState(); renderCertModal(); renderPlanAndRisk(); });
 
-  // SL/TP क्विक बटणे आणि एडिट मॉडेल
   document.getElementById("btn-quick-sl").addEventListener("click", () => {
     const info = getInstrumentInfo(state.selected), base = getEntryRefPrice(); if (!info || !base) return;
     const pct = getQuickSlTpPcts(info.kind).sl / 100;
