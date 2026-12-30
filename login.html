@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IndiaProp Sim | लॉगिन / डेमो अकाउंट</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#050912" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="stylesheet" href="style.css" />
   <style>
     .auth-container {
@@ -376,7 +379,6 @@
       </p>
     </section>
 
-    <!-- सक्रिय लॉगिन कार्ड -->
     <section id="active-session-card" class="active-session-card hidden" aria-live="polite">
       <div class="session-left">
         <div class="avatar" id="active-avatar">U</div>
@@ -394,14 +396,12 @@
     </section>
 
     <section class="auth-grid">
-      <!-- डावीकडे: लॉगिन / साइनअप फॉर्म -->
       <div class="auth-card">
         <div class="auth-tabs" role="tablist">
           <button type="button" class="auth-tab active" id="tab-login" role="tab" aria-selected="true" data-i18n="tab_login">लॉगिन</button>
           <button type="button" class="auth-tab" id="tab-signup" role="tab" aria-selected="false" data-i18n="tab_signup">नवीन अकाउंट</button>
         </div>
 
-        <!-- लॉगिन फॉर्म -->
         <form id="login-form" class="auth-form" novalidate>
           <div class="auth-field">
             <label for="login-email" data-i18n="lbl_email">ईमेल किंवा युझरनेम</label>
@@ -414,7 +414,6 @@
           <button type="submit" class="cta-btn" data-i18n="btn_login_submit">अकाउंटमध्ये लॉगिन करा</button>
         </form>
 
-        <!-- साइनअप फॉर्म -->
         <form id="signup-form" class="auth-form hidden" novalidate>
           <div class="auth-field">
             <label for="signup-name" data-i18n="lbl_name">पूर्ण नाव</label>
@@ -443,7 +442,6 @@
         </div>
       </div>
 
-      <!-- उजवीकडे: जतन केलेल्या डेमो प्रोफाईल्स -->
       <div class="auth-card">
         <h2 data-i18n="profiles_title">जतन केलेली डेमो प्रोफाईल्स</h2>
         <p class="card-sub" data-i18n="profiles_sub">या ब्राउझरवरील दुसऱ्या अकाउंटवर लगेच स्विच करा.</p>
@@ -1013,6 +1011,13 @@
       switchTab("signup");
     }
     applyLanguage(state.lang);
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
