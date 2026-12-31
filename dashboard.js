@@ -1,11 +1,32 @@
+// =========================================================================
+// OWNER RULE ENGINE CONFIG (तुम्ही इथून सर्व प्रॉप-फर्म नियम नियंत्रित करू शकता)
+// =========================================================================
+const OWNER_RULES = {
+  phase1Pct: 8,
+  phase2Pct: 5,
+  dailyDdPct: 4,
+  maxDdPct: 8,
+  minDays: 4,
+  profitSplit: 80,
+  consistencyMaxPct: 40,       // 40% Best Day Rule
+  minTradeDurationSec: 120,    // 2-Minute Rule (120 सेकंद)
+  autoSquareOffHourIST: 15,    // दुपारी 3:15 PM IST
+  autoSquareOffMinIST: 15,
+  enforceTwoMinRule: true,
+  enforceAutoSquareOff: true,
+  // टेस्टिंग पूर्ण होऊन खऱ्या युजर्सना देण्यापूर्वी हे false करा
+  // (false करताच Reset, +1 Demo Day आणि Market Shock बटणे आपोआप बंद होतील)
+  allowDemoTestTools: true
+};
+
 const DASH_I18N = {
   mr: {
-    page_title: "IndiaProp Sim | ट्रेडर डॅशबोर्ड (डेमो)",
-    badge_demo: "सिम्युलेटेड प्लॅटफॉर्म",
+    page_title: "IndiaProp Sim | ट्रेडर डॅशबोर्ड",
+    badge_demo: "ट्रेडिंग टर्मिनल",
     nav_plans: "प्लॅन्स",
     nav_dashboard: "डॅशबोर्ड",
     nav_login: "लॉगिन",
-    default_banner_text: "सेव्ह केलेला प्लॅन सापडला नाही, त्यामुळे डिफॉल्ट ₹5,00,000 (2-Step) डेमो प्लॅन लोड केला आहे.",
+    default_banner_text: "सेव्ह केलेला प्लॅन सापडला नाही, त्यामुळे डिफॉल्ट ₹5,00,000 (2-Step) प्लॅन लोड केला आहे.",
     default_banner_link: "प्लॅन निवडा →",
     dash_heading: "ट्रेडर डॅशबोर्ड",
     dash_subheading: "Index Futures, Stop Loss / Target (SL/TP), Option Chain, Nifty 50 शेअर्स व Equity Curve",
@@ -33,20 +54,20 @@ const DASH_I18N = {
     chart_sub_fmt: (s, n) => `${s} · नोंदवलेले पॉईंट्स: ${n}`,
     lg_equity: "इक्विटी", lg_target: "टार्गेट", lg_base: "मूळ भांडवल", lg_dd: "मॅक्स DD",
     tooltip_equity: "इक्विटी", tooltip_pnl: "Net P&L",
-    stage_PHASE1: "Phase 1 इव्हॅल्युएशन", stage_PHASE2: "Phase 2 व्हेरिफिकेशन", stage_FUNDED: "Funded अकाउंट (डेमो)",
+    stage_PHASE1: "Phase 1 इव्हॅल्युएशन", stage_PHASE2: "Phase 2 व्हेरिफिकेशन", stage_FUNDED: "Funded अकाउंट",
     stage_sub_eval: (pct) => `टार्गेट: +${pct}%`, stage_sub_funded: (s) => `${s}% प्रॉफिट स्प्लिट`,
     stage_chip_current: "चालू", stage_chip_done: "उत्तीर्ण", stage_chip_locked: "लॉक", stage_chip_funded: "सक्रिय",
     risk_panel_title: "प्रॉफिट टार्गेट आणि ड्रॉडाऊन मीटर्स",
     status_active: "सक्रिय", status_warning: "सावध (75%+ वापर)", status_breached: "अकाउंट ब्रीच झाले",
-    status_passed: "प्रमोशनसाठी पात्र!", status_wait_days: "टार्गेट पूर्ण — दिवस बाकी", status_funded: "Funded (डेमो)",
+    status_passed: "प्रमोशनसाठी पात्र!", status_wait_days: "टार्गेट पूर्ण — अटी बाकी", status_funded: "Funded (सक्रिय)",
     meter_target_title: (s) => `${s} टार्गेट प्रगती (Net P&L)`,
-    meter_daily_title: "डेली ड्रॉडाऊन वापर", meter_max_title: "मॅक्स ड्रॉडाऊन वापर",
+    meter_daily_title: "डेली ड्रॉडाऊन वापर (4%)", meter_max_title: "मॅक्स ड्रॉडाऊन वापर (8% Static)",
     reached_word: "पूर्ण", used_word: "वापर", remaining_word: "शिल्लक",
-    funded_box_title: "फंडेड अकाउंट — डेमो पेआउट (सिम्युलेटेड)",
+    funded_box_title: "फंडेड अकाउंट — पेआउट विनंती",
     funded_split_fmt: (p) => `${p}% स्प्लिट`,
-    funded_current_profit: "चालू Net नफा", funded_trader_share: "पात्र डेमो पेआउट हिस्सा",
-    funded_total_logged: "आतापर्यंत नोंदवलेले डेमो पेआउट्स",
-    btn_log_payout: "डेमो पेआउट नोंदवा आणि सर्टिफिकेट घ्या",
+    funded_current_profit: "चालू Net नफा", funded_trader_share: "पात्र पेआउट हिस्सा",
+    funded_total_logged: "आतापर्यंत नोंदवलेले पेआउट्स",
+    btn_log_payout: "पेआउट नोंदवा आणि सर्टिफिकेट घ्या",
     days_tracker_title: "डेली ट्रेडिंग डेज ट्रॅकर",
     days_sub_zero: "0 दिवस आवश्यक — टार्गेट पूर्ण होताच लगेच पात्र.",
     days_sub_fmt: (d, r) => `${d} / ${r} दिवस पूर्ण`,
@@ -54,11 +75,11 @@ const DASH_I18N = {
     days_empty: "अजून कोणताही ट्रेडिंग दिवस नोंदवलेला नाही.",
     day_sim_tag: "डेमो",
     promote_to_PHASE2: "Phase 2 वर प्रमोट व्हा →", promote_to_FUNDED: "Funded अकाउंटवर प्रमोट व्हा →",
-    lbl_model: "मॉडेल", lbl_stage: "सध्याचा टप्पा", lbl_split: "प्रॉफिट स्प्लिट", lbl_fee: "डेमो रजिस्ट्रेशन फी",
+    lbl_model: "मॉडेल", lbl_stage: "सध्याचा टप्पा", lbl_split: "प्रॉफिट स्प्लिट", lbl_fee: "प्लॅन नाव / फी",
     model_2step_name: "2-Step चॅलेंज", model_1step_name: "1-Step चॅलेंज",
-    order_panel_title: "ऑर्डर बॉक्स (डेमो)",
+    order_panel_title: "ऑर्डर बॉक्स",
     sel_empty_hint: "वॉचलिस्ट, Futures किंवा Option Chain मधून निवड करा.",
-    type_equity: "इक्विटी (NSE सॅम्पल)", type_option_ce: "CALL ऑप्शन (CE)", type_option_pe: "PUT ऑप्शन (PE)", type_future: "Index Future (डेमो)",
+    type_equity: "इक्विटी (NSE)", type_option_ce: "CALL ऑप्शन (CE)", type_option_pe: "PUT ऑप्शन (PE)", type_future: "Index Future",
     btn_side_buy: "BUY (खरेदी)", btn_side_sell: "SELL (विक्री)",
     lbl_order_type: "ऑर्डर प्रकार", opt_market: "Market (चालू भाव)", opt_limit: "Limit (ठराविक भाव)",
     lbl_product: "प्रॉडक्ट प्रकार",
@@ -66,21 +87,21 @@ const DASH_I18N = {
     prod_mis_opt: "MIS (इंट्राडे ऑप्शन)", prod_nrml_opt: "NRML (पोझिशनल ऑप्शन)",
     prod_mis_fut: "MIS (इंट्राडे फ्युचर ~6%)", prod_nrml_fut: "NRML (पोझिशनल फ्युचर ~12%)",
     lbl_qty_shares: "प्रमाण (शेअर्स)", lbl_qty_lots: "प्रमाण (लॉट्स)", lbl_limit_price: "Limit किंमत (₹)",
-    lot_qty_hint: (l, s, tot) => `${l} लॉट × ${s} = ${tot} युनिट्स (मर्यादा: 20 लॉट)`,
+    lot_qty_hint: (l, s, tot, cap) => `${l} लॉट × ${s} = ${tot} युनिट्स (कमाल मर्यादा: ${cap} लॉट)`,
     eq_qty_hint: (q) => `${q} शेअर`,
     sltp_box_title: "Stop Loss / Target (ऐच्छिक)", lbl_sl_price: "Stop Loss (₹)", lbl_tp_price: "Target / TP (₹)",
     ph_optional: "ऐच्छिक", sltp_modal_title: "SL / TP अपडेट करा",
     lbl_order_value: "ऑर्डर व्हॅल्यू (Turnover)", lbl_req_margin: "लागणारे अतिरिक्त मार्जिन", lbl_avail_margin_inline: "उपलब्ध मार्जिन",
     lbl_est_brokerage: "अंदाजे ब्रोकरेज", lbl_est_taxes: "अंदाजे STT + कर + GST", lbl_est_total_charges: "एकूण अंदाजे ऑर्डर चार्जेस",
     details_charge_breakdown: "चार्जेसचा तपशील पहा",
-    lbl_brokerage: "ब्रोकरेज", lbl_stt: "STT (डेमो अंदाज)", lbl_exch: "एक्सचेंज शुल्क", lbl_sebi: "SEBI फी", lbl_stamp: "स्टॅम्प ड्युटी", lbl_gst: "GST (18%)",
-    charge_note: "हे फक्त डेमो/अंदाजे दर आहेत; प्रत्यक्ष नियम आणि दर बदलू शकतात.",
+    lbl_brokerage: "ब्रोकरेज", lbl_stt: "STT (अंदाज)", lbl_exch: "एक्सचेंज शुल्क", lbl_sebi: "SEBI फी", lbl_stamp: "स्टॅम्प ड्युटी", lbl_gst: "GST (18%)",
+    charge_note: "हे अंदाजे दर आहेत; प्रत्यक्ष नियम आणि दर बदलू शकतात.",
     place_btn_fmt: (s, sym) => `${s === "BUY" ? "BUY (खरेदी)" : "SELL (विक्री)"} — ${sym}`,
     place_btn_idle: "आधी इन्स्ट्रुमेंट निवडा", place_btn_breached: "अकाउंट ब्रीच — ऑर्डर बंद",
     msg_select_first: "कृपया आधी वॉचलिस्ट, Futures किंवा Option Chain मधून निवड करा.",
-    msg_breached_block: "अकाउंट ब्रीच झाल्यामुळे नवीन ऑर्डर बंद आहेत. रीसेट करून पुन्हा तपासा.",
+    msg_breached_block: "अकाउंट ब्रीच झाल्यामुळे नवीन ऑर्डर बंद आहेत.",
     msg_invalid_qty: "कृपया वैध प्रमाण (किमान 1) टाका.",
-    msg_max_lots: "एका डेमो ऑर्डरमध्ये कमाल 20 लॉट्स टाकता येतात.",
+    msg_max_lots_cap: (cap, openNow) => `लॉट मर्यादा ओलांडली! या प्लॅनसाठी कमाल ${cap} ओपन F&O लॉट्सची परवानगी आहे (सध्या ओपन: ${openNow}).`,
     msg_invalid_limit: "कृपया वैध Limit किंमत टाका.",
     msg_invalid_sl_buy: (p) => `BUY ऑर्डरसाठी Stop Loss ₹${p} पेक्षा कमी असावा.`,
     msg_invalid_sl_sell: (p) => `SELL ऑर्डरसाठी Stop Loss ₹${p} पेक्षा जास्त असावा.`,
@@ -90,6 +111,9 @@ const DASH_I18N = {
     msg_sltp_removed: (sym) => `${sym} चे SL/TP काढून टाकले.`,
     msg_sl_hit: (sym, p) => `Stop Loss ट्रिगर! ${sym} ₹${p} वर बंद झाली.`,
     msg_tp_hit: (sym, p) => `Target पूर्ण (TP)! ${sym} ₹${p} वर बुक झाली.`,
+    msg_two_min_rule: (sym, sec) => `2-Minute Rule! ${sym} फक्त ${sec} सेकंदांत बंद केल्यामुळे या ट्रेडचा नफा ₹0 धरला आहे (किमान 2 मिनिटे होल्ड आवश्यक).`,
+    msg_auto_squareoff: "3:15 PM IST Auto Square-Off: ओव्हरनाईट होल्डिंग बंद असल्याने सर्व ओपन पोझिशन्स आपोआप बंद केल्या.",
+    msg_consistency_block: (pct, maxPct) => `Consistency Rule (${maxPct}%) बाकी! एका दिवसाचा नफा ${pct}% आहे. आणखी दिवस ट्रेड करून नफा विभागा.`,
     msg_cnc_short_block: "CNC मध्ये फक्त खरेदी केलेले शेअर्स विकता येतात. शॉर्टिंगसाठी MIS निवडा.",
     msg_insufficient_margin: (r, a) => `अपुरे मार्जिन! आवश्यक: ${r}, उपलब्ध: ${a}`,
     msg_order_filled: (s, sym, q, p) => `${s} ऑर्डर पूर्ण: ${sym} (${q} @ ₹${p})`,
@@ -102,28 +126,33 @@ const DASH_I18N = {
     msg_shock_applied: (pct) => `मार्केटमध्ये ${pct > 0 ? "+" : ""}${pct}% डेमो शॉक दिला — MTM/SL/TP तपासले.`,
     msg_demo_day_added: (dt) => `चाचणीसाठी डेमो दिवस जोडला: ${dt}`,
     msg_promoted: (st) => `अभिनंदन! तुम्ही ${st} टप्प्यात प्रमोट झालात आणि सर्टिफिकेट तयार झाले.`,
-    msg_payout_need_profit: "डेमो पेआउटसाठी अकाउंटमध्ये धन (positive) Net नफा आवश्यक आहे.",
-    msg_payout_logged: (amt) => `डेमो पेआउट नोंदवले: ${amt} — सर्टिफिकेट तयार झाले!`,
-    alert_breached_daily: "डेली ड्रॉडाऊन मर्यादा ओलांडली! सर्व ओपन पोझिशन्स बंद केल्या व पेंडिंग ऑर्डर्स रद्द झाल्या.",
-    alert_breached_max: "मॅक्स ड्रॉडाऊन मर्यादा ओलांडली! सर्व ओपन पोझिशन्स बंद केल्या व पेंडिंग ऑर्डर्स रद्द झाल्या.",
-    alert_ready_promote: (c, n) => `${c} टार्गेट व दिवस पूर्ण झाले! आता ${n} वर प्रमोट होऊ शकता.`,
-    alert_wait_days: (c, l) => `${c} टार्गेट पूर्ण, पण प्रमोशनसाठी अजून ${l} दिवस बाकी (+1 डेमो दिवस वापरा).`,
+    msg_payout_need_profit: "पेआउटसाठी अकाउंटमध्ये धन (positive) Net नफा आवश्यक आहे.",
+    msg_payout_logged: (amt) => `पेआउट नोंदवले: ${amt} — सर्टिफिकेट तयार झाले!`,
+    alert_breached_daily: "डेली ड्रॉडाऊन मर्यादा (4%) ओलांडली! सर्व ओपन पोझिशन्स बंद केल्या व अकाउंट लॉक झाले.",
+    alert_breached_max: "मॅक्स ड्रॉडाऊन मर्यादा (8%) ओलांडली! सर्व ओपन पोझिशन्स बंद केल्या व अकाउंट लॉक झाले.",
+    alert_ready_promote: (c, n) => `${c} टार्गेट, दिवस आणि 40% Consistency सर्व पूर्ण! आता ${n} वर प्रमोट होऊ शकता.`,
+    alert_wait_days: (c, l) => `${c} टार्गेट पूर्ण, पण प्रमोशनसाठी अजून ${l} ट्रेडिंग दिवस बाकी आहेत.`,
+    alert_wait_consistency: (c, pct, maxPct) => `${c} टार्गेट पूर्ण, पण 40% Consistency Rule अडकला आहे (Best Day: ${pct}% / मर्यादा: ${maxPct}%).`,
+    rule_consistency_lbl: "40% Consistency (Best Day)",
+    rule_twomin_lbl: "2-Minute Rule",
+    rule_lotcap_lbl: "कमाल F&O लॉट्स",
+    rule_sqoff_lbl: "Auto Square-Off",
     fut_title: "Index Futures (NIFTY आणि BANKNIFTY)",
-    fut_note: "Near आणि Next Month डेमो कॉन्ट्रॅक्ट्स — ऑर्डर बॉक्समध्ये लोड करण्यासाठी ओळीवर क्लिक करा.",
-    fut_margin_tag: "डेमो मार्जिन: MIS ~6% · NRML ~12%",
+    fut_note: "Near आणि Next Month कॉन्ट्रॅक्ट्स — ऑर्डर बॉक्समध्ये लोड करण्यासाठी ओळीवर क्लिक करा.",
+    fut_margin_tag: "मार्जिन: MIS ~6% · NRML ~12%",
     th_fut_contract: "कॉन्ट्रॅक्ट", th_fut_expiry: "एक्सपायरी", th_fut_spot: "स्पॉट",
-    th_fut_basis: "बेसिस", th_fut_lot: "डेमो लॉट", th_fut_ltp: "Futures LTP (₹)", th_fut_margin: "अंदाजे 1 लॉट (MIS)",
-    exp_near: "जवळची एक्सपायरी (डेमो)", exp_monthly: "मासिक एक्सपायरी (डेमो)", exp_next: "पुढचा महिना (डेमो)",
-    watchlist_title: "Nifty 50 वॉचलिस्ट (सॅम्पल ५० शेअर्स)",
-    watchlist_note: "डेमो किंमती — ऑर्डर बॉक्समध्ये लोड करण्यासाठी शेअरवर क्लिक करा.",
+    th_fut_basis: "बेसिस", th_fut_lot: "लॉट", th_fut_ltp: "Futures LTP (₹)", th_fut_margin: "अंदाजे 1 लॉट (MIS)",
+    exp_near: "जवळची एक्सपायरी", exp_monthly: "मासिक एक्सपायरी", exp_next: "पुढचा महिना",
+    watchlist_title: "Nifty 50 वॉचलिस्ट (५० शेअर्स)",
+    watchlist_note: "किंमती — ऑर्डर बॉक्समध्ये लोड करण्यासाठी शेअरवर क्लिक करा.",
     search_placeholder: "शेअर शोधा (उदा. RELIANCE, TCS)...",
     sector_all: "सर्व सेक्टर्स", sector_bank: "बँकिंग आणि फायनान्स", sector_it: "IT आणि टेलिकॉम",
     sector_auto: "ऑटो", sector_energy: "एनर्जी, इन्फ्रा आणि डिफेन्स",
     sector_fmcg: "FMCG, फार्मा आणि रिटेल", sector_metals: "धातू, सिमेंट आणि पेंट्स",
     th_symbol: "शेअर", th_ltp: "भाव (₹)", th_change: "बदल",
     empty_watchlist: "या शोध/सेक्टरनुसार कोणताही शेअर सापडला नाही.",
-    oc_title: "Option Chain (डेमो)", oc_note: "CE किंवा PE भावावर क्लिक करून ऑर्डर बॉक्समध्ये निवडा.",
-    oc_spot_label: "सॅम्पल स्पॉट", oc_pcr_label: "PCR (OI)", oc_lot_label: "डेमो लॉट साईज",
+    oc_title: "Option Chain", oc_note: "CE किंवा PE भावावर क्लिक करून ऑर्डर बॉक्समध्ये निवडा.",
+    oc_spot_label: "स्पॉट", oc_pcr_label: "PCR (OI)", oc_lot_label: "लॉट साईज",
     oc_calls: "CALLS (CE)", oc_strike: "STRIKE", oc_puts: "PUTS (PE)",
     th_oi: "OI", th_iv: "IV%", th_chg_pct: "बदल%", th_ltp_short: "LTP",
     tab_positions: "ओपन पोझिशन्स", tab_pending: "पेंडिंग ऑर्डर्स", tab_trades: "ट्रेड हिस्ट्री", tab_charges: "चार्जेस सारांश",
@@ -136,30 +165,30 @@ const DASH_I18N = {
     th_tr_qty: "Qty", th_tr_entry: "एंट्री", th_tr_exit: "एक्झिट", th_tr_gross: "Gross P&L", th_tr_chg: "चार्जेस", th_tr_net: "Net P&L",
     empty_positions: "सध्या कोणतीही ओपन पोझिशन नाही.", empty_pending: "कोणतीही पेंडिंग Limit ऑर्डर नाही.", empty_trades: "अजून कोणताही ट्रेड क्लोज झालेला नाही.",
     chg_col_component: "चार्जचा प्रकार", chg_col_amount: "अंदाजे रक्कम (₹)", chg_total_label: "एकूण अंदाजे चार्जेस",
-    charges_disclaimer: "टीप: ब्रोकरेज, STT, एक्सचेंज शुल्क, SEBI फी, स्टॅम्प ड्युटी आणि GST हे सर्व आकडे फक्त सिम्युलेशनसाठी अंदाजे आहेत.",
-    cert_modal_title: "ट्रेडर सर्टिफिकेट (डेमो)", cert_modal_sub: "प्रोटोटाइप प्रिव्ह्यू — यावर स्पष्ट DEMO वॉटरमार्क आहे.",
-    cert_name_label: "सर्टिफिकेटवरील ट्रेडरचे नाव", cert_name_placeholder: "तुमचे नाव लिहा...", cert_default_trader: "डेमो ट्रेडर",
+    charges_disclaimer: "टीप: ब्रोकरेज, STT, एक्सचेंज शुल्क, SEBI फी, स्टॅम्प ड्युटी आणि GST हे अंदाजे आकडे आहेत.",
+    cert_modal_title: "ट्रेडर सर्टिफिकेट", cert_modal_sub: "क्लाउड-व्हेरिफाईड सर्टिफिकेट प्रिव्ह्यू.",
+    cert_name_label: "सर्टिफिकेटवरील ट्रेडरचे नाव", cert_name_placeholder: "तुमचे नाव लिहा...", cert_default_trader: "ट्रेडर",
     cert_empty_msg: "अजून कोणतेही सर्टिफिकेट अनलॉक झालेले नाही. Phase 1/2 उत्तीर्ण झाल्यावर किंवा Funded पेआउट नोंदवल्यावर तयार होईल.",
     btn_download_png: "PNG डाउनलोड करा", btn_print_cert: "प्रिंट करा", btn_clear_certs: "सर्व सर्टिफिकेट्स पुसा",
-    cert_tab_PHASE1_PASS: "Phase 1 पास", cert_tab_PHASE2_PASS: "Phase 2 पास", cert_tab_DEMO_PAYOUT: "डेमो पेआउट",
-    cert_title_PHASE1_PASS: "PHASE 1 उत्तीर्ण प्रमाणपत्र", cert_title_PHASE2_PASS: "PHASE 2 उत्तीर्ण प्रमाणपत्र", cert_title_DEMO_PAYOUT: "डेमो पेआउट प्रमाणपत्र",
+    cert_tab_PHASE1_PASS: "Phase 1 पास", cert_tab_PHASE2_PASS: "Phase 2 पास", cert_tab_DEMO_PAYOUT: "पेआउट",
+    cert_title_PHASE1_PASS: "PHASE 1 उत्तीर्ण प्रमाणपत्र", cert_title_PHASE2_PASS: "PHASE 2 उत्तीर्ण प्रमाणपत्र", cert_title_DEMO_PAYOUT: "पेआउट प्रमाणपत्र",
     cert_subtitle: "हे प्रमाणित करण्यात येते की",
-    cert_body_pass: (st, m, cap, pnl, d) => `${m} (${cap}) मधील ${st} टप्पा ${d} दिवसांत ${pnl} Net नफ्यासह पूर्ण केला (सिम्युलेशन).`,
-    cert_body_payout: (cap, pay, sp, g) => `${cap} Funded डेमो अकाउंटवरील ${g} नफ्यातून ${sp}% स्प्लिटनुसार ${pay} डेमो पेआउट नोंदवले.`,
-    cert_label_date: "दिनांक", cert_label_id: "डेमो ID", cert_label_sign: "जारीकर्ता", cert_sign_value: "IndiaProp Sim (Demo Engine)",
-    footer_note: "डेमो सिम्युलेटर: सर्व किंमती, लॉट साईज, OI, IV, चार्जेस आणि सर्टिफिकेट्स केवळ सॉफ्टवेअर डिझाइन चाचणीसाठी काल्पनिक आहेत.",
-    meta_equity: (n) => `${n} · NSE सॅम्पल`,
+    cert_body_pass: (st, m, cap, pnl, d) => `${m} (${cap}) मधील ${st} टप्पा ${d} दिवसांत ${pnl} Net नफ्यासह पूर्ण केला.`,
+    cert_body_payout: (cap, pay, sp, g) => `${cap} Funded अकाउंटवरील ${g} नफ्यातून ${sp}% स्प्लिटनुसार ${pay} पेआउट नोंदवले.`,
+    cert_label_date: "दिनांक", cert_label_id: "सर्टिफिकेट ID", cert_label_sign: "जारीकर्ता", cert_sign_value: "IndiaProp Sim",
+    footer_note: "IndiaProp Sim Trading Terminal · सर्व ट्रेड्स व नियम क्लाउडवर सुरक्षितपणे सिंक केले जातात.",
+    meta_equity: (n) => `${n} · NSE`,
     meta_option: (i, e, l, oi, iv) => `${i} (${e}) · लॉट: ${l} · OI: ${oi} · IV: ${iv}%`,
     meta_future: (i, e, l, sp, oi) => `${i} Future (${e}) · लॉट: ${l} · स्पॉट: ₹${sp} · OI: ${oi}`,
     meta_sltp_pos: (side, avg, ltp) => `${side} · सरासरी: ₹${avg} · चालू LTP: ₹${ltp}`
   },
   en: {
-    page_title: "IndiaProp Sim | Trader Dashboard (Demo)",
-    badge_demo: "Simulated Platform",
+    page_title: "IndiaProp Sim | Trader Dashboard",
+    badge_demo: "Trading Terminal",
     nav_plans: "Plans",
     nav_dashboard: "Dashboard",
     nav_login: "Login",
-    default_banner_text: "No saved plan found, so a default ₹5,00,000 (2-Step) demo plan has been loaded.",
+    default_banner_text: "No saved plan found, so a default ₹5,00,000 (2-Step) plan has been loaded.",
     default_banner_link: "Choose a Plan →",
     dash_heading: "Trader Dashboard",
     dash_subheading: "Index Futures, Stop Loss / Target (SL/TP), Option Chain, Nifty 50 stocks & Equity Curve",
@@ -172,8 +201,8 @@ const DASH_I18N = {
     btn_remove_sltp: "Remove SL/TP",
     shock_minus: "Market -2%",
     shock_plus: "Market +2%",
-    sim_live: "Demo tick live",
-    sim_paused: "Demo tick paused",
+    sim_live: "Feed live",
+    sim_paused: "Feed paused",
     pause_btn: "Pause",
     resume_btn: "Resume",
     kpi_capital_label: "Starting Capital",
@@ -187,20 +216,20 @@ const DASH_I18N = {
     chart_sub_fmt: (s, n) => `${s} · Recorded points: ${n}`,
     lg_equity: "Equity", lg_target: "Target", lg_base: "Starting Capital", lg_dd: "Max DD",
     tooltip_equity: "Equity", tooltip_pnl: "Net P&L",
-    stage_PHASE1: "Phase 1 Evaluation", stage_PHASE2: "Phase 2 Verification", stage_FUNDED: "Funded Account (Demo)",
+    stage_PHASE1: "Phase 1 Evaluation", stage_PHASE2: "Phase 2 Verification", stage_FUNDED: "Funded Account",
     stage_sub_eval: (pct) => `Target: +${pct}%`, stage_sub_funded: (s) => `${s}% Profit Split`,
     stage_chip_current: "Current", stage_chip_done: "Passed", stage_chip_locked: "Locked", stage_chip_funded: "Active",
     risk_panel_title: "Profit Target & Drawdown Meters",
     status_active: "Active", status_warning: "Warning (75%+ used)", status_breached: "Account Breached",
-    status_passed: "Eligible for Promotion!", status_wait_days: "Target Hit — Days Left", status_funded: "Funded (Demo)",
+    status_passed: "Eligible for Promotion!", status_wait_days: "Target Hit — Rules Pending", status_funded: "Funded (Active)",
     meter_target_title: (s) => `${s} Target Progress (Net P&L)`,
-    meter_daily_title: "Daily Drawdown Used", meter_max_title: "Max Drawdown Used",
+    meter_daily_title: "Daily Drawdown Used (4%)", meter_max_title: "Max Drawdown Used (8% Static)",
     reached_word: "reached", used_word: "used", remaining_word: "remaining",
-    funded_box_title: "Funded Account — Demo Payout (Simulated)",
+    funded_box_title: "Funded Account — Payout Request",
     funded_split_fmt: (p) => `${p}% Split`,
-    funded_current_profit: "Current Net Profit", funded_trader_share: "Eligible Demo Payout Share",
-    funded_total_logged: "Total Demo Payouts Logged",
-    btn_log_payout: "Log Demo Payout & Get Certificate",
+    funded_current_profit: "Current Net Profit", funded_trader_share: "Eligible Payout Share",
+    funded_total_logged: "Total Payouts Logged",
+    btn_log_payout: "Log Payout & Get Certificate",
     days_tracker_title: "Daily Trading Days Tracker",
     days_sub_zero: "0 days required — eligible immediately on hitting target.",
     days_sub_fmt: (d, r) => `${d} / ${r} days completed`,
@@ -208,11 +237,11 @@ const DASH_I18N = {
     days_empty: "No trading days recorded yet.",
     day_sim_tag: "Demo",
     promote_to_PHASE2: "Promote to Phase 2 →", promote_to_FUNDED: "Promote to Funded →",
-    lbl_model: "Model", lbl_stage: "Current Stage", lbl_split: "Profit Split", lbl_fee: "Demo Registration Fee",
+    lbl_model: "Model", lbl_stage: "Current Stage", lbl_split: "Profit Split", lbl_fee: "Plan / Fee",
     model_2step_name: "2-Step Challenge", model_1step_name: "1-Step Challenge",
-    order_panel_title: "Order Box (Demo)",
+    order_panel_title: "Order Box",
     sel_empty_hint: "Select from Watchlist, Index Futures, or Option Chain.",
-    type_equity: "Equity (NSE Sample)", type_option_ce: "CALL Option (CE)", type_option_pe: "PUT Option (PE)", type_future: "Index Future (Demo)",
+    type_equity: "Equity (NSE)", type_option_ce: "CALL Option (CE)", type_option_pe: "PUT Option (PE)", type_future: "Index Future",
     btn_side_buy: "BUY", btn_side_sell: "SELL",
     lbl_order_type: "Order Type", opt_market: "Market", opt_limit: "Limit",
     lbl_product: "Product Type",
@@ -220,21 +249,21 @@ const DASH_I18N = {
     prod_mis_opt: "MIS (Intraday Option)", prod_nrml_opt: "NRML (Carry-forward Option)",
     prod_mis_fut: "MIS (Intraday Future ~6%)", prod_nrml_fut: "NRML (Carry-forward Future ~12%)",
     lbl_qty_shares: "Quantity (Shares)", lbl_qty_lots: "Quantity (Lots)", lbl_limit_price: "Limit Price (₹)",
-    lot_qty_hint: (l, s, tot) => `${l} lots × ${s} = ${tot} units (cap: 20 lots)`,
+    lot_qty_hint: (l, s, tot, cap) => `${l} lots × ${s} = ${tot} units (plan cap: ${cap} lots)`,
     eq_qty_hint: (q) => `${q} shares`,
     sltp_box_title: "Stop Loss / Target (Optional)", lbl_sl_price: "Stop Loss (₹)", lbl_tp_price: "Target / TP (₹)",
     ph_optional: "Optional", sltp_modal_title: "Update SL / TP",
     lbl_order_value: "Order Value (Turnover)", lbl_req_margin: "Additional Margin Required", lbl_avail_margin_inline: "Available Margin",
     lbl_est_brokerage: "Est. Brokerage", lbl_est_taxes: "Est. STT + Taxes + GST", lbl_est_total_charges: "Total Est. Order Charges",
     details_charge_breakdown: "View charge breakdown",
-    lbl_brokerage: "Brokerage", lbl_stt: "STT (Demo Est.)", lbl_exch: "Exchange Txn Fee", lbl_sebi: "SEBI Fee", lbl_stamp: "Stamp Duty", lbl_gst: "GST (18%)",
-    charge_note: "These are approximate demo rates; actual statutory and broker fees may vary.",
+    lbl_brokerage: "Brokerage", lbl_stt: "STT (Est.)", lbl_exch: "Exchange Txn Fee", lbl_sebi: "SEBI Fee", lbl_stamp: "Stamp Duty", lbl_gst: "GST (18%)",
+    charge_note: "These are approximate rates; actual statutory and broker fees may vary.",
     place_btn_fmt: (s, sym) => `${s} — ${sym}`,
     place_btn_idle: "Select an Instrument First", place_btn_breached: "Account Breached — Orders Locked",
     msg_select_first: "Please select from Watchlist, Futures, or Option Chain first.",
-    msg_breached_block: "New orders are locked after breach. Reset account to test again.",
+    msg_breached_block: "New orders are locked after breach.",
     msg_invalid_qty: "Please enter a valid quantity (min 1).",
-    msg_max_lots: "Demo freeze limit: max 20 lots per order.",
+    msg_max_lots_cap: (cap, openNow) => `Lot cap exceeded! Max ${cap} total open F&O lots allowed for this plan (currently open: ${openNow}).`,
     msg_invalid_limit: "Please enter a valid Limit price.",
     msg_invalid_sl_buy: (p) => `For BUY, Stop Loss must be below ₹${p}.`,
     msg_invalid_sl_sell: (p) => `For SELL, Stop Loss must be above ₹${p}.`,
@@ -244,6 +273,9 @@ const DASH_I18N = {
     msg_sltp_removed: (sym) => `Removed SL/TP for ${sym}.`,
     msg_sl_hit: (sym, p) => `Stop Loss triggered! Closed ${sym} @ ₹${p}.`,
     msg_tp_hit: (sym, p) => `Target hit (TP)! Closed ${sym} @ ₹${p}.`,
+    msg_two_min_rule: (sym, sec) => `2-Minute Rule! ${sym} closed in ${sec}s — profit disallowed (min 2 min hold required).`,
+    msg_auto_squareoff: "3:15 PM IST Auto Square-Off: All open positions closed (no overnight holding).",
+    msg_consistency_block: (pct, maxPct) => `Consistency Rule (${maxPct}%) pending! Best single day is ${pct}% of total profit. Spread profits across more days.`,
     msg_cnc_short_block: "CNC sells only existing long holdings. Switch to MIS for shorting.",
     msg_insufficient_margin: (r, a) => `Insufficient margin! Required: ${r}, Available: ${a}`,
     msg_order_filled: (s, sym, q, p) => `${s} filled: ${sym} (${q} @ ₹${p})`,
@@ -256,28 +288,33 @@ const DASH_I18N = {
     msg_shock_applied: (pct) => `Applied ${pct > 0 ? "+" : ""}${pct}% demo shock — MTM/SL/TP checked.`,
     msg_demo_day_added: (dt) => `Added simulated trading day: ${dt}`,
     msg_promoted: (st) => `Congratulations! Promoted to ${st} and certificate generated.`,
-    msg_payout_need_profit: "Positive Net profit is required to log a demo payout.",
-    msg_payout_logged: (amt) => `Demo payout logged: ${amt} — certificate generated!`,
-    alert_breached_daily: "Daily Drawdown limit breached! Open positions auto-closed and pending orders cancelled.",
-    alert_breached_max: "Max Drawdown limit breached! Open positions auto-closed and pending orders cancelled.",
-    alert_ready_promote: (c, n) => `${c} target and days met! You can promote to ${n}.`,
-    alert_wait_days: (c, l) => `${c} target hit, ${l} more trading day(s) required (use +1 Demo Day).`,
+    msg_payout_need_profit: "Positive Net profit is required to log a payout.",
+    msg_payout_logged: (amt) => `Payout logged: ${amt} — certificate generated!`,
+    alert_breached_daily: "Daily Drawdown limit (4%) breached! Open positions closed and account locked.",
+    alert_breached_max: "Max Drawdown limit (8%) breached! Open positions closed and account locked.",
+    alert_ready_promote: (c, n) => `${c} target, days & 40% Consistency met! You can promote to ${n}.`,
+    alert_wait_days: (c, l) => `${c} target hit, ${l} more trading day(s) required.`,
+    alert_wait_consistency: (c, pct, maxPct) => `${c} target hit, but 40% Consistency Rule pending (Best Day: ${pct}% / Limit: ${maxPct}%).`,
+    rule_consistency_lbl: "40% Consistency (Best Day)",
+    rule_twomin_lbl: "2-Minute Rule",
+    rule_lotcap_lbl: "Max F&O Lots",
+    rule_sqoff_lbl: "Auto Square-Off",
     fut_title: "Index Futures (NIFTY & BANKNIFTY)",
-    fut_note: "Near and Next Month demo contracts — click any row to load into the Order Box.",
-    fut_margin_tag: "Demo margin: MIS ~6% · NRML ~12%",
+    fut_note: "Near and Next Month contracts — click any row to load into the Order Box.",
+    fut_margin_tag: "Margin: MIS ~6% · NRML ~12%",
     th_fut_contract: "Contract", th_fut_expiry: "Expiry", th_fut_spot: "Spot",
-    th_fut_basis: "Basis", th_fut_lot: "Demo Lot", th_fut_ltp: "Futures LTP (₹)", th_fut_margin: "Est. 1 Lot (MIS)",
-    exp_near: "Nearest Expiry (Demo)", exp_monthly: "Monthly Expiry (Demo)", exp_next: "Next Month (Demo)",
-    watchlist_title: "Nifty 50 Watchlist (50 Sample Stocks)",
-    watchlist_note: "Demo prices — click any stock to load into the Order Box.",
+    th_fut_basis: "Basis", th_fut_lot: "Lot", th_fut_ltp: "Futures LTP (₹)", th_fut_margin: "Est. 1 Lot (MIS)",
+    exp_near: "Nearest Expiry", exp_monthly: "Monthly Expiry", exp_next: "Next Month",
+    watchlist_title: "Nifty 50 Watchlist (50 Stocks)",
+    watchlist_note: "Click any stock to load into the Order Box.",
     search_placeholder: "Search stock (e.g., RELIANCE, TCS)...",
     sector_all: "All Sectors", sector_bank: "Banking & Finance", sector_it: "IT & Telecom",
     sector_auto: "Auto", sector_energy: "Energy, Infra & Defence",
     sector_fmcg: "FMCG, Pharma & Retail", sector_metals: "Metals, Cement & Paints",
     th_symbol: "Stock", th_ltp: "LTP (₹)", th_change: "Change",
     empty_watchlist: "No stocks match your search or sector filter.",
-    oc_title: "Option Chain (Demo)", oc_note: "Click any CE or PE LTP to load into the Order Box.",
-    oc_spot_label: "Sample Spot", oc_pcr_label: "PCR (OI)", oc_lot_label: "Demo Lot Size",
+    oc_title: "Option Chain", oc_note: "Click any CE or PE LTP to load into the Order Box.",
+    oc_spot_label: "Spot", oc_pcr_label: "PCR (OI)", oc_lot_label: "Lot Size",
     oc_calls: "CALLS (CE)", oc_strike: "STRIKE", oc_puts: "PUTS (PE)",
     th_oi: "OI", th_iv: "IV%", th_chg_pct: "Chg%", th_ltp_short: "LTP",
     tab_positions: "Open Positions", tab_pending: "Pending Orders", tab_trades: "Trade History", tab_charges: "Charges Summary",
@@ -290,30 +327,56 @@ const DASH_I18N = {
     th_tr_qty: "Qty", th_tr_entry: "Entry", th_tr_exit: "Exit", th_tr_gross: "Gross P&L", th_tr_chg: "Charges", th_tr_net: "Net P&L",
     empty_positions: "No open positions right now.", empty_pending: "No pending Limit orders.", empty_trades: "No closed trades yet.",
     chg_col_component: "Charge Component", chg_col_amount: "Est. Amount (₹)", chg_total_label: "Total Est. Charges",
-    charges_disclaimer: "Note: Brokerage, STT, exchange fees, SEBI fee, stamp duty, and GST are approximate demo figures.",
-    cert_modal_title: "Trader Certificate (Demo)", cert_modal_sub: "Prototype preview — clearly stamped as DEMO / SIMULATOR.",
-    cert_name_label: "Trader Name on Certificate", cert_name_placeholder: "Enter your name...", cert_default_trader: "Demo Trader",
-    cert_empty_msg: "No certificates unlocked yet. Pass Phase 1/2 or log a Funded demo payout to generate one.",
+    charges_disclaimer: "Note: Brokerage, STT, exchange fees, SEBI fee, stamp duty, and GST are approximate figures.",
+    cert_modal_title: "Trader Certificate", cert_modal_sub: "Cloud-verified trader certificate preview.",
+    cert_name_label: "Trader Name on Certificate", cert_name_placeholder: "Enter your name...", cert_default_trader: "Trader",
+    cert_empty_msg: "No certificates unlocked yet. Pass Phase 1/2 or log a Funded payout to generate one.",
     btn_download_png: "Download PNG", btn_print_cert: "Print", btn_clear_certs: "Clear All Certificates",
-    cert_tab_PHASE1_PASS: "Phase 1 Passed", cert_tab_PHASE2_PASS: "Phase 2 Passed", cert_tab_DEMO_PAYOUT: "Demo Payout",
-    cert_title_PHASE1_PASS: "PHASE 1 PASSED CERTIFICATE", cert_title_PHASE2_PASS: "PHASE 2 PASSED CERTIFICATE", cert_title_DEMO_PAYOUT: "DEMO PAYOUT CERTIFICATE",
+    cert_tab_PHASE1_PASS: "Phase 1 Passed", cert_tab_PHASE2_PASS: "Phase 2 Passed", cert_tab_DEMO_PAYOUT: "Payout",
+    cert_title_PHASE1_PASS: "PHASE 1 PASSED CERTIFICATE", cert_title_PHASE2_PASS: "PHASE 2 PASSED CERTIFICATE", cert_title_DEMO_PAYOUT: "PAYOUT CERTIFICATE",
     cert_subtitle: "This is to proudly certify that",
-    cert_body_pass: (st, m, cap, pnl, d) => `Completed ${st} in the ${m} (${cap}) with ${pnl} Net Profit across ${d} day(s) (Simulation).`,
-    cert_body_payout: (cap, pay, sp, g) => `Logged a ${pay} demo payout (${sp}% split of ${g} profit) on a ${cap} Funded demo account.`,
-    cert_label_date: "Date", cert_label_id: "Demo ID", cert_label_sign: "Issued By", cert_sign_value: "IndiaProp Sim (Demo Engine)",
-    footer_note: "Demo simulator: All prices, lot sizes, OI, IV, charges, and certificates are fictional placeholders for software design testing.",
-    meta_equity: (n) => `${n} · NSE Sample`,
+    cert_body_pass: (st, m, cap, pnl, d) => `Completed ${st} in the ${m} (${cap}) with ${pnl} Net Profit across ${d} day(s).`,
+    cert_body_payout: (cap, pay, sp, g) => `Logged a ${pay} payout (${sp}% split of ${g} profit) on a ${cap} Funded account.`,
+    cert_label_date: "Date", cert_label_id: "Certificate ID", cert_label_sign: "Issued By", cert_sign_value: "IndiaProp Sim",
+    footer_note: "IndiaProp Sim Trading Terminal · All trades and risk rules sync securely to the cloud.",
+    meta_equity: (n) => `${n} · NSE`,
     meta_option: (i, e, l, oi, iv) => `${i} (${e}) · Lot: ${l} · OI: ${oi} · IV: ${iv}%`,
     meta_future: (i, e, l, sp, oi) => `${i} Future (${e}) · Lot: ${l} · Spot: ₹${sp} · OI: ${oi}`,
     meta_sltp_pos: (side, avg, ltp) => `${side} · Avg: ₹${avg} · Live LTP: ₹${ltp}`
   }
 };
 
-const DEFAULT_PLAN = {
-  modelKey: "2step", modelNameKey: "model_2step_name",
-  capital: 500000, phase1TargetAmt: 40000, phase1Pct: 8, phase2TargetAmt: 25000, phase2Pct: 5,
-  dailyDdAmt: 20000, dailyDdPct: 4, maxDdAmt: 40000, maxDdPct: 8, minDays: 5, profitSplit: 80, totalFee: 3999, savedAt: null
-};
+function buildPlanFromCapital(capital, planName = null) {
+  const cap = Number(capital) > 0 ? Number(capital) : 500000;
+  return {
+    modelKey: "2step",
+    modelNameKey: "model_2step_name",
+    planName: planName || `₹${(cap / 100000).toFixed(0)} Lakh Evaluation`,
+    capital: cap,
+    phase1Pct: OWNER_RULES.phase1Pct,
+    phase1TargetAmt: Math.round((cap * OWNER_RULES.phase1Pct) / 100),
+    phase2Pct: OWNER_RULES.phase2Pct,
+    phase2TargetAmt: Math.round((cap * OWNER_RULES.phase2Pct) / 100),
+    dailyDdPct: OWNER_RULES.dailyDdPct,
+    dailyDdAmt: Math.round((cap * OWNER_RULES.dailyDdPct) / 100),
+    maxDdPct: OWNER_RULES.maxDdPct,
+    maxDdAmt: Math.round((cap * OWNER_RULES.maxDdPct) / 100),
+    minDays: OWNER_RULES.minDays,
+    profitSplit: OWNER_RULES.profitSplit,
+    totalFee: 0,
+    savedAt: null
+  };
+}
+
+function getMaxLotsForPlan(capital) {
+  const cap = Number(capital) || 500000;
+  if (cap <= 100000) return 2;
+  if (cap <= 500000) return 5;
+  if (cap <= 1000000) return 10;
+  return 20;
+}
+
+const DEFAULT_PLAN = buildPlanFromCapital(500000);
 
 const CHARGE_RATES = {
   equityCncBrokerageFlat: 0, equityMisBrokerageFlat: 20, optionBrokerageFlat: 20, futureBrokerageFlat: 20,
@@ -324,14 +387,13 @@ const CHARGE_RATES = {
   gstRate: 0.18
 };
 
-const MAX_DEMO_LOTS_PER_ORDER = 20;
 const EQUITY_MIS_LEVERAGE = 5;
 const OPTION_SELL_MARGIN_PCT_NRML = 0.06;
 const OPTION_SELL_MARGIN_PCT_MIS = 0.035;
 const FUTURE_MARGIN_PCT_NRML = 0.12;
 const FUTURE_MARGIN_PCT_MIS = 0.06;
 const MAX_EQUITY_POINTS = 100;
-const STORAGE_KEY_TRADING = "indiaPropTradingState_v5";
+const STORAGE_KEY_TRADING = "indiaPropTradingState_v6";
 
 const SAMPLE_STOCKS_BASE = [
   { symbol: "RELIANCE", name: "Reliance Industries", sector: "energy", base: 1295 },
@@ -404,6 +466,32 @@ function initFutures() {
   });
 }
 
+function getISTTimeParts() {
+  try {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hour12: false
+    }).formatToParts(new Date());
+    const map = {};
+    parts.forEach((p) => { map[p.type] = p.value; });
+    return { isoDate: `${map.year}-${map.month}-${map.day}`, hour: Number(map.hour), minute: Number(map.minute) };
+  } catch {
+    const n = new Date();
+    return {
+      isoDate: `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`,
+      hour: n.getHours(),
+      minute: n.getMinutes()
+    };
+  }
+}
+
+function getTodayISO() { return getISTTimeParts().isoDate; }
+
+function nowTimeShort() {
+  return new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+}
+
 function loadSavedPlan() {
   try {
     const raw = localStorage.getItem("indiaPropSelectedPlan");
@@ -412,22 +500,13 @@ function loadSavedPlan() {
     if (!parsed || typeof parsed.capital !== "number" || parsed.capital <= 0) {
       return { plan: { ...DEFAULT_PLAN }, isDefault: true };
     }
-    return { plan: { ...DEFAULT_PLAN, ...parsed }, isDefault: false };
+    return { plan: { ...buildPlanFromCapital(parsed.capital, parsed.planName), ...parsed, minDays: OWNER_RULES.minDays }, isDefault: false };
   } catch {
     return { plan: { ...DEFAULT_PLAN }, isDefault: true };
   }
 }
 
 function getPlanSignature(p) { return `${p.capital}_${p.modelKey}_${p.savedAt || "default"}`; }
-
-function getTodayISO() {
-  const n = new Date();
-  return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
-}
-
-function nowTimeShort() {
-  return new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
-}
 
 function initStocks() {
   return SAMPLE_STOCKS_BASE.map((s, idx) => {
@@ -484,8 +563,11 @@ const planSig = getPlanSignature(loaded.plan);
 const savedTrading = loadTradingState(planSig);
 const savedLang = localStorage.getItem("indiaPropLang");
 
+let cloudHydrated = false;
+
 const state = {
   lang: savedLang === "en" ? "en" : "mr",
+  cloudAccount: null,
   plan: loaded.plan,
   isDefaultPlan: loaded.isDefault,
   planSignature: planSig,
@@ -511,6 +593,9 @@ const state = {
   breached: savedTrading ? Boolean(savedTrading.breached) : false,
   breachReason: savedTrading ? savedTrading.breachReason || null : null,
   tradingDays: savedTrading && Array.isArray(savedTrading.tradingDays) ? savedTrading.tradingDays : [],
+  dayStartAnchor: savedTrading && savedTrading.dayStartAnchor ? savedTrading.dayStartAnchor : { date: getTodayISO(), base: loaded.plan.capital },
+  twoMinViolations: savedTrading ? Number(savedTrading.twoMinViolations || 0) : 0,
+  lastSquareOffDate: savedTrading ? savedTrading.lastSquareOffDate || null : null,
   equityHistory: savedTrading && Array.isArray(savedTrading.equityHistory) && savedTrading.equityHistory.length > 0 ? savedTrading.equityHistory : freshEquityHistory(loaded.plan.capital),
   certificates: savedTrading && Array.isArray(savedTrading.certificates) ? savedTrading.certificates : [],
   demoPayouts: savedTrading && Array.isArray(savedTrading.demoPayouts) ? savedTrading.demoPayouts : [],
@@ -523,17 +608,109 @@ const state = {
   tickTimer: null
 };
 
-function persistTradingState() {
+// =========================================================================
+// CLOUD SYNC (SUPABASE <-> DASHBOARD.JS)
+// =========================================================================
+function buildTradingSnapshot() {
+  return {
+    planSignature: state.planSignature,
+    stage: state.stage,
+    positions: state.positions,
+    pendingOrders: state.pendingOrders,
+    orders: state.pendingOrders,
+    closedTrades: state.closedTrades,
+    history: state.closedTrades,
+    realizedGrossPnl: state.realizedGrossPnl,
+    chargeTotals: state.chargeTotals,
+    breached: state.breached,
+    breachReason: state.breachReason,
+    tradingDays: state.tradingDays,
+    dayStartAnchor: state.dayStartAnchor,
+    twoMinViolations: state.twoMinViolations,
+    lastSquareOffDate: state.lastSquareOffDate,
+    equityHistory: state.equityHistory,
+    equityCurve: state.equityHistory,
+    certificates: state.certificates,
+    demoPayouts: state.demoPayouts,
+    traderName: state.traderName
+  };
+}
+
+function persistTradingState(immediate = false) {
+  const snapshot = buildTradingSnapshot();
   try {
-    localStorage.setItem(STORAGE_KEY_TRADING, JSON.stringify({
-      planSignature: state.planSignature, stage: state.stage, positions: state.positions,
-      pendingOrders: state.pendingOrders, closedTrades: state.closedTrades,
-      realizedGrossPnl: state.realizedGrossPnl, chargeTotals: state.chargeTotals,
-      breached: state.breached, breachReason: state.breachReason, tradingDays: state.tradingDays,
-      equityHistory: state.equityHistory, certificates: state.certificates,
-      demoPayouts: state.demoPayouts, traderName: state.traderName
-    }));
+    localStorage.setItem(STORAGE_KEY_TRADING, JSON.stringify(snapshot));
   } catch { /* ignore quota error */ }
+
+  // क्लाउड अकाउंट लोड झाल्यावरच Supabase वर सिंक करा
+  if (cloudHydrated && window.IPS_CLOUD && window.IPS_CLOUD.account) {
+    const m = computeAccountMetrics();
+    window.IPS_CLOUD.saveState({
+      current_balance: m.equity,
+      status: state.breached ? "breached" : "active",
+      trading_state: snapshot
+    }, immediate);
+  }
+}
+
+function hydrateFromCloudAccount(acc) {
+  if (!acc) return;
+  state.cloudAccount = acc;
+  const startCap = Number(acc.starting_balance) || 500000;
+  state.plan = buildPlanFromCapital(startCap, acc.plan_name);
+  state.plan.loginId = acc.login_id;
+  state.isDefaultPlan = false;
+  state.planSignature = `CLOUD_${acc.login_id}`;
+
+  const ts = acc.trading_state && typeof acc.trading_state === "object" ? acc.trading_state : {};
+  state.stage = ts.stage || "PHASE1";
+  state.positions = Array.isArray(ts.positions) ? ts.positions : [];
+  state.pendingOrders = Array.isArray(ts.pendingOrders) ? ts.pendingOrders : (Array.isArray(ts.orders) ? ts.orders : []);
+  state.closedTrades = Array.isArray(ts.closedTrades) ? ts.closedTrades : (Array.isArray(ts.history) ? ts.history : []);
+  state.realizedGrossPnl = Number(ts.realizedGrossPnl || 0);
+  state.chargeTotals = ts.chargeTotals && typeof ts.chargeTotals === "object"
+    ? { ...emptyChargeTotals(), ...ts.chargeTotals }
+    : emptyChargeTotals();
+  state.breached = acc.status === "breached" || acc.status === "suspended" || Boolean(ts.breached);
+  state.breachReason = ts.breachReason || (acc.status === "breached" ? "max" : null);
+  state.tradingDays = Array.isArray(ts.tradingDays) ? ts.tradingDays : [];
+  state.twoMinViolations = Number(ts.twoMinViolations || 0);
+  state.lastSquareOffDate = ts.lastSquareOffDate || null;
+  state.certificates = Array.isArray(ts.certificates) ? ts.certificates : [];
+  state.demoPayouts = Array.isArray(ts.demoPayouts) ? ts.demoPayouts : [];
+  state.traderName = ts.traderName || acc.trader_name || "";
+
+  const eqArr = Array.isArray(ts.equityHistory) && ts.equityHistory.length > 0
+    ? ts.equityHistory
+    : (Array.isArray(ts.equityCurve) && ts.equityCurve.length > 0 ? ts.equityCurve : freshEquityHistory(startCap));
+  state.equityHistory = eqArr;
+
+  const today = getTodayISO();
+  if (ts.dayStartAnchor && ts.dayStartAnchor.date === today && Number(ts.dayStartAnchor.base) > 0) {
+    state.dayStartAnchor = { date: today, base: Number(ts.dayStartAnchor.base) };
+  } else {
+    const m = computeAccountMetrics();
+    const bal = round2(startCap + state.realizedGrossPnl - state.chargeTotals.total);
+    state.dayStartAnchor = { date: today, base: Math.max(bal, m.equity) };
+  }
+
+  cloudHydrated = true;
+  applyOwnerUiVisibility();
+  renderQtyChips();
+  renderAll();
+}
+
+function applyOwnerUiVisibility() {
+  const showTest = OWNER_RULES.allowDemoTestTools;
+  ["btn-reset-account", "banner-reset-btn", "btn-add-demo-day", "btn-shock-down", "btn-shock-up", "btn-edit-plan"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (id === "btn-edit-plan" && state.cloudAccount) {
+      el.classList.add("hidden");
+    } else if (!showTest) {
+      el.classList.add("hidden");
+    }
+  });
 }
 
 function t() { return DASH_I18N[state.lang]; }
@@ -562,6 +739,7 @@ function getStageRules() {
 function setFeedback(type, textFn) { state.feedback = { type, textFn }; renderFeedback(); }
 function renderFeedback() {
   const el = document.getElementById("order-feedback");
+  if (!el) return;
   el.textContent = state.feedback.textFn ? state.feedback.textFn(t()) : "";
   el.className = state.feedback.textFn ? `order-feedback ${state.feedback.type}` : "order-feedback";
 }
@@ -641,6 +819,15 @@ function findPosition(instrumentKey, product) {
   return state.positions.find((p) => p.instrumentKey === instrumentKey && p.product === product);
 }
 
+function getTotalOpenFnoLots() {
+  return state.positions.reduce((sum, p) => {
+    if (p.kind === "equity") return sum;
+    const info = getInstrumentInfo(p.ref);
+    const lotSize = info ? info.lotSize : 1;
+    return sum + Math.ceil(Math.abs(p.qty) / lotSize);
+  }, 0);
+}
+
 function calculateExtraMargin(info, product, side, price, totalUnits) {
   const existing = findPosition(info.instrumentKey, product);
   const signedOrder = side === "BUY" ? totalUnits : -totalUnits;
@@ -687,9 +874,57 @@ function computeAccountMetrics() {
   const totalCharges = round2(state.chargeTotals.total);
   const realizedNetClosed = round2(state.closedTrades.reduce((s, tr) => s + tr.netPnl, 0));
   const netPnl = round2(state.realizedGrossPnl + unrealizedPnl - totalCharges);
+  const balance = round2(state.plan.capital + state.realizedGrossPnl - totalCharges);
   const equity = round2(state.plan.capital + netPnl);
-  const effectiveBal = state.plan.capital + state.realizedGrossPnl - totalCharges + Math.min(0, unrealizedPnl);
-  return { unrealizedPnl: round2(unrealizedPnl), realizedNetClosed, totalCharges, netPnl, equity, usedMargin, availableMargin: round2(Math.max(0, effectiveBal - usedMargin)) };
+
+  // नवीन दिवस सुरू झाल्यावर Daily DD आधार (Balance किंवा Equity — जे जास्त असेल ते) सेट करा
+  const today = getTodayISO();
+  if (!state.dayStartAnchor || state.dayStartAnchor.date !== today) {
+    state.dayStartAnchor = { date: today, base: Math.max(balance, equity) };
+  }
+  const dailyLoss = round2(Math.max(0, state.dayStartAnchor.base - equity));
+  const maxOverallLoss = round2(Math.max(0, state.plan.capital - equity));
+
+  const effectiveBal = balance + Math.min(0, unrealizedPnl);
+  return {
+    unrealizedPnl: round2(unrealizedPnl),
+    realizedNetClosed,
+    totalCharges,
+    netPnl,
+    balance,
+    equity,
+    dailyLoss,
+    maxOverallLoss,
+    usedMargin,
+    availableMargin: round2(Math.max(0, effectiveBal - usedMargin))
+  };
+}
+
+// =========================================================================
+// 40% BEST DAY CONSISTENCY RULE CALCULATOR
+// =========================================================================
+function getConsistencyStats(metrics) {
+  const dailyNet = {};
+  state.closedTrades.forEach((tr) => {
+    const dt = tr.tradeDate || getTodayISO();
+    dailyNet[dt] = round2((dailyNet[dt] || 0) + Number(tr.netPnl || 0));
+  });
+  // सध्याचा ओपन MTM आजच्या दिवसाच्या नफ्यात पकडून लाईव्ह अंदाज दाखवा
+  const today = getTodayISO();
+  if (metrics.unrealizedPnl !== 0) {
+    dailyNet[today] = round2((dailyNet[today] || 0) + metrics.unrealizedPnl);
+  }
+  const totalProfit = Math.max(0, metrics.netPnl);
+  const bestDayProfit = Math.max(0, ...Object.values(dailyNet), 0);
+  if (totalProfit <= 0) {
+    return { bestDayProfit: 0, bestDayPct: 0, passed: true };
+  }
+  const bestDayPct = round2((bestDayProfit / totalProfit) * 100);
+  return {
+    bestDayProfit,
+    bestDayPct,
+    passed: bestDayPct <= OWNER_RULES.consistencyMaxPct
+  };
 }
 
 function recordTradingDay(simulated = false) {
@@ -734,6 +969,8 @@ function fillOrder({ ref, side, product, qty, fillPrice, slPrice = null, tpPrice
   const signedQty = side === "BUY" ? qty : -qty;
   const posIdx = state.positions.findIndex((p) => p.instrumentKey === info.instrumentKey && p.product === product);
   const nowStr = new Date().toLocaleTimeString(state.lang === "mr" ? "mr-IN" : "en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const nowMs = Date.now();
+  let twoMinNotice = null;
 
   if (posIdx === -1) {
     const perUnit = getPerUnitMargin({ kind: info.kind, product, side, price: fillPrice, spot: info.spot });
@@ -741,6 +978,7 @@ function fillOrder({ ref, side, product, qty, fillPrice, slPrice = null, tpPrice
       instrumentKey: info.instrumentKey, symbol: info.symbol, kind: info.kind, ref: { ...ref },
       product, qty: signedQty, avgPrice: round2(fillPrice), marginBlocked: round2(perUnit * qty),
       entryCharges: charges.total, liveLtp: fillPrice, unrealizedPnl: 0,
+      openedAt: nowMs,
       slPrice: slPrice !== null ? round2(slPrice) : null,
       tpPrice: tpPrice !== null ? round2(tpPrice) : null
     });
@@ -753,19 +991,43 @@ function fillOrder({ ref, side, product, qty, fillPrice, slPrice = null, tpPrice
       pos.qty += signedQty;
       pos.marginBlocked = round2(pos.marginBlocked + perUnit * qty);
       pos.entryCharges = round2(pos.entryCharges + charges.total);
+      if (!pos.openedAt) pos.openedAt = nowMs;
       if (slPrice !== null) pos.slPrice = round2(slPrice);
       if (tpPrice !== null) pos.tpPrice = round2(tpPrice);
     } else {
       const closingQty = Math.min(absOld, qty);
-      const grossPnl = round2(pos.qty > 0 ? (fillPrice - pos.avgPrice) * closingQty : (pos.avgPrice - fillPrice) * closingQty);
+      let grossPnl = round2(pos.qty > 0 ? (fillPrice - pos.avgPrice) * closingQty : (pos.avgPrice - fillPrice) * closingQty);
       const entryShare = round2(pos.entryCharges * (closingQty / absOld));
       const exitShare = round2(charges.total * (closingQty / qty));
       const tradeCharges = round2(entryShare + exitShare);
+
+      // 2-MINUTE RULE CHECK (2 मिनिटांखालील ट्रेडचा नफा ₹0 — तोटा कायम मोजला जाईल)
+      let effectiveTag = closeTag || null;
+      const elapsedSec = pos.openedAt ? Math.floor((nowMs - pos.openedAt) / 1000) : OWNER_RULES.minTradeDurationSec;
+      const bypassTwoMin = closeTag === "AUTO" || closeTag === "3:15PM";
+      if (OWNER_RULES.enforceTwoMinRule && !bypassTwoMin && grossPnl > 0 && elapsedSec < OWNER_RULES.minTradeDurationSec) {
+        grossPnl = 0;
+        effectiveTag = "2M-RULE";
+        state.twoMinViolations = (state.twoMinViolations || 0) + 1;
+        twoMinNotice = { symbol: pos.symbol, sec: elapsedSec };
+      }
+
       state.realizedGrossPnl = round2(state.realizedGrossPnl + grossPnl);
       state.closedTrades.unshift({
-        id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, time: nowStr, symbol: pos.symbol,
-        closeSide: side, product, qty: closingQty, entryPrice: pos.avgPrice, exitPrice: round2(fillPrice),
-        grossPnl, charges: tradeCharges, netPnl: round2(grossPnl - tradeCharges), tag: closeTag || null
+        id: `${nowMs}_${Math.random().toString(36).slice(2, 6)}`,
+        time: nowStr,
+        tradeDate: getTodayISO(),
+        symbol: pos.symbol,
+        closeSide: side,
+        product,
+        qty: closingQty,
+        entryPrice: pos.avgPrice,
+        exitPrice: round2(fillPrice),
+        grossPnl,
+        charges: tradeCharges,
+        netPnl: round2(grossPnl - tradeCharges),
+        durationSec: elapsedSec,
+        tag: effectiveTag
       });
       pos.marginBlocked = round2(Math.max(0, pos.marginBlocked - pos.marginBlocked * (closingQty / absOld)));
       pos.entryCharges = round2(Math.max(0, pos.entryCharges - entryShare));
@@ -777,13 +1039,17 @@ function fillOrder({ ref, side, product, qty, fillPrice, slPrice = null, tpPrice
         pos.qty = leftover; pos.avgPrice = round2(fillPrice);
         pos.marginBlocked = round2(perUnit * Math.abs(leftover));
         pos.entryCharges = round2(charges.total - exitShare);
+        pos.openedAt = nowMs;
         pos.slPrice = slPrice !== null ? round2(slPrice) : null;
         pos.tpPrice = tpPrice !== null ? round2(tpPrice) : null;
       }
     }
   }
   recordEquityPoint(true);
-  persistTradingState();
+  persistTradingState(true);
+  if (twoMinNotice) {
+    setFeedback("err", (d) => d.msg_two_min_rule(twoMinNotice.symbol, twoMinNotice.sec));
+  }
   if (closeTag !== "AUTO") checkAccountRisk();
 }
 
@@ -793,6 +1059,18 @@ function forceCloseAllOpenInternal(tag = "AUTO") {
     const live = getInstrumentInfo(pos.ref);
     fillOrder({ ref: pos.ref, side: pos.qty > 0 ? "SELL" : "BUY", product: pos.product, qty: Math.abs(pos.qty), fillPrice: live ? live.ltp : pos.avgPrice, closeTag: tag });
   });
+}
+
+function checkAutoSquareOffIST() {
+  if (!OWNER_RULES.enforceAutoSquareOff || state.breached || state.positions.length === 0) return;
+  const ist = getISTTimeParts();
+  const afterCutoff = ist.hour === OWNER_RULES.autoSquareOffHourIST && ist.minute >= OWNER_RULES.autoSquareOffMinIST && ist.minute <= 29;
+  if (afterCutoff && state.lastSquareOffDate !== ist.isoDate) {
+    state.lastSquareOffDate = ist.isoDate;
+    forceCloseAllOpenInternal("3:15PM");
+    persistTradingState(true);
+    setFeedback("info", (d) => d.msg_auto_squareoff);
+  }
 }
 
 function processSlTpTriggers() {
@@ -817,29 +1095,37 @@ function processSlTpTriggers() {
 
 function checkAccountRisk() {
   if (state.breached) return;
-  const loss = Math.max(0, -computeAccountMetrics().netPnl);
-  if (loss >= state.plan.dailyDdAmt || loss >= state.plan.maxDdAmt) {
+  const m = computeAccountMetrics();
+  if (m.dailyLoss >= state.plan.dailyDdAmt || m.maxOverallLoss >= state.plan.maxDdAmt) {
     state.breached = true;
-    state.breachReason = loss >= state.plan.maxDdAmt ? "max" : "daily";
+    state.breachReason = m.maxOverallLoss >= state.plan.maxDdAmt ? "max" : "daily";
     forceCloseAllOpenInternal("AUTO");
     recordEquityPoint(true);
-    persistTradingState();
+    persistTradingState(true);
   }
 }
 
 function canPromoteStage(metrics) {
   const r = getStageRules();
-  return !state.breached && r.hasTarget && metrics.netPnl >= r.targetAmt && state.tradingDays.length >= r.minDays;
+  const cons = getConsistencyStats(metrics);
+  return !state.breached && r.hasTarget && metrics.netPnl >= r.targetAmt && state.tradingDays.length >= r.minDays && cons.passed;
 }
 
-function makeCertId() { return `IPS-DEMO-${Math.random().toString(36).slice(2, 8).toUpperCase()}`; }
+function makeCertId() { return `IPS-${Math.random().toString(36).slice(2, 8).toUpperCase()}`; }
 
 function promoteToNextStage() {
   const r = getStageRules();
   if (!r.nextStage || state.breached) return;
   forceCloseAllOpenInternal("AUTO");
   const finalM = computeAccountMetrics();
+  const cons = getConsistencyStats(finalM);
   if (finalM.netPnl < r.targetAmt || state.tradingDays.length < r.minDays) { renderAll(); return; }
+  if (!cons.passed) {
+    setFeedback("err", (d) => d.msg_consistency_block(cons.bestDayPct.toFixed(1), OWNER_RULES.consistencyMaxPct));
+    renderAll();
+    return;
+  }
+
   state.certificates.unshift({
     id: makeCertId(), type: r.stageKey === "PHASE1" ? "PHASE1_PASS" : "PHASE2_PASS", stageKey: r.stageKey,
     capital: state.plan.capital, netPnl: finalM.netPnl, profitSplit: state.plan.profitSplit,
@@ -851,9 +1137,10 @@ function promoteToNextStage() {
   state.stage = r.nextStage;
   state.positions = []; state.pendingOrders = []; state.closedTrades = [];
   state.realizedGrossPnl = 0; state.chargeTotals = emptyChargeTotals(); state.tradingDays = [];
+  state.dayStartAnchor = { date: getTodayISO(), base: state.plan.capital };
   state.equityHistory = freshEquityHistory(state.plan.capital);
   state.breached = false; state.breachReason = null;
-  persistTradingState();
+  persistTradingState(true);
   setFeedback("ok", (d) => d.msg_promoted(d[`stage_${state.stage}`]));
   renderAll();
   openCertModal(0);
@@ -864,6 +1151,13 @@ function handleDemoPayout() {
   forceCloseAllOpenInternal("AUTO");
   const m = computeAccountMetrics();
   if (m.netPnl <= 0) { setFeedback("err", (d) => d.msg_payout_need_profit); renderAll(); return; }
+  const cons = getConsistencyStats(m);
+  if (!cons.passed) {
+    setFeedback("err", (d) => d.msg_consistency_block(cons.bestDayPct.toFixed(1), OWNER_RULES.consistencyMaxPct));
+    renderAll();
+    return;
+  }
+
   const payoutAmt = round2((m.netPnl * state.plan.profitSplit) / 100);
   const id = makeCertId();
   state.demoPayouts.unshift({ id, amount: payoutAmt, grossProfit: m.netPnl, splitPct: state.plan.profitSplit, date: getTodayISO() });
@@ -875,8 +1169,9 @@ function handleDemoPayout() {
   state.activeCertIndex = 0;
   state.positions = []; state.pendingOrders = []; state.closedTrades = [];
   state.realizedGrossPnl = 0; state.chargeTotals = emptyChargeTotals(); state.tradingDays = [];
+  state.dayStartAnchor = { date: getTodayISO(), base: state.plan.capital };
   state.equityHistory = freshEquityHistory(state.plan.capital);
-  persistTradingState();
+  persistTradingState(true);
   setFeedback("ok", (d) => d.msg_payout_logged(formatINR(payoutAmt, false, 2)));
   renderAll();
   openCertModal(0);
@@ -897,7 +1192,7 @@ function processPendingOrders() {
   });
   state.pendingOrders = remaining;
   if (filledOne) {
-    persistTradingState();
+    persistTradingState(true);
     setFeedback("ok", (d) => d.msg_limit_filled_auto(filledOne.side, filledOne.symbol, filledOne.qty, filledOne.price));
   }
 }
@@ -908,9 +1203,28 @@ function handlePlaceOrder() {
   if (!info) { setFeedback("err", (d) => d.msg_select_first); return; }
   const rawQty = Math.floor(Number(document.getElementById("ord-qty-input").value));
   if (!Number.isFinite(rawQty) || rawQty < 1) { setFeedback("err", (d) => d.msg_invalid_qty); return; }
-  if (info.kind !== "equity" && rawQty > MAX_DEMO_LOTS_PER_ORDER) { setFeedback("err", (d) => d.msg_max_lots); return; }
 
   const totalUnits = info.kind === "equity" ? rawQty : rawQty * info.lotSize;
+  const existing = findPosition(info.instrumentKey, state.product);
+  const signedOrder = state.orderSide === "BUY" ? totalUnits : -totalUnits;
+
+  // Dynamic Max F&O Lot Cap तपासणी (फक्त नवीन/वाढीव पोझिशनसाठी; बंद करायला अडथळा नाही)
+  if (info.kind !== "equity") {
+    const maxLotsCap = getMaxLotsForPlan(state.plan.capital);
+    let openingUnits = totalUnits;
+    if (existing && Math.sign(existing.qty) !== Math.sign(signedOrder)) {
+      openingUnits = Math.max(0, totalUnits - Math.min(Math.abs(existing.qty), totalUnits));
+    }
+    if (openingUnits > 0) {
+      const openNow = getTotalOpenFnoLots();
+      const addingLots = Math.ceil(openingUnits / info.lotSize);
+      if (openNow + addingLots > maxLotsCap) {
+        setFeedback("err", (d) => d.msg_max_lots_cap(maxLotsCap, openNow));
+        return;
+      }
+    }
+  }
+
   let execPrice = info.ltp;
   if (state.orderType === "LIMIT") {
     const lp = Number(document.getElementById("ord-limit-price").value);
@@ -918,8 +1232,6 @@ function handlePlaceOrder() {
     execPrice = round2(lp);
   }
 
-  const existing = findPosition(info.instrumentKey, state.product);
-  const signedOrder = state.orderSide === "BUY" ? totalUnits : -totalUnits;
   const opensOrFlips = !existing || Math.sign(existing.qty) === Math.sign(signedOrder) || totalUnits > Math.abs(existing.qty);
   const slRaw = document.getElementById("ord-sl-price").value;
   const tpRaw = document.getElementById("ord-tp-price").value;
@@ -945,16 +1257,20 @@ function handlePlaceOrder() {
 
   const isMarketable = state.orderType === "LIMIT" && ((state.orderSide === "BUY" && execPrice >= info.ltp) || (state.orderSide === "SELL" && execPrice <= info.ltp));
   if (state.orderType === "MARKET" || isMarketable) {
+    const prevFeedback = state.feedback;
     fillOrder({ ref: { ...state.selected }, side: state.orderSide, product: state.product, qty: totalUnits, fillPrice: info.ltp, slPrice: slVal, tpPrice: tpVal });
-    const s = state.orderSide, p = formatPrice(info.ltp);
-    setFeedback("ok", (d) => d.msg_order_filled(s, info.symbol, totalUnits, p));
+    // 2-Minute Rule चा एरर आला नसेल तर सामान्य fill मेसेज दाखवा
+    if (state.feedback === prevFeedback || state.feedback.type !== "err") {
+      const s = state.orderSide, p = formatPrice(info.ltp);
+      setFeedback("ok", (d) => d.msg_order_filled(s, info.symbol, totalUnits, p));
+    }
   } else {
     state.pendingOrders.unshift({
       id: `ORD_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
       ref: { ...state.selected }, symbol: info.symbol, side: state.orderSide, product: state.product,
       qty: totalUnits, limitPrice: execPrice, marginBlocked: extraMargin, slPrice: slVal, tpPrice: tpVal
     });
-    persistTradingState();
+    persistTradingState(true);
     const s = state.orderSide, l = formatPrice(execPrice);
     setFeedback("info", (d) => d.msg_limit_placed(s, info.symbol, totalUnits, l));
   }
@@ -963,8 +1279,11 @@ function handlePlaceOrder() {
 
 function closeSinglePosition(pos) {
   const live = getInstrumentInfo(pos.ref);
+  const prevFeedback = state.feedback;
   fillOrder({ ref: pos.ref, side: pos.qty > 0 ? "SELL" : "BUY", product: pos.product, qty: Math.abs(pos.qty), fillPrice: live ? live.ltp : pos.avgPrice });
-  setFeedback("ok", (d) => d.msg_pos_closed(pos.symbol));
+  if (state.feedback === prevFeedback || state.feedback.type !== "err") {
+    setFeedback("ok", (d) => d.msg_pos_closed(pos.symbol));
+  }
   renderAll();
 }
 
@@ -979,15 +1298,18 @@ function closeAllPositions() {
 }
 
 function resetDemoAccount() {
+  if (!OWNER_RULES.allowDemoTestTools) return;
   state.stage = "PHASE1"; state.positions = []; state.pendingOrders = []; state.closedTrades = [];
   state.realizedGrossPnl = 0; state.chargeTotals = emptyChargeTotals(); state.breached = false; state.breachReason = null;
-  state.tradingDays = []; state.demoPayouts = []; state.stocks = initStocks();
+  state.tradingDays = []; state.demoPayouts = []; state.twoMinViolations = 0; state.lastSquareOffDate = null;
+  state.dayStartAnchor = { date: getTodayISO(), base: state.plan.capital };
+  state.stocks = initStocks();
   INDEX_CONFIG.NIFTY.spot = INDEX_CONFIG.NIFTY.baseSpot;
   INDEX_CONFIG.BANKNIFTY.spot = INDEX_CONFIG.BANKNIFTY.baseSpot;
   state.futures = initFutures();
   state.optionBooks = initAllOptionBooks();
   state.equityHistory = freshEquityHistory(state.plan.capital);
-  persistTradingState();
+  persistTradingState(true);
   setFeedback("info", (d) => d.msg_reset_done);
   renderAll();
 }
@@ -1004,6 +1326,7 @@ function syncFuturesToSpot(withNoise = false) {
 }
 
 function applyMarketShock(pct) {
+  if (!OWNER_RULES.allowDemoTestTools) return;
   const factor = 1 + pct / 100;
   state.stocks.forEach((s) => { s.ltp = round2(Math.max(1, s.ltp * factor)); });
   Object.keys(INDEX_CONFIG).forEach((k) => {
@@ -1023,7 +1346,7 @@ function applyMarketShock(pct) {
   processSlTpTriggers();
   checkAccountRisk();
   recordEquityPoint(true);
-  persistTradingState();
+  persistTradingState(true);
   if (!state.feedback.textFn || state.feedback.type === "info") {
     setFeedback("info", (d) => d.msg_shock_applied(pct));
   }
@@ -1136,12 +1459,12 @@ function renderCertificateCanvas(cert) {
 
   ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(-0.32);
   ctx.font = "800 84px system-ui, sans-serif"; ctx.fillStyle = "rgba(148,163,184,0.065)";
-  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("DEMO / SIMULATOR", 0, 0); ctx.restore();
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("INDIAPROP SIM", 0, 0); ctx.restore();
 
   ctx.fillStyle = "rgba(56,189,248,0.16)"; drawRoundedRect(ctx, W / 2 - 190, 92, 380, 42, 21); ctx.fill();
   ctx.strokeStyle = "rgba(56,189,248,0.5)"; ctx.lineWidth = 1.2; ctx.stroke();
   ctx.fillStyle = "#bae6fd"; ctx.font = '700 18px "Segoe UI", system-ui, sans-serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  ctx.fillText("INDIAPROP SIM • DEMO PROTOTYPE", W / 2, 113);
+  ctx.fillText(state.cloudAccount ? `INDIAPROP SIM • ${state.cloudAccount.login_id}` : "INDIAPROP SIM • VERIFIED", W / 2, 113);
 
   ctx.fillStyle = accent; ctx.font = '800 44px "Noto Sans Devanagari", "Segoe UI", sans-serif';
   ctx.fillText(dict[`cert_title_${cert.type}`], W / 2, 198);
@@ -1211,6 +1534,52 @@ function openSlTpModal(pos) {
 
 function closeSlTpModal() { state.editingPosRef = null; document.getElementById("sltp-modal").classList.add("hidden"); }
 
+function renderOwnerRulesStrip(metrics, cons) {
+  const anchor = document.getElementById("account-alert-banner");
+  if (!anchor || !anchor.parentNode) return;
+  let strip = document.getElementById("owner-rules-strip");
+  if (!strip) {
+    strip = document.createElement("div");
+    strip.id = "owner-rules-strip";
+    strip.style.cssText = [
+      "display:grid",
+      "grid-template-columns:repeat(auto-fit,minmax(160px,1fr))",
+      "gap:8px",
+      "margin:12px 0",
+      "padding:10px",
+      "background:rgba(15,23,42,0.75)",
+      "border:1px solid rgba(51,65,85,0.7)",
+      "border-radius:10px",
+      "font-size:12px"
+    ].join(";");
+    anchor.parentNode.insertBefore(strip, anchor.nextSibling);
+  }
+  const dict = t();
+  const maxLotsCap = getMaxLotsForPlan(state.plan.capital);
+  const openLots = getTotalOpenFnoLots();
+  const consColor = cons.passed ? "#4ade80" : "#f87171";
+  const twoMinColor = state.twoMinViolations > 0 ? "#fbbf24" : "#4ade80";
+
+  strip.innerHTML = `
+    <div style="background:#0b1220;padding:8px 10px;border-radius:8px;border:1px solid #1e293b;">
+      <div style="color:#94a3b8;font-size:11px;">${dict.rule_consistency_lbl}</div>
+      <div style="font-weight:800;margin-top:2px;color:${consColor};">${cons.bestDayPct.toFixed(1)}% / ${OWNER_RULES.consistencyMaxPct}%</div>
+    </div>
+    <div style="background:#0b1220;padding:8px 10px;border-radius:8px;border:1px solid #1e293b;">
+      <div style="color:#94a3b8;font-size:11px;">${dict.rule_twomin_lbl}</div>
+      <div style="font-weight:800;margin-top:2px;color:${twoMinColor};">Min 2m · Flagged: ${state.twoMinViolations || 0}</div>
+    </div>
+    <div style="background:#0b1220;padding:8px 10px;border-radius:8px;border:1px solid #1e293b;">
+      <div style="color:#94a3b8;font-size:11px;">${dict.rule_lotcap_lbl}</div>
+      <div style="font-weight:800;margin-top:2px;color:#38bdf8;">${openLots} / ${maxLotsCap} Lots</div>
+    </div>
+    <div style="background:#0b1220;padding:8px 10px;border-radius:8px;border:1px solid #1e293b;">
+      <div style="color:#94a3b8;font-size:11px;">${dict.rule_sqoff_lbl}</div>
+      <div style="font-weight:800;margin-top:2px;color:#cbd5e1;">3:15 PM IST</div>
+    </div>
+  `;
+}
+
 function renderStageStepper() {
   const dict = t(), p = state.plan, wrap = document.getElementById("stage-stepper");
   wrap.innerHTML = "";
@@ -1235,6 +1604,7 @@ function renderStageStepper() {
 
 function renderPlanAndRisk() {
   const dict = t(), p = state.plan, rules = getStageRules(), m = computeAccountMetrics();
+  const cons = getConsistencyStats(m);
   document.getElementById("default-plan-banner").classList.toggle("hidden", !state.isDefaultPlan);
   document.getElementById("cert-count").textContent = String(state.certificates.length);
   document.getElementById("kpi-capital").textContent = formatINR(p.capital);
@@ -1262,17 +1632,18 @@ function renderPlanAndRisk() {
     document.getElementById("funded-net-profit").textContent = formatINR(m.netPnl, true, 2);
     document.getElementById("funded-share-amt").textContent = formatINR(m.netPnl > 0 ? round2((m.netPnl * p.profitSplit) / 100) : 0, false, 2);
     document.getElementById("funded-total-payouts").textContent = formatINR(round2(state.demoPayouts.reduce((s, x) => s + x.amount, 0)), false, 2);
-    document.getElementById("btn-request-payout").disabled = state.breached || m.netPnl <= 0;
+    document.getElementById("btn-request-payout").disabled = state.breached || m.netPnl <= 0 || !cons.passed;
   }
 
-  const loss = Math.max(0, -m.netPnl);
-  const dPct = Math.min(100, (loss / rules.dailyDdAmt) * 100), mPct = Math.min(100, (loss / rules.maxDdAmt) * 100);
+  // स्वतंत्र Daily DD (Balance/Equity पैकी जास्त) आणि Static Max DD मीटर्स
+  const dPct = Math.min(100, (m.dailyLoss / rules.dailyDdAmt) * 100);
+  const mPct = Math.min(100, (m.maxOverallLoss / rules.maxDdAmt) * 100);
   const df = document.getElementById("meter-daily-fill"); df.style.width = `${dPct}%`; df.className = "meter-fill " + (dPct >= 100 ? "danger" : dPct >= 75 ? "warn" : "safe");
-  document.getElementById("meter-daily-label").textContent = `${formatINR(loss)} / ${formatINR(rules.dailyDdAmt)}`;
-  document.getElementById("meter-daily-pct").textContent = `${dPct.toFixed(1)}% ${dict.used_word} · ${formatINR(Math.max(0, rules.dailyDdAmt - loss))} ${dict.remaining_word}`;
+  document.getElementById("meter-daily-label").textContent = `${formatINR(m.dailyLoss)} / ${formatINR(rules.dailyDdAmt)}`;
+  document.getElementById("meter-daily-pct").textContent = `${dPct.toFixed(1)}% ${dict.used_word} · ${formatINR(Math.max(0, rules.dailyDdAmt - m.dailyLoss))} ${dict.remaining_word}`;
   const mf = document.getElementById("meter-max-fill"); mf.style.width = `${mPct}%`; mf.className = "meter-fill " + (mPct >= 100 ? "danger" : mPct >= 75 ? "warn" : "safe");
-  document.getElementById("meter-max-label").textContent = `${formatINR(loss)} / ${formatINR(rules.maxDdAmt)}`;
-  document.getElementById("meter-max-pct").textContent = `${mPct.toFixed(1)}% ${dict.used_word} · ${formatINR(Math.max(0, rules.maxDdAmt - loss))} ${dict.remaining_word}`;
+  document.getElementById("meter-max-label").textContent = `${formatINR(m.maxOverallLoss)} / ${formatINR(rules.maxDdAmt)}`;
+  document.getElementById("meter-max-pct").textContent = `${mPct.toFixed(1)}% ${dict.used_word} · ${formatINR(Math.max(0, rules.maxDdAmt - m.maxOverallLoss))} ${dict.remaining_word}`;
 
   const done = state.tradingDays.length, req = rules.minDays, daysFill = document.getElementById("meter-days-fill");
   document.getElementById("days-tracker-sub").textContent = req === 0 ? dict.days_sub_zero : dict.days_sub_fmt(done, req);
@@ -1295,6 +1666,9 @@ function renderPlanAndRisk() {
   } else if (rules.hasTarget && m.netPnl >= rules.targetAmt && done < req) {
     badge.className = "status-badge warning"; badge.textContent = dict.status_wait_days;
     ab.className = "alert-banner waiting"; at.textContent = dict.alert_wait_days(dict[`stage_${state.stage}`], req - done);
+  } else if (rules.hasTarget && m.netPnl >= rules.targetAmt && !cons.passed) {
+    badge.className = "status-badge warning"; badge.textContent = dict.status_wait_days;
+    ab.className = "alert-banner waiting"; at.textContent = dict.alert_wait_consistency(dict[`stage_${state.stage}`], cons.bestDayPct.toFixed(1), OWNER_RULES.consistencyMaxPct);
   } else if (state.stage === "FUNDED") {
     badge.className = "status-badge funded"; badge.textContent = dict.status_funded;
     if (state.certificates.length > 0) { ab.className = "alert-banner passed"; at.textContent = `${dict.stage_FUNDED} — ${dict.funded_split_fmt(p.profitSplit)}`; bc.classList.remove("hidden"); }
@@ -1302,10 +1676,12 @@ function renderPlanAndRisk() {
   } else if (dPct >= 75 || mPct >= 75) { badge.className = "status-badge warning"; badge.textContent = dict.status_warning; ab.className = "alert-banner hidden"; }
   else { badge.className = "status-badge active"; badge.textContent = dict.status_active; ab.className = "alert-banner hidden"; }
 
+  renderOwnerRulesStrip(m, cons);
+
   document.getElementById("plan-model-name").textContent = dict[p.modelNameKey === "model_1step_name" ? "model_1step_name" : "model_2step_name"];
   document.getElementById("plan-stage-name").textContent = dict[`stage_${state.stage}`];
   document.getElementById("plan-split-text").textContent = `${p.profitSplit}%`;
-  document.getElementById("plan-fee-text").textContent = formatINR(p.totalFee);
+  document.getElementById("plan-fee-text").textContent = state.cloudAccount ? state.cloudAccount.login_id : formatINR(p.totalFee);
 }
 
 function populateProductOptions() {
@@ -1326,7 +1702,10 @@ function populateProductOptions() {
 function renderQtyChips() {
   const info = getInstrumentInfo(state.selected), isLot = info && info.kind !== "equity";
   const container = document.getElementById("qty-chips"); container.innerHTML = "";
-  (isLot ? [1, 2, 5, 10] : [1, 10, 50, 100]).forEach((v) => {
+  const cap = getMaxLotsForPlan(state.plan.capital);
+  const lotChips = [1, 2, 5, 10].filter((x) => x <= cap);
+  if (!lotChips.includes(cap)) lotChips.push(cap);
+  (isLot ? lotChips : [1, 10, 50, 100]).forEach((v) => {
     const b = document.createElement("button"); b.type = "button"; b.className = "btn-chip";
     b.textContent = isLot ? `${v} lot` : String(v);
     b.addEventListener("click", () => { state.qtyInput = v; document.getElementById("ord-qty-input").value = String(v); renderOrderBox(); });
@@ -1375,7 +1754,8 @@ function renderOrderBox() {
 
   const rawQty = Math.max(0, Math.floor(Number(document.getElementById("ord-qty-input").value) || 0));
   const units = info.kind === "equity" ? rawQty : rawQty * info.lotSize;
-  document.getElementById("ord-qty-hint").textContent = info.kind === "equity" ? dict.eq_qty_hint(units) : dict.lot_qty_hint(rawQty, info.lotSize, units);
+  const maxCap = getMaxLotsForPlan(state.plan.capital);
+  document.getElementById("ord-qty-hint").textContent = info.kind === "equity" ? dict.eq_qty_hint(units) : dict.lot_qty_hint(rawQty, info.lotSize, units, maxCap);
   const price = state.orderType === "LIMIT" && Number(limIn.value) > 0 ? Number(limIn.value) : info.ltp;
   const exMar = units > 0 ? calculateExtraMargin(info, state.product, state.orderSide, price, units) : 0;
   const chg = calculateCharges({ kind: info.kind, product: state.product, side: state.orderSide, price, qty: units });
@@ -1526,7 +1906,7 @@ function renderBlotter() {
     const mk = (txt, cls) => { const td = document.createElement("td"); if (cls) td.className = cls; td.textContent = txt; return td; };
     const tdSide = document.createElement("td"), bdg = document.createElement("span"); bdg.className = `badge-side ${ord.side === "BUY" ? "buy" : "sell"}`; bdg.textContent = ord.side; tdSide.appendChild(bdg);
     const tdAct = document.createElement("td"), cb = document.createElement("button"); cb.type = "button"; cb.className = "btn-chip"; cb.textContent = dict.btn_cancel;
-    cb.addEventListener("click", () => { state.pendingOrders = state.pendingOrders.filter((o) => o.id !== ord.id); persistTradingState(); setFeedback("info", (d) => d.msg_pending_cancelled); renderAll(); });
+    cb.addEventListener("click", () => { state.pendingOrders = state.pendingOrders.filter((o) => o.id !== ord.id); persistTradingState(true); setFeedback("info", (d) => d.msg_pending_cancelled); renderAll(); });
     tdAct.appendChild(cb);
     tr.append(mk(ord.symbol, "align-left"), tdSide, mk(ord.product), mk(String(ord.qty)), mk(formatPrice(ord.limitPrice)), buildSlTpCell(ord.slPrice ?? null, ord.tpPrice ?? null), mk(formatPrice(live ? live.ltp : ord.limitPrice)), mk(formatINR(ord.marginBlocked)), tdAct);
     pendBody.appendChild(tr);
@@ -1539,7 +1919,7 @@ function renderBlotter() {
     const tr = document.createElement("tr");
     const mk = (txt, cls) => { const td = document.createElement("td"); if (cls) td.className = cls; td.textContent = txt; return td; };
     const tdSym = document.createElement("td"); tdSym.className = "align-left"; tdSym.textContent = item.symbol;
-    if (item.tag) { const tg = document.createElement("span"); tg.className = `tag-mini ${item.tag === "SL" ? "sl" : item.tag === "TP" ? "tp" : ""}`; tg.textContent = item.tag; tdSym.appendChild(tg); }
+    if (item.tag) { const tg = document.createElement("span"); tg.className = `tag-mini ${item.tag === "SL" || item.tag === "2M-RULE" ? "sl" : item.tag === "TP" ? "tp" : ""}`; tg.textContent = item.tag; tdSym.appendChild(tg); }
     const tdSide = document.createElement("td"), bdg = document.createElement("span"); bdg.className = `badge-side ${item.closeSide === "BUY" ? "buy" : "sell"}`; bdg.textContent = item.closeSide; tdSide.appendChild(bdg);
     tr.append(mk(item.time, "align-left"), tdSym, tdSide, mk(item.product), mk(String(item.qty)), mk(formatPrice(item.entryPrice)), mk(formatPrice(item.exitPrice)), mk(formatINR(item.grossPnl, true, 2), item.grossPnl > 0 ? "pos-text" : item.grossPnl < 0 ? "neg-text" : ""), mk(formatINR(item.charges, false, 2), "neg-text"), mk(formatINR(item.netPnl, true, 2), item.netPnl > 0 ? "pos-text" : item.netPnl < 0 ? "neg-text" : ""));
     trBody.appendChild(tr);
@@ -1603,10 +1983,11 @@ function runMarketTick() {
     });
   });
   syncFuturesToSpot(true);
+  checkAutoSquareOffIST();
   processPendingOrders();
   processSlTpTriggers();
   checkAccountRisk();
-  if (state.positions.length > 0) { recordEquityPoint(false); persistTradingState(); }
+  if (state.positions.length > 0) { recordEquityPoint(false); persistTradingState(false); }
   renderAll();
 }
 
@@ -1653,7 +2034,13 @@ function initEvents() {
   document.getElementById("btn-shock-up").addEventListener("click", () => applyMarketShock(2));
   document.getElementById("btn-reset-account").addEventListener("click", resetDemoAccount);
   document.getElementById("banner-reset-btn").addEventListener("click", resetDemoAccount);
-  document.getElementById("btn-add-demo-day").addEventListener("click", () => { const dt = recordTradingDay(true); persistTradingState(); setFeedback("info", (d) => d.msg_demo_day_added(dt)); renderAll(); });
+  document.getElementById("btn-add-demo-day").addEventListener("click", () => {
+    if (!OWNER_RULES.allowDemoTestTools) return;
+    const dt = recordTradingDay(true);
+    persistTradingState(true);
+    setFeedback("info", (d) => d.msg_demo_day_added(dt));
+    renderAll();
+  });
   document.getElementById("btn-promote-stage").addEventListener("click", promoteToNextStage);
   document.getElementById("banner-promote-btn").addEventListener("click", promoteToNextStage);
   document.getElementById("btn-request-payout").addEventListener("click", handleDemoPayout);
@@ -1662,14 +2049,14 @@ function initEvents() {
   document.getElementById("banner-cert-btn").addEventListener("click", () => openCertModal(0));
   document.getElementById("btn-close-cert-modal").addEventListener("click", closeCertModal);
   document.getElementById("cert-modal").addEventListener("click", (e) => { if (e.target.id === "cert-modal") closeCertModal(); });
-  document.getElementById("cert-trader-name").addEventListener("input", (e) => { state.traderName = e.target.value; persistTradingState(); if (state.certificates.length > 0) renderCertificateCanvas(state.certificates[state.activeCertIndex]); });
+  document.getElementById("cert-trader-name").addEventListener("input", (e) => { state.traderName = e.target.value; persistTradingState(false); if (state.certificates.length > 0) renderCertificateCanvas(state.certificates[state.activeCertIndex]); });
   document.getElementById("btn-download-cert").addEventListener("click", () => {
     const cert = state.certificates[state.activeCertIndex]; if (!cert) return;
     const link = document.createElement("a"); link.download = `indiaprop-${cert.type.toLowerCase()}-${cert.id.toLowerCase()}.png`;
     link.href = document.getElementById("certificate-canvas").toDataURL("image/png"); link.click();
   });
   document.getElementById("btn-print-cert").addEventListener("click", () => window.print());
-  document.getElementById("btn-clear-certs").addEventListener("click", () => { state.certificates = []; state.activeCertIndex = 0; persistTradingState(); renderCertModal(); renderPlanAndRisk(); });
+  document.getElementById("btn-clear-certs").addEventListener("click", () => { state.certificates = []; state.activeCertIndex = 0; persistTradingState(true); renderCertModal(); renderPlanAndRisk(); });
 
   document.getElementById("btn-quick-sl").addEventListener("click", () => {
     const info = getInstrumentInfo(state.selected), base = getEntryRefPrice(); if (!info || !base) return;
@@ -1693,13 +2080,13 @@ function initEvents() {
     const fb = document.getElementById("sltp-feedback");
     if (!check.ok) { fb.textContent = check.errFn(t()); fb.className = "order-feedback err"; return; }
     pos.slPrice = check.slPrice; pos.tpPrice = check.tpPrice;
-    persistTradingState(); setFeedback("ok", (d) => d.msg_sltp_updated(pos.symbol)); closeSlTpModal(); renderAll();
+    persistTradingState(true); setFeedback("ok", (d) => d.msg_sltp_updated(pos.symbol)); closeSlTpModal(); renderAll();
   });
   document.getElementById("btn-remove-sltp").addEventListener("click", () => {
     if (!state.editingPosRef) return;
     const pos = findPosition(state.editingPosRef.instrumentKey, state.editingPosRef.product); if (!pos) { closeSlTpModal(); return; }
     pos.slPrice = null; pos.tpPrice = null;
-    persistTradingState(); setFeedback("info", (d) => d.msg_sltp_removed(pos.symbol)); closeSlTpModal(); renderAll();
+    persistTradingState(true); setFeedback("info", (d) => d.msg_sltp_removed(pos.symbol)); closeSlTpModal(); renderAll();
   });
 
   document.getElementById("side-buy-btn").addEventListener("click", () => { state.orderSide = "BUY"; renderOrderBox(); });
@@ -1740,5 +2127,14 @@ const initInfo = getInstrumentInfo(state.selected);
 if (initInfo) document.getElementById("ord-limit-price").value = initInfo.ltp.toFixed(2);
 initEvents();
 initChartTooltip();
+applyOwnerUiVisibility();
 applyLanguage(state.lang);
+
+// Supabase Cloud Account तयार होताच त्या युजरचा खरा प्लॅन व ट्रेड्स लोड करा
+if (window.IPS_CLOUD && window.IPS_CLOUD.ready) {
+  window.IPS_CLOUD.ready.then((acc) => {
+    if (acc) hydrateFromCloudAccount(acc);
+  });
+}
+
 state.tickTimer = setInterval(runMarketTick, 1800);
