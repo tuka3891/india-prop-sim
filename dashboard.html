@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="mr">
-  <script src="./app-guard.js"></script>
+  
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./supabase-client.js"></script>
+  
 </head>
 <body>
 <head>
@@ -556,6 +556,24 @@
   </footer>
 
   <script src="dashboard.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
+<footer class="footer">
+    <p data-i18n="footer_note">IndiaProp Sim Trading Terminal · सर्व ट्रेड्स व नियम क्लाउडवर सुरक्षितपणे सिंक केले जातात.</p>
+  </footer>
+
+  <script src="./app-guard.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-client.js"></script>
+  <script src="./terminal-sync.js"></script>
+  <script src="./dashboard.js"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
