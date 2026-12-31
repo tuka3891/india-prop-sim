@@ -1,51 +1,64 @@
-const CACHE_NAME = "indiaprop-sim-v1";
-const CORE_ASSETS = [
-  "./",
-  "./index.html",
-  "./style.css",
-  "./app.js",
-  "./dashboard.html",
-  "./dashboard.css",
-  "./dashboard.js",
-  "./login.html",
-  "./manifest.json"
+// sw.js
+const CACHE_NAME = 'india-prop-sim-v3';
+const STATIC_ASSETS = [
+  './',
+  './index.html',
+  './style.css',
+  './app.js',
+  './login.html',
+  './dashboard.html',
+  './dashboard.css',
+  './dashboard.js',
+  './app-guard.js',
+  './supabase-client.js',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(CORE_ASSETS.map((url) => cache.add(url)))
-    )
-  );
+self.addEventListener('install', (event) => {
   self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
+  );
 });
 
-self.addEventListener("activate", (event) => {
+self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
       )
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-self.addEventListener("fetch", (event) => {
+self.addEventListener('fetch', (event) => {
   const req = event.request;
-  if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
 
-  event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
+  // 1. Supabase API आणि सर्व POST/PUT/DELETE रिक्वेस्ट्स नेहमी थेट नेटवर्कवरून (कधीही कॅश नको)
+  if (
+    req.method !== 'GET' ||
+    url.hostname.includes('supabase.co') ||
+    url.hostname.includes('supabase.in')
+  ) {
+    event.respondWith(fetch(req));
+    return;
+  }
+
+  // 2. आपल्या साइटच्या फाईल्ससाठी Network-First (इंटरनेट असेल तर नवीन कोड, नसल्यास कॅश)
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      fetch(req)
+        .then((networkRes) => {
+          const copy = networkRes.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-        }
-        return res;
-      })
-      .catch(() => caches.match(req).then((hit) => hit || caches.match("./index.html")))
-  );
+          return networkRes;
+        })
+        .catch(() => caches.match(req))
+    );
+  }
 });

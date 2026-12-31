@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family:sans-serif;background:#050912;color:#fff;padding:24px">
+  <h3>IndiaProp Sim Icon Generator</h3>
+  <button onclick="make(192)">Download icon-192.png</button>
+  <button onclick="make(512)">Download icon-512.png</button>
+  <script>
+    function make(size) {
+      const c = document.createElement("canvas");
+      c.width = c.height = size;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#050912";
+      ctx.fillRect(0, 0, size, size);
+      const g = ctx.createLinearGradient(0, 0, size, size);
+      g.addColorStop(0, "#22c55e");
+      g.addColorStop(1, "#38bdf8");
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size * 0.34, 0, Math.PI * 2);
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.fillStyle = "#041c2c";
+      ctx.font = `900 ${Math.round(size * 0.25)}px system-ui, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("IP", size / 2, size / 2 + size * 0.015);
+      const a = document.createElement("a");
+      a.download = `icon-${size}.png`;
+      a.href = c.toDataURL("image/png");
+      a.click();
+    }
+  </script>
+</body>
+</html>
