@@ -674,7 +674,7 @@
     async function loadAdminOrders() {
       const { data, error } = await window.sb
         .from("plan_orders")
-        .select("*, profiles(full_name, email, phone)")
+        .select("*, profiles!user_id(full_name, email, phone)")
         .order("created_at", { ascending: false });
 
       if (error) {
