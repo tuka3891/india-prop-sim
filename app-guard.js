@@ -10,9 +10,10 @@
   if (isLocalDev) return;
 
   const isStandalone =
-    window.matchMedia("(display-mode: standalone)").matches ||
-    window.navigator.standalone === true ||
-    document.referrer.startsWith("android-app://");
+  window.matchMedia("(display-mode: standalone)").matches ||
+  window.navigator.standalone === true ||
+  document.referrer.startsWith("android-app://") ||
+  /; wv\)/i.test(navigator.userAgent);
 
   const path = window.location.pathname;
   const cleanPath = path.toLowerCase();

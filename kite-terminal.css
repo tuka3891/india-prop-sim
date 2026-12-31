@@ -1,0 +1,208 @@
+/* kite-terminal.css - Zerodha Kite Dark Trading-Only Mobile UI */
+:root {
+  --kite-bg: #0d1117;
+  --kite-surface: #161b22;
+  --kite-card: #131922;
+  --kite-border: #242c37;
+  --kite-blue: #387ed1;
+  --kite-green: #26a69a;
+  --kite-red: #ef5350;
+  --kite-text: #e6edf3;
+  --kite-muted: #8b949e;
+}
+
+body.kite-mode {
+  background: var(--kite-bg) !important;
+  color: var(--kite-text) !important;
+  padding-bottom: 84px !important;
+  margin: 0 !important;
+  overflow-x: hidden !important;
+}
+
+/* वेबसाइटचे सर्व नॉन-ट्रेडिंग सेक्शन्स App मधून कायमचे लपवा */
+body.kite-mode > header,
+body.kite-mode .site-header,
+body.kite-mode .topbar,
+body.kite-mode #default-plan-banner,
+body.kite-mode .dash-top,
+body.kite-mode #stage-stepper,
+body.kite-mode .kpi-grid,
+body.kite-mode .chart-panel,
+body.kite-mode #cert-modal,
+body.kite-mode #banner-reset-btn,
+body.kite-mode #banner-cert-btn,
+body.kite-mode .kite-hidden {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* मुख्य कंटेनर स्वच्छ आणि कॉम्पॅक्ट करा */
+body.kite-mode main,
+body.kite-mode .container,
+body.kite-mode .dash-container {
+  max-width: 100% !important;
+  padding: 8px 10px 16px !important;
+  margin: 0 !important;
+}
+
+body.kite-mode .overview-grid,
+body.kite-mode .market-grid {
+  display: block !important;
+  grid-template-columns: 1fr !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.kite-mode .panel-card {
+  background: var(--kite-card) !important;
+  border: 1px solid var(--kite-border) !important;
+  border-radius: 10px !important;
+  padding: 12px !important;
+  margin-bottom: 10px !important;
+  box-shadow: none !important;
+}
+
+/* वरची Cloud Sync पट्टी कॉम्पॅक्ट ठेवा */
+body.kite-mode #ips-cloud-bar {
+  padding: 8px 12px !important;
+  background: #0b0f14 !important;
+  border-bottom: 1px solid var(--kite-border) !important;
+  font-size: 12px !important;
+}
+
+/* Zerodha Kite स्टिकी Live Funds & MTM पट्टी */
+#kite-live-strip {
+  position: sticky;
+  top: 44px;
+  z-index: 990;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 8px 10px;
+  background: #11161d;
+  border-bottom: 1px solid var(--kite-border);
+}
+
+.kite-metric {
+  background: #161d27;
+  border: 1px solid #222b38;
+  border-radius: 8px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kite-metric span {
+  font-size: 10px;
+  color: var(--kite-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.kite-metric strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--kite-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kite-metric strong.pos { color: var(--kite-green); }
+.kite-metric strong.neg { color: var(--kite-red); }
+.kite-metric strong.blue { color: #58a6ff; }
+
+/* तळाचा Zerodha Kite 4-Tab Bottom Navigation Bar */
+#kite-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  height: 64px;
+  background: #0f141b;
+  border-top: 1px solid var(--kite-border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.kite-nav-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: var(--kite-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 4px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kite-nav-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kite-nav-btn.active {
+  color: var(--kite-blue);
+}
+
+.kite-nav-btn.active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22%;
+  right: 22%;
+  height: 2.5px;
+  background: var(--kite-blue);
+  border-radius: 0 0 3px 3px;
+}
+
+.kite-nav-badge {
+  position: absolute;
+  top: 6px;
+  right: calc(50% - 22px);
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--kite-blue);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kite-nav-badge.zero {
+  display: none;
+}
+
+/* टेबल्स व ऑर्डर बॉक्स मोबाईलसाठी स्वच्छ ठेवा */
+body.kite-mode .table-scroll.tall {
+  max-height: calc(100vh - 255px) !important;
+}
+
+body.kite-mode .place-order-btn.buy,
+body.kite-mode .side-btn.buy.active {
+  background: var(--kite-blue) !important;
+}
+
+body.kite-mode .place-order-btn.sell,
+body.kite-mode .side-btn.sell.active {
+  background: var(--kite-red) !important;
+}
