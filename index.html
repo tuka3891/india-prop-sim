@@ -1,231 +1,750 @@
 <!DOCTYPE html>
 <html lang="mr">
-  <script src="./app-guard.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./supabase-client.js"></script>
-</head>
-<body>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IndiaProp Sim | भारतीय मार्केट ट्रेडिंग इव्हॅल्युएशन</title>
+  <title>IndiaProp Sim | भारतीय मार्केट प्रॉप ट्रेडिंग प्लॅटफॉर्म</title>
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#050912" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
-  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <!-- १. Guard (App मध्ये वेबसाइट उघडल्यास थेट Trading App वर पाठवतो) -->
+  <script src="./app-guard.js"></script>
+  <!-- २. Supabase लायब्ररी आणि कनेक्शन -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-client.js"></script>
+
+  <style>
+    :root {
+      --bg: #070d19;
+      --bg-soft: #0f172a;
+      --card: #111827;
+      --border: #243247;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #22c55e;
+      --primary-dark: #16a34a;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --cyan: #38bdf8;
+      --warn: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(circle at top center, #12213a 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 13, 25, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Language Switch */
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-soft);
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--primary); color: #052e16; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-sm { padding: 8px 13px; font-size: 0.84rem; border-radius: 8px; }
+    .btn-primary { background: var(--primary); color: #052e16; }
+    .btn-primary:hover { background: var(--primary-dark); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-blue:hover { background: var(--blue-hover); }
+    .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: #1e293b; }
+
+    /* Container & Banner */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+    .app-only-banner {
+      display: none;
+      margin: 18px auto 0;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fde68a;
+      font-size: 0.92rem;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .app-only-banner.show { display: flex; }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 32px;
+      text-align: center;
+    }
+    .hero-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #4ade80;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4.2vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.22;
+      max-width: 820px;
+      margin: 0 auto 14px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 680px;
+      margin: 0 auto 26px;
+    }
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .hero-note { font-size: 0.84rem; color: var(--muted); }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin: 26px 0 42px;
+    }
+    .stat-card {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.35rem; font-weight: 800; color: var(--cyan); }
+    .stat-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    /* Sections */
+    section.block { padding: 28px 0; }
+    .sec-head { text-align: center; margin-bottom: 24px; }
+    .sec-head h2 { font-size: 1.65rem; font-weight: 800; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); font-size: 0.94rem; }
+
+    /* How it works */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .step-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .step-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Plans Grid */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .plan-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+    }
+    .plan-card.popular {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.25);
+    }
+    .pop-tag {
+      position: absolute;
+      top: -11px;
+      right: 16px;
+      background: var(--primary);
+      color: #052e16;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .plan-name { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+    .plan-cap { font-size: 1.55rem; font-weight: 800; margin: 4px 0; }
+    .plan-fee { font-size: 0.9rem; color: var(--cyan); font-weight: 700; }
+    .plan-list {
+      list-style: none;
+      margin-top: 12px;
+      display: grid;
+      gap: 7px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+    .plan-list li { display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(51, 65, 85, 0.6); padding-bottom: 5px; }
+    .plan-list span { color: var(--muted); }
+
+    /* Rules Grid */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .rule-item {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .rule-item h4 { font-size: 0.98rem; color: #f8fafc; margin-bottom: 5px; }
+    .rule-item p { font-size: 0.86rem; color: var(--muted); }
+
+    /* App Download Box */
+    .apk-box {
+      margin: 26px 0 40px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      border-radius: 16px;
+      padding: 26px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .apk-box h3 { font-size: 1.25rem; margin-bottom: 6px; }
+    .apk-box p { color: #cbd5e1; font-size: 0.9rem; max-width: 620px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 18px 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  </style>
 </head>
 <body>
+
+  <!-- ==================== NAVBAR ==================== -->
   <header class="navbar">
-    <div class="brand">
-      <span class="logo-dot"></span>
-      <span class="brand-name">IndiaProp <small>Sim</small></span>
-    </div>
-    <nav class="nav-links">
-      <span class="badge-demo" data-i18n="badge_demo">सिम्युलेटेड प्लॅटफॉर्म</span>
-      <a href="#segments" data-i18n="nav_segments">सेगमेंट्स</a>
-      <a href="#calculator" data-i18n="nav_plans">प्लॅन्स</a>
-      <a href="#how-it-works" data-i18n="nav_how">प्रक्रिया</a>
-      <a href="dashboard.html" class="nav-dash-link" data-i18n="nav_dashboard">डॅशबोर्ड</a>
-      <a href="login.html" class="nav-dash-link" data-i18n="nav_login">लॉगिन</a>
-      <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-btn active" id="lang-mr" data-lang="mr" aria-pressed="true">मराठी</button>
-        <button type="button" class="lang-btn" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        IndiaProp Sim
+        <span class="brand-tag" data-i18n="nav_badge">Client Portal</span>
+      </a>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="mr">मराठी</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a id="navPortalBtn" href="./portal.html" class="btn btn-primary btn-sm" data-i18n="btn_portal_login">
+          Client Portal लॉगिन
+        </a>
+        <a href="./portal.html?tab=register" class="btn btn-outline btn-sm" data-i18n="btn_register">
+          नवीन रजिस्ट्रेशन
+        </a>
+        <a id="navApkBtn" href="#" class="btn btn-blue btn-sm" target="_blank" rel="noopener" data-i18n="btn_apk_short">
+          ⬇ Android App
+        </a>
       </div>
-    </nav>
+    </div>
   </header>
 
   <main class="container">
+    <!-- ==================== APP-ONLY REDIRECT BANNER ==================== -->
+    <div id="ipsAppOnlyBanner" class="app-only-banner">
+      <div>
+        <strong data-i18n="app_only_title">ट्रेडिंग टर्मिनल फक्त Android App मध्ये चालते!</strong><br />
+        <span data-i18n="app_only_desc">वेबसाइट पोर्टलवरून प्लॅन निवडा व तुमचा Trading ID मिळवा, आणि ट्रेडिंगसाठी Android App डाउनलोड करा.</span>
+      </div>
+      <a id="bannerApkBtn" href="#" class="btn btn-blue btn-sm" target="_blank" rel="noopener" data-i18n="btn_apk_full">
+        ⬇ Android App डाउनलोड करा (.APK)
+      </a>
+    </div>
+
+    <!-- ==================== HERO SECTION ==================== -->
     <section class="hero">
-      <p class="eyebrow" data-i18n="eyebrow">NSE F&amp;O • Index Futures • Nifty 50 Equities</p>
-      <h1>
-        <span data-i18n="hero_title_1">तुमची ट्रेडिंग शिस्त सिद्ध करा, </span>
-        <span class="highlight" data-i18n="hero_title_highlight">₹25 लाखांपर्यंतच्या सिम्युलेटेड कॅपिटलसह</span>
-      </h1>
-      <p class="hero-sub" data-i18n="hero_sub">
-        आधुनिक रिस्क मॅनेजमेंट, रिअल-टाइम MTM ट्रॅकिंग, Option Chain आणि पारदर्शक नियमांसह भारतीय बाजारासाठी तयार केलेला ट्रेडिंग इव्हॅल्युएशन अनुभव.
+      <div class="hero-pill" data-i18n="hero_pill">Nifty 50 · Index Futures · Option Chain · Cloud Sync</div>
+      <h1 data-i18n="hero_title">भारतीय मार्केटसाठी प्रॉप ट्रेडिंग इव्हॅल्युएशन प्लॅटफॉर्म</h1>
+      <p data-i18n="hero_sub">
+        वेबसाइटवर एकच मुख्य Client Portal अकाउंट तयार करा. प्रत्येक मंजूर प्लॅनसाठी स्वतंत्र Android Trading ID व Password मिळवा आणि थेट Android App मध्ये ट्रेड करा.
       </p>
-      <div class="hero-cta-group">
-        <a href="#calculator" class="btn-primary-hero" data-i18n="hero_cta_plans">चॅलेंज प्लॅन निवडा</a>
-        <a href="dashboard.html" class="btn-ghost-hero" data-i18n="hero_cta_dash">टर्मिनल उघडा →</a>
+
+      <div class="hero-cta">
+        <a id="heroPortalBtn" href="./portal.html" class="btn btn-primary" data-i18n="btn_hero_portal">
+          Client Portal लॉगिन (Trading IDs पहा)
+        </a>
+        <a href="./portal.html?tab=register" class="btn btn-outline" data-i18n="btn_hero_register">
+          नवीन खाते तयार करा
+        </a>
+        <a id="heroApkBtn" href="#" class="btn btn-blue" target="_blank" rel="noopener" data-i18n="btn_apk_full">
+          ⬇ Android App डाउनलोड करा (.APK)
+        </a>
+      </div>
+      <div class="hero-note" data-i18n="hero_note">
+        वेबसाइटवर प्लॅन्स व पेमेंट अप्रूव्हल · Android App मध्ये फक्त फुल-स्क्रीन ट्रेडिंग टर्मिनल
       </div>
 
-      <div class="hero-stats">
+      <div class="stats-grid">
         <div class="stat-card">
-          <strong data-i18n="stat1_val">90% पर्यंत</strong>
-          <span data-i18n="stat1_lbl">प्रॉफिट स्प्लिट</span>
-        </div>
-        <div class="stat-card">
-          <strong data-i18n="stat2_val">₹25 लाख</strong>
-          <span data-i18n="stat2_lbl">कमाल अकाउंट साईज</span>
+          <div class="stat-val">8% / 5%</div>
+          <div class="stat-lbl" data-i18n="stat_targets">Phase 1 & Phase 2 टार्गेट</div>
         </div>
         <div class="stat-card">
-          <strong data-i18n="stat3_val">0 ते 5 दिवस</strong>
-          <span data-i18n="stat3_lbl">किमान ट्रेडिंग दिवस</span>
+          <div class="stat-val">4% / 8%</div>
+          <div class="stat-lbl" data-i18n="stat_dd">Daily & Static Max DD</div>
         </div>
         <div class="stat-card">
-          <strong data-i18n="stat4_val">लाइव्ह MTM</strong>
-          <span data-i18n="stat4_lbl">ऑटो ड्रॉडाऊन इंजिन</span>
+          <div class="stat-val">80%</div>
+          <div class="stat-lbl" data-i18n="stat_split">प्रॉफिट स्प्लिट</div>
         </div>
-      </div>
-    </section>
-
-    <section id="segments" class="section-block">
-      <div class="section-head">
-        <h2 data-i18n="seg_section_title">सर्व प्रमुख भारतीय मार्केट सेगमेंट्स एकाच ठिकाणी</h2>
-        <p data-i18n="seg_section_sub">स्पष्ट मार्जिन नियम आणि वेगवान ऑर्डर सिम्युलेशनसह तीनही श्रेणींमध्ये ट्रेड करा.</p>
-      </div>
-      <div class="segments-grid">
-        <div class="seg-card">
-          <span class="seg-tag green" data-i18n="seg1_tag">Options</span>
-          <h3 data-i18n="seg1_title">Nifty 50 &amp; Bank Nifty Options</h3>
-          <p data-i18n="seg1_desc">CE / PE स्ट्राइक सिलेक्शन, ATM हायलाईटसह Option Chain, OI/IV ट्रॅकिंग आणि लॉट-साईजवर आधारित मार्जिन गणना.</p>
-        </div>
-        <div class="seg-card">
-          <span class="seg-tag blue" data-i18n="seg2_tag">Futures</span>
-          <h3 data-i18n="seg2_title">Index Futures</h3>
-          <p data-i18n="seg2_desc">Nifty आणि Bank Nifty फ्युचर्ससाठी अंदाजे SPAN + Exposure मार्जिन, रिअल-टाइम MTM आणि Stop Loss / Target सपोर्ट.</p>
-        </div>
-        <div class="seg-card">
-          <span class="seg-tag gold" data-i18n="seg3_tag">Equities</span>
-          <h3 data-i18n="seg3_title">Nifty 50 शेअर्स</h3>
-          <p data-i18n="seg3_desc">प्रमुख ५० कंपन्यांची सेक्टर फिल्टरसह वॉचलिस्ट, इंट्राडे (MIS ~5x) आणि डिलिव्हरी (CNC 1x) ट्रेडिंग सिम्युलेशन.</p>
+        <div class="stat-card">
+          <div class="stat-val">40%</div>
+          <div class="stat-lbl" data-i18n="stat_cons">Best Day Consistency</div>
         </div>
       </div>
     </section>
 
-    <section id="calculator" class="section-block">
-      <div class="planner-card">
-        <div class="planner-left">
-          <div class="planner-heading">
-            <h2 data-i18n="planner_title">तुमचा चॅलेंज प्लॅन निवडा</h2>
-            <p data-i18n="planner_sub">इव्हॅल्युएशन मॉडेल, ₹ अकाउंट साईज आणि हवे असलेले ॲड-ऑन्स निवडून नियम तपासा.</p>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" data-i18n="step1_label">१. इव्हॅल्युएशन मॉडेल</label>
-            <div class="toggle-group">
-              <button type="button" class="toggle-btn active" data-model="2step" id="model-2step" aria-pressed="true">
-                <strong data-i18n="model_2step_btn">2-Step चॅलेंज</strong>
-                <small data-i18n="model_2step_sub">8% / 5% टार्गेट · कमी फी</small>
-              </button>
-              <button type="button" class="toggle-btn" data-model="1step" id="model-1step" aria-pressed="false">
-                <strong data-i18n="model_1step_btn">1-Step चॅलेंज</strong>
-                <small data-i18n="model_1step_sub">10% टार्गेट · जलद प्रमोशन</small>
-              </button>
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" data-i18n="step2_label">२. अकाउंट साईज (₹ मध्ये)</label>
-            <div class="size-grid" id="size-buttons"></div>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" data-i18n="step3_label">३. ऐच्छिक ॲड-ऑन्स (Add-ons)</label>
-            <label class="addon-row" for="addon-split">
-              <input type="checkbox" id="addon-split" />
-              <span>
-                <strong data-i18n="addon_split_title">90% प्रॉफिट स्प्लिट अपग्रेड</strong>
-                <small data-i18n="addon_split_desc">मूळ 80% ऐवजी 90% रिवॉर्ड शेअर (मूळ फीवर +15%)</small>
-              </span>
-            </label>
-            <label class="addon-row" for="addon-days">
-              <input type="checkbox" id="addon-days" />
-              <span>
-                <strong data-i18n="addon_days_title">किमान ट्रेडिंग दिवस काढा (0 दिवस)</strong>
-                <small data-i18n="addon_days_desc">टार्गेट पूर्ण होताच लगेच पुढील टप्प्यासाठी पात्र (मूळ फीवर +10%)</small>
-              </span>
-            </label>
-          </div>
+    <!-- ==================== HOW IT WORKS ==================== -->
+    <section class="block" id="how-it-works">
+      <div class="sec-head">
+        <h2 data-i18n="how_title">हे कसे काम करते? (३ सोप्या पायऱ्या)</h2>
+        <p data-i18n="how_sub">वेबसाइटवर सर्व प्लॅन्स एकाच ईमेलखाली आणि प्रत्येक प्लॅनसाठी स्वतंत्र App लॉगिन.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3 data-i18n="step1_title">वेबसाइटवर रजिस्ट्रेशन करा</h3>
+          <p data-i18n="step1_desc">तुमच्या ईमेल आणि पासवर्डने Client Portal मध्ये एकदाच मुख्य खाते तयार करा.</p>
         </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3 data-i18n="step2_title">प्लॅन निवडा व UPI UTR सबमिट करा</h3>
+          <p data-i18n="step2_desc">योग्य कॅपिटल प्लॅन निवडून UPI पेमेंट करा. Payment Approval होताच नवीन Trading ID (IPS-10001...) तयार होतो.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3 data-i18n="step3_title">Android App मध्ये ट्रेड करा</h3>
+          <p data-i18n="step3_desc">मिळालेला Trading ID व Password वापरून Android App मध्ये लॉगिन करा. तुमचा प्रत्येक ट्रेड लाईव्ह क्लाउडवर सिंक होतो.</p>
+        </div>
+      </div>
+    </section>
 
-        <div class="planner-right">
+    <!-- ==================== EVALUATION PLANS ==================== -->
+    <section class="block" id="plans">
+      <div class="sec-head">
+        <h2 data-i18n="plans_title">2-Step इव्हॅल्युएशन प्लॅन्स</h2>
+        <p data-i18n="plans_sub">प्रत्येक नवीन प्लॅनसाठी Payment Approval नंतर स्वतंत्र App Trading ID व Password मिळेल.</p>
+      </div>
+
+      <div class="plans-grid">
+        <!-- Plan 1 -->
+        <div class="plan-card">
           <div>
-            <div class="summary-header">
-              <span class="summary-tag" id="summary-model">2-Step चॅलेंज</span>
-              <h3 id="summary-capital">₹5,00,000</h3>
-              <p class="summary-sub" data-i18n="summary_sub">सिम्युलेटेड ट्रेडिंग अकाउंट</p>
-            </div>
-
-            <div class="rules-list">
-              <div class="rule-row">
-                <span data-i18n="rule_target">प्रॉफिट टार्गेट</span>
-                <strong id="summary-target">-</strong>
-              </div>
-              <div class="rule-row">
-                <span data-i18n="rule_daily_dd">डेली ड्रॉडाऊन लिमिट</span>
-                <strong id="summary-daily-dd" class="danger">-</strong>
-              </div>
-              <div class="rule-row">
-                <span data-i18n="rule_max_dd">मॅक्स ड्रॉडाऊन लिमिट</span>
-                <strong id="summary-max-dd" class="danger">-</strong>
-              </div>
-              <div class="rule-row">
-                <span data-i18n="rule_min_days">किमान ट्रेडिंग दिवस</span>
-                <strong id="summary-min-days">-</strong>
-              </div>
-              <div class="rule-row">
-                <span data-i18n="rule_split">प्रॉफिट स्प्लिट</span>
-                <strong id="summary-split" class="accent">-</strong>
-              </div>
-            </div>
+            <div class="plan-name">₹1 Lakh Evaluation</div>
+            <div class="plan-cap">₹1,00,000</div>
+            <div class="plan-fee" data-i18n="fee_1l">फी: ₹999 (एकदाच)</div>
+            <ul class="plan-list">
+              <li><span data-i18n="pl_p1">Phase 1 टार्गेट</span><strong>8% (₹8,000)</strong></li>
+              <li><span data-i18n="pl_p2">Phase 2 टार्गेट</span><strong>5% (₹5,000)</strong></li>
+              <li><span data-i18n="pl_dd">Daily / Max DD</span><strong>4% / 8%</strong></li>
+              <li><span data-i18n="pl_days">किमान दिवस</span><strong>4 Days</strong></li>
+              <li><span data-i18n="pl_lots">कमाल F&O लॉट्स</span><strong>2 Lots</strong></li>
+              <li><span data-i18n="pl_split">प्रॉफिट स्प्लिट</span><strong>80%</strong></li>
+            </ul>
           </div>
+          <a href="./portal.html?tab=register" class="btn btn-outline" data-i18n="btn_choose_plan">हा प्लॅन घ्या →</a>
+        </div>
 
+        <!-- Plan 2 (Popular) -->
+        <div class="plan-card popular">
+          <div class="pop-tag" data-i18n="tag_popular">लोकप्रिय</div>
           <div>
-            <div class="fee-box">
-              <div class="fee-label">
-                <span data-i18n="fee_label">अंदाजे डेमो रजिस्ट्रेशन फी</span>
-                <small id="summary-fee-breakdown">मूळ प्लॅन</small>
-              </div>
-              <div class="fee-amount" id="summary-fee">₹0</div>
-            </div>
-
-            <button type="button" class="cta-btn" id="start-demo-btn" data-i18n="cta_btn">
-              प्लॅन सेव्ह करा आणि डॅशबोर्ड उघडा
-            </button>
-            <p class="demo-status" id="demo-status" aria-live="polite"></p>
+            <div class="plan-name">₹5 Lakh Evaluation</div>
+            <div class="plan-cap">₹5,00,000</div>
+            <div class="plan-fee" data-i18n="fee_5l">फी: ₹2,499 (एकदाच)</div>
+            <ul class="plan-list">
+              <li><span data-i18n="pl_p1">Phase 1 टार्गेट</span><strong>8% (₹40,000)</strong></li>
+              <li><span data-i18n="pl_p2">Phase 2 टार्गेट</span><strong>5% (₹25,000)</strong></li>
+              <li><span data-i18n="pl_dd">Daily / Max DD</span><strong>4% / 8%</strong></li>
+              <li><span data-i18n="pl_days">किमान दिवस</span><strong>4 Days</strong></li>
+              <li><span data-i18n="pl_lots">कमाल F&O लॉट्स</span><strong>5 Lots</strong></li>
+              <li><span data-i18n="pl_split">प्रॉफिट स्प्लिट</span><strong>80%</strong></li>
+            </ul>
           </div>
+          <a href="./portal.html?tab=register" class="btn btn-primary" data-i18n="btn_choose_plan">हा प्लॅन घ्या →</a>
+        </div>
+
+        <!-- Plan 3 -->
+        <div class="plan-card">
+          <div>
+            <div class="plan-name">₹10 Lakh Evaluation</div>
+            <div class="plan-cap">₹10,00,000</div>
+            <div class="plan-fee" data-i18n="fee_10l">फी: ₹4,499 (एकदाच)</div>
+            <ul class="plan-list">
+              <li><span data-i18n="pl_p1">Phase 1 टार्गेट</span><strong>8% (₹80,000)</strong></li>
+              <li><span data-i18n="pl_p2">Phase 2 टार्गेट</span><strong>5% (₹50,000)</strong></li>
+              <li><span data-i18n="pl_dd">Daily / Max DD</span><strong>4% / 8%</strong></li>
+              <li><span data-i18n="pl_days">किमान दिवस</span><strong>4 Days</strong></li>
+              <li><span data-i18n="pl_lots">कमाल F&O लॉट्स</span><strong>10 Lots</strong></li>
+              <li><span data-i18n="pl_split">प्रॉफिट स्प्लिट</span><strong>80%</strong></li>
+            </ul>
+          </div>
+          <a href="./portal.html?tab=register" class="btn btn-outline" data-i18n="btn_choose_plan">हा प्लॅन घ्या →</a>
+        </div>
+
+        <!-- Plan 4 -->
+        <div class="plan-card">
+          <div>
+            <div class="plan-name">₹25 Lakh Evaluation</div>
+            <div class="plan-cap">₹25,00,000</div>
+            <div class="plan-fee" data-i18n="fee_25l">फी: ₹8,999 (एकदाच)</div>
+            <ul class="plan-list">
+              <li><span data-i18n="pl_p1">Phase 1 टार्गेट</span><strong>8% (₹2,00,000)</strong></li>
+              <li><span data-i18n="pl_p2">Phase 2 टार्गेट</span><strong>5% (₹1,25,000)</strong></li>
+              <li><span data-i18n="pl_dd">Daily / Max DD</span><strong>4% / 8%</strong></li>
+              <li><span data-i18n="pl_days">किमान दिवस</span><strong>4 Days</strong></li>
+              <li><span data-i18n="pl_lots">कमाल F&O लॉट्स</span><strong>20 Lots</strong></li>
+              <li><span data-i18n="pl_split">प्रॉफिट स्प्लिट</span><strong>80%</strong></li>
+            </ul>
+          </div>
+          <a href="./portal.html?tab=register" class="btn btn-outline" data-i18n="btn_choose_plan">हा प्लॅन घ्या →</a>
         </div>
       </div>
     </section>
 
-    <section id="how-it-works" class="section-block">
-      <div class="section-head">
-        <h2 data-i18n="how_title">हे कसे काम करते?</h2>
+    <!-- ==================== TRADING RULES ==================== -->
+    <section class="block" id="rules">
+      <div class="sec-head">
+        <h2 data-i18n="rules_title">मुख्य ट्रेडिंग नियम (Trading Rules)</h2>
+        <p data-i18n="rules_sub">शिस्तबद्ध आणि पारदर्शक इव्हॅल्युएशनसाठी सर्व नियम ऑटोमॅटिक सिस्टीमद्वारे तपासले जातात.</p>
       </div>
-      <div class="how-grid">
-        <div class="how-card">
-          <span class="how-num">01</span>
-          <h3 data-i18n="how1_title">तुमचा प्लॅन निवडा</h3>
-          <p data-i18n="how1_desc">1-Step किंवा 2-Step मॉडेल आणि ₹1 लाख ते ₹25 लाखांमधील योग्य अकाउंट साईज सिलेक्ट करा.</p>
+      <div class="rules-grid">
+        <div class="rule-item">
+          <h4 data-i18n="r1_t">4% Daily & 8% Static Max Drawdown</h4>
+          <p data-i18n="r1_d">Daily Loss दिवसाच्या सुरुवातीच्या Balance किंवा Equity (जे जास्त असेल) त्यावरून आणि Max Loss मूळ भांडवलावरून मोजला जातो.</p>
         </div>
-        <div class="how-card">
-          <span class="how-num">02</span>
-          <h3 data-i18n="how2_title">शिस्तबद्ध ट्रेड करा</h3>
-          <p data-i18n="how2_desc">डॅशबोर्डवर Nifty 50 शेअर्स व F&amp;O सिम्युलेटेड ऑर्डर्स घेऊन डेली व मॅक्स ड्रॉडाऊन मर्यादेत ट्रेड करा.</p>
+        <div class="rule-item">
+          <h4 data-i18n="r2_t">40% Best Day Consistency Rule</h4>
+          <p data-i18n="r2_d">कोणत्याही एका दिवसाचा नफा एकूण नफ्याच्या 40% पेक्षा जास्त नसावा. यामुळे सातत्यपूर्ण ट्रेडिंगला प्राधान्य मिळते.</p>
         </div>
-        <div class="how-card">
-          <span class="how-num">03</span>
-          <h3 data-i18n="how3_title">टप्पा पास करा आणि ट्रॅक करा</h3>
-          <p data-i18n="how3_desc">टार्गेट व ट्रेडिंग दिवस पूर्ण होताच पुढच्या टप्प्यावर प्रमोट व्हा आणि सर्टिफिकेट PNG डाउनलोड करा.</p>
+        <div class="rule-item">
+          <h4 data-i18n="r3_t">2-Minute Minimum Hold Rule</h4>
+          <p data-i18n="r3_d">किमान 2 मिनिटे होल्ड केलेल्या ट्रेड्सचाच नफा ग्राह्य धरला जातो; 2 मिनिटांखालील टिक-स्कॅल्पिंगचा नफा शून्य धरला जातो.</p>
         </div>
+        <div class="rule-item">
+          <h4 data-i18n="r4_t">3:15 PM IST Auto Square-Off</h4>
+          <p data-i18n="r4_d">ओव्हरनाईट गॅप रिस्क टाळण्यासाठी दुपारी 3:15 PM IST ला सर्व ओपन पोझिशन्स आपोआप बंद केल्या जातात.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ANDROID APK DOWNLOAD BOX ==================== -->
+    <section class="apk-box">
+      <div>
+        <h3 data-i18n="apk_box_title">फक्त Android App मध्ये ट्रेडिंग टर्मिनल</h3>
+        <p data-i18n="apk_box_desc">
+          Nifty 50 शेअर्स, Index Futures, Option Chain, SL/TP, इक्विटी कर्व्ह आणि सर्टिफिकेट्ससह फुल-स्क्रीन Android App डाउनलोड करा आणि तुमच्या मंजूर Trading ID ने लॉगिन करा.
+        </p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a id="bottomApkBtn" href="#" class="btn btn-blue" target="_blank" rel="noopener" data-i18n="btn_apk_full">
+          ⬇ Android App डाउनलोड करा (.APK)
+        </a>
+        <a href="./portal.html" class="btn btn-primary" data-i18n="btn_portal_login">
+          Client Portal लॉगिन
+        </a>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p data-i18n="footer_note">
-      डेमो सिम्युलेटर: या साइटवरील सर्व किंमती, फी, नियम, पेआउट्स आणि सर्टिफिकेट्स केवळ सॉफ्टवेअर डिझाइन व शैक्षणिक चाचणीसाठी काल्पनिक आहेत.
-    </p>
+  <footer>
+    <p data-i18n="footer_txt">© 2026 IndiaProp Sim · वेबसाइट फक्त रजिस्ट्रेशन, प्लॅन्स आणि Client Portal साठी आहे; ट्रेडिंग फक्त अधिकृत Android App मध्ये चालते.</p>
   </footer>
 
-  <script src="app.js"></script>
   <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+    (function () {
+      const APK_URL = "https://github.com/tuka3891/india-prop-sim/releases/latest/download/india-prop-sim.apk";
+
+      // सर्व APK डाउनलोड लिंक्स सेट करा
+      ["navApkBtn", "bannerApkBtn", "heroApkBtn", "bottomApkBtn"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = APK_URL;
       });
-    }
+
+      // १. ब्राउझरमधून dashboard/login उघडण्याचा प्रयत्न केल्यास नोटीस बॅनर दाखवा
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("app_only") === "1") {
+        const banner = document.getElementById("ipsAppOnlyBanner");
+        if (banner) banner.classList.add("show");
+      }
+
+      // २. भाषा (मराठी / English) सपोर्ट
+      const I18N = {
+        mr: {
+          page_title: "IndiaProp Sim | भारतीय मार्केट प्रॉप ट्रेडिंग प्लॅटफॉर्म",
+          nav_badge: "Client Portal",
+          btn_portal_login: "Client Portal लॉगिन",
+          btn_portal_logged: "माझे पोर्टल उघडा",
+          btn_register: "नवीन रजिस्ट्रेशन",
+          btn_apk_short: "⬇ Android App",
+          btn_apk_full: "⬇ Android App डाउनलोड करा (.APK)",
+          app_only_title: "ट्रेडिंग टर्मिनल फक्त Android App मध्ये चालते!",
+          app_only_desc: "वेबसाइट पोर्टलवरून प्लॅन निवडा व तुमचा Trading ID मिळवा, आणि ट्रेडिंगसाठी Android App डाउनलोड करा.",
+          hero_pill: "Nifty 50 · Index Futures · Option Chain · Cloud Sync",
+          hero_title: "भारतीय मार्केटसाठी प्रॉप ट्रेडिंग इव्हॅल्युएशन प्लॅटफॉर्म",
+          hero_sub: "वेबसाइटवर एकच मुख्य Client Portal अकाउंट तयार करा. प्रत्येक मंजूर प्लॅनसाठी स्वतंत्र Android Trading ID व Password मिळवा आणि थेट Android App मध्ये ट्रेड करा.",
+          btn_hero_portal: "Client Portal लॉगिन (Trading IDs पहा)",
+          btn_hero_portal_logged: "माझे Client Portal उघडा (Trading IDs पहा)",
+          btn_hero_register: "नवीन खाते तयार करा",
+          hero_note: "वेबसाइटवर प्लॅन्स व पेमेंट अप्रूव्हल · Android App मध्ये फक्त फुल-स्क्रीन ट्रेडिंग टर्मिनल",
+          stat_targets: "Phase 1 & Phase 2 टार्गेट",
+          stat_dd: "Daily & Static Max DD",
+          stat_split: "प्रॉफिट स्प्लिट",
+          stat_cons: "Best Day Consistency",
+          how_title: "हे कसे काम करते? (३ सोप्या पायऱ्या)",
+          how_sub: "वेबसाइटवर सर्व प्लॅन्स एकाच ईमेलखाली आणि प्रत्येक प्लॅनसाठी स्वतंत्र App लॉगिन.",
+          step1_title: "वेबसाइटवर रजिस्ट्रेशन करा",
+          step1_desc: "तुमच्या ईमेल आणि पासवर्डने Client Portal मध्ये एकदाच मुख्य खाते तयार करा.",
+          step2_title: "प्लॅन निवडा व UPI UTR सबमिट करा",
+          step2_desc: "योग्य कॅपिटल प्लॅन निवडून UPI पेमेंट करा. Payment Approval होताच नवीन Trading ID (IPS-10001...) तयार होतो.",
+          step3_title: "Android App मध्ये ट्रेड करा",
+          step3_desc: "मिळालेला Trading ID व Password वापरून Android App मध्ये लॉगिन करा. तुमचा प्रत्येक ट्रेड लाईव्ह क्लाउडवर सिंक होतो.",
+          plans_title: "2-Step इव्हॅल्युएशन प्लॅन्स",
+          plans_sub: "प्रत्येक नवीन प्लॅनसाठी Payment Approval नंतर स्वतंत्र App Trading ID व Password मिळेल.",
+          tag_popular: "लोकप्रिय",
+          fee_1l: "फी: ₹999 (एकदाच)",
+          fee_5l: "फी: ₹2,499 (एकदाच)",
+          fee_10l: "फी: ₹4,499 (एकदाच)",
+          fee_25l: "फी: ₹8,999 (एकदाच)",
+          pl_p1: "Phase 1 टार्गेट",
+          pl_p2: "Phase 2 टार्गेट",
+          pl_dd: "Daily / Max DD",
+          pl_days: "किमान दिवस",
+          pl_lots: "कमाल F&O लॉट्स",
+          pl_split: "प्रॉफिट स्प्लिट",
+          btn_choose_plan: "हा प्लॅन घ्या →",
+          rules_title: "मुख्य ट्रेडिंग नियम (Trading Rules)",
+          rules_sub: "शिस्तबद्ध आणि पारदर्शक इव्हॅल्युएशनसाठी सर्व नियम ऑटोमॅटिक सिस्टीमद्वारे तपासले जातात.",
+          r1_t: "4% Daily & 8% Static Max Drawdown",
+          r1_d: "Daily Loss दिवसाच्या सुरुवातीच्या Balance किंवा Equity (जे जास्त असेल) त्यावरून आणि Max Loss मूळ भांडवलावरून मोजला जातो.",
+          r2_t: "40% Best Day Consistency Rule",
+          r2_d: "कोणत्याही एका दिवसाचा नफा एकूण नफ्याच्या 40% पेक्षा जास्त नसावा. यामुळे सातत्यपूर्ण ट्रेडिंगला प्राधान्य मिळते.",
+          r3_t: "2-Minute Minimum Hold Rule",
+          r3_d: "किमान 2 मिनिटे होल्ड केलेल्या ट्रेड्सचाच नफा ग्राह्य धरला जातो; 2 मिनिटांखालील टिक-स्कॅल्पिंगचा नफा शून्य धरला जातो.",
+          r4_t: "3:15 PM IST Auto Square-Off",
+          r4_d: "ओव्हरनाईट गॅप रिस्क टाळण्यासाठी दुपारी 3:15 PM IST ला सर्व ओपन पोझिशन्स आपोआप बंद केल्या जातात.",
+          apk_box_title: "फक्त Android App मध्ये ट्रेडिंग टर्मिनल",
+          apk_box_desc: "Nifty 50 शेअर्स, Index Futures, Option Chain, SL/TP, इक्विटी कर्व्ह आणि सर्टिफिकेट्ससह फुल-स्क्रीन Android App डाउनलोड करा आणि तुमच्या मंजूर Trading ID ने लॉगिन करा.",
+          footer_txt: "© 2026 IndiaProp Sim · वेबसाइट फक्त रजिस्ट्रेशन, प्लॅन्स आणि Client Portal साठी आहे; ट्रेडिंग फक्त अधिकृत Android App मध्ये चालते."
+        },
+        en: {
+          page_title: "IndiaProp Sim | Indian Market Prop Trading Platform",
+          nav_badge: "Client Portal",
+          btn_portal_login: "Client Portal Login",
+          btn_portal_logged: "Open My Portal",
+          btn_register: "Register",
+          btn_apk_short: "⬇ Android App",
+          btn_apk_full: "⬇ Download Android App (.APK)",
+          app_only_title: "Trading Terminal is Android App Only!",
+          app_only_desc: "Choose a plan and get your unique Trading ID from the website portal, then download the Android App to trade.",
+          hero_pill: "Nifty 50 · Index Futures · Option Chain · Cloud Sync",
+          hero_title: "Prop Trading Evaluation Platform for Indian Markets",
+          hero_sub: "Create one permanent Client Portal account on the website. Receive a dedicated Android Trading ID & Password for each approved plan and trade directly inside the Android App.",
+          btn_hero_portal: "Client Portal Login (View Trading IDs)",
+          btn_hero_portal_logged: "Open My Client Portal (View Trading IDs)",
+          btn_hero_register: "Create New Account",
+          hero_note: "Plans & Payment Approval on Website · Full-Screen Trading Terminal inside Android App",
+          stat_targets: "Phase 1 & Phase 2 Targets",
+          stat_dd: "Daily & Static Max DD",
+          stat_split: "Profit Split",
+          stat_cons: "Best Day Consistency",
+          how_title: "How It Works (3 Simple Steps)",
+          how_sub: "All plans under one website email login, with separate App credentials for every plan.",
+          step1_title: "Register on Website",
+          step1_desc: "Create your main Client Portal account once using your email and password.",
+          step2_title: "Select Plan & Submit UPI UTR",
+          step2_desc: "Pick your capital tier and submit UPI payment UTR. Once approved, a new Trading ID (IPS-10001...) is generated automatically.",
+          step3_title: "Trade in the Android App",
+          step3_desc: "Log in to the Android App with your Trading ID & Password. Every trade, SL/TP, and equity point syncs live to the cloud.",
+          plans_title: "2-Step Evaluation Plans",
+          plans_sub: "Each approved plan unlocks a separate Android App Trading ID and Password.",
+          tag_popular: "Popular",
+          fee_1l: "Fee: ₹999 (One-time)",
+          fee_5l: "Fee: ₹2,499 (One-time)",
+          fee_10l: "Fee: ₹4,499 (One-time)",
+          fee_25l: "Fee: ₹8,999 (One-time)",
+          pl_p1: "Phase 1 Target",
+          pl_p2: "Phase 2 Target",
+          pl_dd: "Daily / Max DD",
+          pl_days: "Min Trading Days",
+          pl_lots: "Max F&O Lots",
+          pl_split: "Profit Split",
+          btn_choose_plan: "Select Plan →",
+          rules_title: "Core Trading Rules",
+          rules_sub: "All risk and consistency rules are tracked automatically in real time.",
+          r1_t: "4% Daily & 8% Static Max Drawdown",
+          r1_d: "Daily loss is measured from the higher of starting-day Balance or Equity; Max Loss stays static at 8% from initial capital.",
+          r2_t: "40% Best Day Consistency Rule",
+          r2_d: "No single trading day can contribute more than 40% of your total profit for promotion or payout.",
+          r3_t: "2-Minute Minimum Hold Rule",
+          r3_d: "Only trades held for at least 2 minutes count toward profit; sub-2-minute tick scalps have profit disallowed.",
+          r4_t: "3:15 PM IST Auto Square-Off",
+          r4_d: "All open intraday positions are automatically squared off at 3:15 PM IST to eliminate overnight gap risk.",
+          apk_box_title: "Dedicated Android Trading Terminal",
+          apk_box_desc: "Download the full-screen Android App featuring Nifty 50 stocks, Index Futures, Option Chain, SL/TP, Equity Curve, and Certificates.",
+          footer_txt: "© 2026 IndiaProp Sim · Website is for registration, plans, and Client Portal; trading runs exclusively in the Android App."
+        }
+      };
+
+      let isLoggedIn = false;
+      let currentLang = localStorage.getItem("indiaPropLang") === "en" ? "en" : "mr";
+
+      function applyLang(lang) {
+        currentLang = lang === "en" ? "en" : "mr";
+        localStorage.setItem("indiaPropLang", currentLang);
+        const dict = I18N[currentLang];
+        document.documentElement.lang = currentLang;
+        document.title = dict.page_title;
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.lang === currentLang);
+        });
+
+        updateAuthButtonLabels();
+      }
+
+      function updateAuthButtonLabels() {
+        const dict = I18N[currentLang];
+        const navBtn = document.getElementById("navPortalBtn");
+        const heroBtn = document.getElementById("heroPortalBtn");
+        if (navBtn) navBtn.textContent = isLoggedIn ? dict.btn_portal_logged : dict.btn_portal_login;
+        if (heroBtn) heroBtn.textContent = isLoggedIn ? dict.btn_hero_portal_logged : dict.btn_hero_portal;
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+      });
+
+      applyLang(currentLang);
+
+      // ३. युजर आधीच लॉगिन असेल तर बटण मजकूर अपडेट करा
+      if (window.sb && window.sb.auth) {
+        window.sb.auth.getSession().then((res) => {
+          if (res && res.data && res.data.session) {
+            isLoggedIn = true;
+            updateAuthButtonLabels();
+          }
+        }).catch(() => {});
+      }
+
+      // ४. Service Worker नोंदणी
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+    })();
   </script>
 </body>
 </html>
