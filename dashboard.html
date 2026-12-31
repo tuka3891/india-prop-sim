@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="mr">
-  <link rel="stylesheet" href="./kite-terminal.css" />
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IndiaProp Sim | ट्रेडर डॅशबोर्ड</title>
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#050912" />
+  <meta name="theme-color" content="#0d1117" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="./kite-terminal.css" />
   <script src="./app-guard.js"></script>
 </head>
 <body>
@@ -555,6 +555,7 @@
   <script src="./supabase-client.js"></script>
   <script src="./terminal-sync.js"></script>
   <script src="./dashboard.js"></script>
+  <script src="./kite-terminal.js"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
@@ -564,82 +565,3 @@
   </script>
 </body>
 </html>
-<style id="trading-only-app-style">
-    .ips-hide-in-app {
-      display: none !important;
-      visibility: hidden !important;
-      pointer-events: none !important;
-    }
-  </style>
-  <script id="trading-only-app-script">
-    (function () {
-      const HIDE_CONTAINS = [
-        "pause",
-        "resume",
-        "थांबवा",
-        "market -2%",
-        "market +2%",
-        "मार्केट -2%",
-        "मार्केट +2%",
-        "reset account",
-        "अकाउंट रीसेट",
-        "certificates",
-        "सर्टिफिकेट",
-        "प्रमाणपत्र",
-        "demo day",
-        "डेमो दिवस",
-        "change plan",
-        "edit plan",
-        "प्लॅन बदला"
-      ];
-
-      const HIDE_EXACT = ["trading terminal", "dashboard", "login", "डॅशबोर्ड", "लॉगिन"];
-
-      function cleanTradingUI() {
-        // १. वेबसाइट लिंक्स आणि डेमो / सर्टिफिकेट बटणे लपवा
-        document.querySelectorAll("button, a, header span, nav span").forEach((el) => {
-          const text = (el.textContent || "").trim().toLowerCase();
-          if (!text || text.includes("logout") || text.includes("id बदला")) return;
-
-          if (el.tagName === "A") {
-            const href = (el.getAttribute("href") || "").toLowerCase();
-            if (
-              href.includes("index.html") ||
-              href.includes("portal.html") ||
-              href.includes("login.html") ||
-              href.includes("dashboard.html")
-            ) {
-              el.classList.add("ips-hide-in-app");
-              return;
-            }
-          }
-
-          const matchExact = HIDE_EXACT.includes(text);
-          const matchContains = HIDE_CONTAINS.some((kw) => text.includes(kw));
-          if (matchExact || matchContains) {
-            el.classList.add("ips-hide-in-app");
-          }
-        });
-
-        // २. मोठे माहितीपर वर्णन लपवून थेट ट्रेडिंग स्क्रीन वर आणा
-        document.querySelectorAll("p").forEach((el) => {
-          const text = (el.textContent || "").trim().toLowerCase();
-          if (
-            (text.includes("index futures") && text.includes("option chain")) ||
-            (text.includes("ऑप्शन चेन") && text.includes("इक्विटी"))
-          ) {
-            el.classList.add("ips-hide-in-app");
-          }
-        });
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", cleanTradingUI);
-      } else {
-        cleanTradingUI();
-      }
-      setTimeout(cleanTradingUI, 400);
-      document.addEventListener("click", () => setTimeout(cleanTradingUI, 150));
-    })();
-   
-<script src="./kite-terminal.js"></script>
