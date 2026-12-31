@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Portal | India Prop Sim</title>
+  <link rel="manifest" href="./manifest.json" />
+  <script src="./app-guard.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-client.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #1e293b;
+      --border: #263449;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #22c55e;
+      --primary-dark: #16a34a;
+      --blue: #3b82f6;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 50px; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    .topbar {
+      background: rgba(17, 24, 39, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
+    .brand span { color: var(--text); font-weight: 600; font-size: 0.9rem; margin-left: 6px; }
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    /* Layout */
+    .container { max-width: 1040px; margin: 24px auto; padding: 0 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .hidden { display: none !important; }
+
+    /* Buttons & Inputs */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #052e16; }
+    .btn-primary:hover { background: var(--primary-dark); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--card-2); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 8px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 12px 0 6px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+
+    /* Auth Box */
+    .auth-wrap { max-width: 440px; margin: 36px auto; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #052e16; border-color: var(--primary); }
+
+    /* Notices */
+    .alert {
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    .alert-info { background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.4); color: #bfdbfe; }
+    .alert-ok { background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.4); color: #bbf7d0; }
+    .alert-err { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.4); color: #fecaca; }
+
+    /* Grid Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .plan-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .plan-card h3 { font-size: 1.15rem; color: var(--primary); }
+    .plan-price { font-size: 1.45rem; font-weight: 800; }
+    .plan-meta { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* Account Credential Card */
+    .acc-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .acc-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .badge-active, .badge-approved, .badge-passed { background: rgba(34,197,94,0.18); color: #4ade80; }
+    .badge-pending { background: rgba(245,158,11,0.18); color: #fbbf24; }
+    .badge-rejected, .badge-breached, .badge-suspended { background: rgba(239,68,68,0.18); color: #f87171; }
+
+    .cred-box {
+      background: #020617;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+      display: grid;
+      gap: 10px;
+    }
+    .cred-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cred-val { font-family: ui-monospace, monospace; font-size: 1rem; font-weight: 800; color: #38bdf8; letter-spacing: 0.5px; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 700; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(2,6,23,0.82);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; z-index: 50;
+    }
+    .modal {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; max-width: 460px; width: 100%; padding: 22px;
+      max-height: 92vh; overflow-y: auto;
+    }
+    .upi-box {
+      background: #0f172a; border: 1px solid var(--primary);
+      border-radius: 10px; padding: 12px; margin: 12px 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="./index.html" class="brand">IndiaProp Sim <span>Client Portal</span></a>
+    <div class="top-actions">
+      <a id="apkTopBtn" href="#" class="btn btn-blue btn-sm" target="_blank" rel="noopener">Android App डाउनलोड करा</a>
+      <a href="./index.html" class="btn btn-outline btn-sm">मुख्य पान</a>
+      <button id="logoutBtn" class="btn btn-danger btn-sm hidden">लॉगआउट</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="globalMsg" class="alert hidden"></div>
+
+    <!-- ==================== AUTH SECTION (LOGIN / REGISTER) ==================== -->
+    <section id="authSection" class="auth-wrap card">
+      <div class="tabs">
+        <button id="tabLogin" class="tab-btn active" type="button">लॉगिन करा</button>
+        <button id="tabRegister" class="tab-btn" type="button">नवीन रजिस्ट्रेशन</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <h2 style="margin-bottom:6px;">पोर्टल लॉगिन (Website Account)</h2>
+        <p class="muted" style="margin-bottom:14px;">तुमच्या ईमेलने लॉगिन करून सर्व Trading IDs आणि प्लॅन्स पहा.</p>
+        <label for="loginEmail">ईमेल (Email)</label>
+        <input id="loginEmail" type="email" required placeholder="name@gmail.com" />
+        <label for="loginPass">पासवर्ड (Password)</label>
+        <input id="loginPass" type="password" required placeholder="तुमचा पासवर्ड" />
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:16px;">पोर्टल उघडा</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="hidden">
+        <h2 style="margin-bottom:6px;">नवीन युजर अकाउंट तयार करा</h2>
+        <p class="muted" style="margin-bottom:14px;">वेबसाइटवर एकच मुख्य अकाउंट असेल; प्रत्येक प्लॅनसाठी वेगळा App Trading ID मिळेल.</p>
+        <label for="regName">पूर्ण नाव (Full Name)</label>
+        <input id="regName" type="text" required placeholder="उदा. तुकाराम वेलांजकर" />
+        <label for="regPhone">मोबाईल नंबर (WhatsApp / Phone)</label>
+        <input id="regPhone" type="tel" required placeholder="10 अंकी मोबाईल नंबर" />
+        <label for="regEmail">ईमेल (Email)</label>
+        <input id="regEmail" type="email" required placeholder="name@gmail.com" />
+        <label for="regPass">पासवर्ड (किमान 6 अक्षरे)</label>
+        <input id="regPass" type="password" minlength="6" required placeholder="किमान 6 अक्षरांचा पासवर्ड" />
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:16px;">रजिस्ट्रेशन पूर्ण करा</button>
+      </form>
+    </section>
+
+    <!-- ==================== PORTAL SECTION (AFTER LOGIN) ==================== -->
+    <section id="portalSection" class="hidden">
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <h2 id="welcomeTitle">स्वागत आहे</h2>
+          <p id="welcomeSub" class="muted"></p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="refreshBtn" class="btn btn-outline btn-sm" type="button">रिफ्रेश करा</button>
+          <a id="apkPortalBtn" href="#" class="btn btn-blue btn-sm" target="_blank" rel="noopener">Trading App (APK) डाउनलोड</a>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-panel="accountsPanel" type="button">माझे Trading IDs</button>
+        <button class="tab-btn" data-panel="plansPanel" type="button">नवीन प्लॅन घ्या</button>
+        <button class="tab-btn" data-panel="ordersPanel" type="button">पेमेंट स्टेटस (Orders)</button>
+        <button id="adminTabBtn" class="tab-btn hidden" data-panel="adminPanel" type="button">Admin Approval</button>
+      </div>
+
+      <!-- Panel 1: Approved Trading Accounts -->
+      <div id="accountsPanel" class="card">
+        <h3 style="margin-bottom:6px;">मंजूर झालेले Trading Accounts (फक्त Android App साठी)</h3>
+        <p class="muted" style="margin-bottom:16px;">प्रत्येक प्लॅनचा स्वतंत्र Trading ID आणि Password खाली दिसेल. तो वापरून Android App मध्ये लॉगिन करा.</p>
+        <div id="accountsList" class="grid"></div>
+      </div>
+
+      <!-- Panel 2: Buy New Plan -->
+      <div id="plansPanel" class="card hidden">
+        <h3 style="margin-bottom:6px;">नवीन इव्हॅल्युएशन प्लॅन निवडा</h3>
+        <p class="muted" style="margin-bottom:16px;">प्लॅन निवडून UPI पेमेंटचा UTR सबमिट करा. Payment Approval होताच नवीन Trading ID येथे तयार होईल.</p>
+        <div id="plansGrid" class="grid"></div>
+      </div>
+
+      <!-- Panel 3: User's Plan Orders -->
+      <div id="ordersPanel" class="card hidden">
+        <h3 style="margin-bottom:12px;">तुमच्या पेमेंट विनंत्या (Order History)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>तारीख</th>
+                <th>प्लॅन</th>
+                <th>फी</th>
+                <th>UPI UTR</th>
+                <th>स्टेटस</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Panel 4: Admin Approval Panel (Visible ONLY if is_admin = true) -->
+      <div id="adminPanel" class="card hidden">
+        <h3 style="margin-bottom:6px;">Admin Payment Approval पॅनेल</h3>
+        <p class="muted" style="margin-bottom:14px;">UTR तपासून <strong>Approve</strong> केल्याबरोबर युजरचा नवीन Trading ID (`IPS-10001`...) आणि 8-अक्षरी Password आपोआप तयार होईल.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>युजर</th>
+                <th>प्लॅन व फी</th>
+                <th>UPI UTR / टीप</th>
+                <th>स्टेटस</th>
+                <th>कृती (Action)</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PAYMENT UTR MODAL ==================== -->
+  <div id="payModal" class="modal-bg hidden">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="modalPlanTitle">प्लॅन पेमेंट</h3>
+        <button id="closeModalBtn" class="btn btn-outline btn-sm" type="button">बंद करा</button>
+      </div>
+      <p id="modalPlanDesc" class="muted"></p>
+
+      <div class="upi-box">
+        <div>
+          <div class="muted" style="font-size:0.78rem;">UPI ID (येथे पेमेंट करा)</div>
+          <div id="upiIdText" style="font-weight:800; color:#4ade80; font-size:1rem;"></div>
+        </div>
+        <button id="copyUpiBtn" class="btn btn-outline btn-sm" type="button">कॉपी</button>
+      </div>
+
+      <form id="orderForm">
+        <label for="utrInput">12 अंकी UPI UTR / Transaction ID</label>
+        <input id="utrInput" type="text" required minlength="6" placeholder="उदा. 436512894512" />
+        <label for="noteInput">पर्यायी टीप (उदा. पेमेंट करणाऱ्याचे नाव)</label>
+        <input id="noteInput" type="text" placeholder="पर्यायी माहिती" />
+        <button id="submitOrderBtn" type="submit" class="btn btn-primary" style="width:100%; margin-top:16px;">पेमेंट अप्रूव्हलसाठी सबमिट करा</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIG — तुमचा खरा UPI ID, APK लिंक आणि प्लॅन्स येथे सेट करा
+    // =========================================================================
+    const CONFIG = {
+      UPI_ID: "tumcha-upi-id@okaxis", // <-- येथे तुमचा खरा UPI ID टाका
+      APK_URL: "https://github.com/tuka3891/india-prop-sim/releases/latest/download/india-prop-sim.apk",
+      PLANS: [
+        { code: "EVAL_1L",  name: "₹1 Lakh Evaluation",  balance: 100000,  fee: 999,  target: "8% (₹8,000)",   maxDD: "8%", dailyDD: "4%" },
+        { code: "EVAL_5L",  name: "₹5 Lakh Evaluation",  balance: 500000,  fee: 2499, target: "8% (₹40,000)",  maxDD: "8%", dailyDD: "4%" },
+        { code: "EVAL_10L", name: "₹10 Lakh Evaluation", balance: 1000000, fee: 4499, target: "8% (₹80,000)",  maxDD: "8%", dailyDD: "4%" },
+        { code: "EVAL_25L", name: "₹25 Lakh Evaluation", balance: 2500000, fee: 8999, target: "8% (₹2,00,000)", maxDD: "8%", dailyDD: "4%" }
+      ]
+    };
+
+    let currentUser = null;
+    let currentProfile = null;
+    let selectedPlan = null;
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (str) => String(str ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    const inr = (num) => "₹" + Number(num || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+
+    function showMsg(text, type = "info") {
+      const el = $("globalMsg");
+      el.className = "alert " + (type === "ok" ? "alert-ok" : type === "err" ? "alert-err" : "alert-info");
+      el.textContent = text;
+      el.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function hideMsg() { $("globalMsg").classList.add("hidden"); }
+
+    async function copyText(text, btn) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const old = btn.textContent;
+        btn.textContent = "कॉपी झाले!";
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      } catch (e) {
+        alert("कॉपी करा: " + text);
+      }
+    }
+
+    // =========================================================================
+    // INIT & AUTH LISTENERS
+    // =========================================================================
+    $("apkTopBtn").href = CONFIG.APK_URL;
+    $("apkPortalBtn").href = CONFIG.APK_URL;
+    $("upiIdText").textContent = CONFIG.UPI_ID;
+    $("copyUpiBtn").addEventListener("click", (e) => copyText(CONFIG.UPI_ID, e.target));
+
+    // Auth Tabs
+    $("tabLogin").addEventListener("click", () => {
+      $("tabLogin").classList.add("active");
+      $("tabRegister").classList.remove("active");
+      $("loginForm").classList.remove("hidden");
+      $("registerForm").classList.add("hidden");
+      hideMsg();
+    });
+    $("tabRegister").addEventListener("click", () => {
+      $("tabRegister").classList.add("active");
+      $("tabLogin").classList.remove("active");
+      $("registerForm").classList.remove("hidden");
+      $("loginForm").classList.add("hidden");
+      hideMsg();
+    });
+
+    // Portal Panel Tabs
+    document.querySelectorAll("#portalSection .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#portalSection .tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        ["accountsPanel", "plansPanel", "ordersPanel", "adminPanel"].forEach((pid) => {
+          $(pid).classList.toggle("hidden", pid !== btn.dataset.panel);
+        });
+      });
+    });
+
+    // Login Submit
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideMsg();
+      const email = $("loginEmail").value.trim();
+      const password = $("loginPass").value;
+      const { data, error } = await window.sb.auth.signInWithPassword({ email, password });
+      if (error) return showMsg("लॉगिन अयशस्वी: " + error.message, "err");
+      await loadPortal(data.user);
+    });
+
+    // Register Submit
+    $("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideMsg();
+      const full_name = $("regName").value.trim();
+      const phone = $("regPhone").value.trim();
+      const email = $("regEmail").value.trim();
+      const password = $("regPass").value;
+
+      const { data, error } = await window.sb.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name, phone } }
+      });
+      if (error) return showMsg("रजिस्ट्रेशन एरर: " + error.message, "err");
+
+      if (!data.session) {
+        showMsg("रजिस्ट्रेशन झाले! कृपया तुमचा ईमेल व्हेरिफाय करा आणि नंतर लॉगिन करा.", "ok");
+        $("tabLogin").click();
+      } else {
+        showMsg("खाते यशस्वीरित्या तयार झाले!", "ok");
+        await loadPortal(data.user);
+      }
+    });
+
+    // Logout
+    $("logoutBtn").addEventListener("click", async () => {
+      await window.sb.auth.signOut();
+      currentUser = null;
+      currentProfile = null;
+      $("portalSection").classList.add("hidden");
+      $("logoutBtn").classList.add("hidden");
+      $("authSection").classList.remove("hidden");
+      showMsg("तुम्ही यशस्वीरित्या लॉगआउट झाले आहात.", "info");
+    });
+
+    $("refreshBtn").addEventListener("click", () => {
+      if (currentUser) loadPortal(currentUser);
+    });
+
+    // =========================================================================
+    // LOAD PORTAL DATA
+    // =========================================================================
+    async function loadPortal(user) {
+      currentUser = user;
+      $("authSection").classList.add("hidden");
+      $("portalSection").classList.remove("hidden");
+      $("logoutBtn").classList.remove("hidden");
+
+      // 1. Profile आणा
+      const { data: prof } = await window.sb
+        .from("profiles")
+        .select("*")
+        .eq("id", user.id)
+        .single();
+
+      currentProfile = prof || { full_name: user.email, email: user.email, is_admin: false };
+      $("welcomeTitle").textContent = "नमस्कार, " + (currentProfile.full_name || "Trader");
+      $("welcomeSub").textContent = currentProfile.email + (currentProfile.is_admin ? " • ADMIN" : "");
+
+      // Admin टॅब दाखवायचा की नाही
+      $("adminTabBtn").classList.toggle("hidden", !currentProfile.is_admin);
+
+      renderPlans();
+      await Promise.all([
+        loadMyAccounts(),
+        loadMyOrders(),
+        currentProfile.is_admin ? loadAdminOrders() : Promise.resolve()
+      ]);
+    }
+
+    // =========================================================================
+    // RENDER PLANS + PAYMENT MODAL
+    // =========================================================================
+    function renderPlans() {
+      $("plansGrid").innerHTML = CONFIG.PLANS.map((p) => `
+        <div class="plan-card">
+          <div>
+            <h3>${esc(p.name)}</h3>
+            <div class="plan-price">${inr(p.fee)} <span class="muted" style="font-size:0.8rem;">(एकदाच फी)</span></div>
+            <div class="plan-meta" style="margin-top:10px;">
+              • कॅपिटल: <strong>${inr(p.balance)}</strong><br/>
+              • प्रॉफिट टार्गेट: <strong>${esc(p.target)}</strong><br/>
+              • Daily / Max Drawdown: <strong>${esc(p.dailyDD)} / ${esc(p.maxDD)}</strong><br/>
+              • Approval नंतर स्वतंत्र <strong>App Trading ID</strong>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="button" onclick="openPayModal('${esc(p.code)}')">हा प्लॅन घ्या</button>
+        </div>
+      `).join("");
+    }
+
+    window.openPayModal = function (planCode) {
+      selectedPlan = CONFIG.PLANS.find((p) => p.code === planCode);
+      if (!selectedPlan) return;
+      $("modalPlanTitle").textContent = selectedPlan.name + " — " + inr(selectedPlan.fee);
+      $("modalPlanDesc").textContent = "खालील UPI ID वर " + inr(selectedPlan.fee) + " पाठवून तुमचा UTR / Transaction ID सबमिट करा.";
+      $("utrInput").value = "";
+      $("noteInput").value = "";
+      $("payModal").classList.remove("hidden");
+    };
+
+    $("closeModalBtn").addEventListener("click", () => $("payModal").classList.add("hidden"));
+
+    $("orderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!selectedPlan || !currentUser) return;
+      const btn = $("submitOrderBtn");
+      btn.disabled = true;
+
+      const { error } = await window.sb.from("plan_orders").insert({
+        user_id: currentUser.id,
+        plan_code: selectedPlan.code,
+        plan_name: selectedPlan.name,
+        starting_balance: selectedPlan.balance,
+        fee_amount: selectedPlan.fee,
+        payment_utr: $("utrInput").value.trim(),
+        payment_note: $("noteInput").value.trim(),
+        status: "pending"
+      });
+
+      btn.disabled = false;
+      if (error) return showMsg("ऑर्डर सबमिट एरर: " + error.message, "err");
+
+      $("payModal").classList.add("hidden");
+      showMsg("पेमेंट UTR सबमिट झाला! Admin Approval होताच तुमचा नवीन Trading ID 'माझे Trading IDs' मध्ये दिसेल.", "ok");
+      await loadMyOrders();
+      if (currentProfile?.is_admin) await loadAdminOrders();
+    });
+
+    // =========================================================================
+    // MY APPROVED TRADING ACCOUNTS
+    // =========================================================================
+    async function loadMyAccounts() {
+      const { data, error } = await window.sb
+        .from("trading_accounts")
+        .select("*")
+        .eq("owner_id", currentUser.id)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        $("accountsList").innerHTML = `<p class="muted">डेटा लोड करताना एरर: ${esc(error.message)}</p>`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        $("accountsList").innerHTML = `
+          <div class="alert alert-info" style="grid-column:1/-1;">
+            सध्या कोणताही मंजूर Trading ID नाही. <strong>'नवीन प्लॅन घ्या'</strong> टॅबमधून प्लॅन निवडून UPI UTR सबमिट करा. Payment Approval होताच तुमचा स्वतंत्र App Trading ID व Password येथे दिसेल.
+          </div>`;
+        return;
+      }
+
+      $("accountsList").innerHTML = data.map((acc) => {
+        const pnl = Number(acc.current_balance) - Number(acc.starting_balance);
+        const pnlColor = pnl >= 0 ? "#4ade80" : "#f87171";
+        const passId = "pw_" + acc.id.replace(/[^a-z0-9]/gi, "");
+        return `
+          <div class="acc-card">
+            <div class="acc-head">
+              <div>
+                <strong>${esc(acc.plan_name)}</strong>
+                <div class="muted" style="font-size:0.78rem;">तयार तारीख: ${new Date(acc.created_at).toLocaleDateString("mr-IN")}</div>
+              </div>
+              <span class="badge badge-${esc(acc.status)}">${esc(acc.status)}</span>
+            </div>
+
+            <div class="cred-box">
+              <div class="cred-row">
+                <div>
+                  <div class="muted" style="font-size:0.75rem;">App Trading ID</div>
+                  <div class="cred-val">${esc(acc.login_id)}</div>
+                </div>
+                <button class="btn btn-outline btn-sm" type="button" onclick="copyText('${esc(acc.login_id)}', this)">ID कॉपी</button>
+              </div>
+              <div class="cred-row">
+                <div>
+                  <div class="muted" style="font-size:0.75rem;">App Password</div>
+                  <div class="cred-val" id="${passId}" data-real="${esc(acc.trading_password)}" data-shown="0">••••••••</div>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn btn-outline btn-sm" type="button" onclick="togglePass('${passId}', this)">पहा</button>
+                  <button class="btn btn-outline btn-sm" type="button" onclick="copyText('${esc(acc.trading_password)}', this)">कॉपी</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; font-size:0.88rem; margin-top:8px;">
+              <span class="muted">सध्याचा बॅलन्स:</span>
+              <strong>${inr(acc.current_balance)}</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.88rem; margin-top:4px;">
+              <span class="muted">नफा / तोटा (P&L):</span>
+              <strong style="color:${pnlColor};">${pnl >= 0 ? "+" : ""}${inr(pnl)}</strong>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.togglePass = function (elId, btn) {
+      const el = $(elId);
+      if (!el) return;
+      const shown = el.dataset.shown === "1";
+      el.textContent = shown ? "••••••••" : el.dataset.real;
+      el.dataset.shown = shown ? "0" : "1";
+      btn.textContent = shown ? "पहा" : "लपवा";
+    };
+
+    // =========================================================================
+    // MY ORDER HISTORY
+    // =========================================================================
+    async function loadMyOrders() {
+      const { data, error } = await window.sb
+        .from("plan_orders")
+        .select("*")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false });
+
+      if (error || !data || data.length === 0) {
+        $("ordersTableBody").innerHTML = `<tr><td colspan="5" class="muted">अजून कोणतीही ऑर्डर नाही.</td></tr>`;
+        return;
+      }
+
+      $("ordersTableBody").innerHTML = data.map((o) => `
+        <tr>
+          <td>${new Date(o.created_at).toLocaleDateString("mr-IN")}</td>
+          <td>${esc(o.plan_name)}</td>
+          <td>${inr(o.fee_amount)}</td>
+          <td><code>${esc(o.payment_utr)}</code></td>
+          <td>
+            <span class="badge badge-${esc(o.status)}">${esc(o.status)}</span>
+            ${o.rejection_reason ? `<div class="muted" style="font-size:0.78rem; margin-top:4px;">${esc(o.rejection_reason)}</div>` : ""}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // =========================================================================
+    // ADMIN PAYMENT APPROVAL PANEL
+    // =========================================================================
+    async function loadAdminOrders() {
+      const { data, error } = await window.sb
+        .from("plan_orders")
+        .select("*, profiles(full_name, email, phone)")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        $("adminOrdersBody").innerHTML = `<tr><td colspan="5" class="muted">एरर: ${esc(error.message)}</td></tr>`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        $("adminOrdersBody").innerHTML = `<tr><td colspan="5" class="muted">कोणत्याही पेमेंट विनंत्या नाहीत.</td></tr>`;
+        return;
+      }
+
+      $("adminOrdersBody").innerHTML = data.map((o) => {
+        const u = o.profiles || {};
+        const actions = o.status === "pending"
+          ? `<div style="display:flex; gap:6px; flex-wrap:wrap;">
+               <button class="btn btn-primary btn-sm" type="button" onclick="adminApprove('${esc(o.id)}', this)">Approve</button>
+               <button class="btn btn-danger btn-sm" type="button" onclick="adminReject('${esc(o.id)}', this)">Reject</button>
+             </div>`
+          : `<span class="muted">पूर्ण झाले</span>`;
+
+        return `
+          <tr>
+            <td>
+              <strong>${esc(u.full_name || "-")}</strong><br/>
+              <span class="muted" style="font-size:0.78rem;">${esc(u.email || "")} • ${esc(u.phone || "")}</span>
+            </td>
+            <td>
+              <strong>${esc(o.plan_name)}</strong><br/>
+              <span class="muted">${inr(o.fee_amount)}</span>
+            </td>
+            <td>
+              <code>${esc(o.payment_utr)}</code>
+              ${o.payment_note ? `<div class="muted" style="font-size:0.78rem;">${esc(o.payment_note)}</div>` : ""}
+            </td>
+            <td><span class="badge badge-${esc(o.status)}">${esc(o.status)}</span></td>
+            <td>${actions}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    window.adminApprove = async function (orderId, btn) {
+      if (!confirm("पेमेंट मिळाल्याची खात्री आहे का? Approve केल्यावर युजरचा नवीन Trading ID व Password तयार होईल.")) return;
+      btn.disabled = true;
+      const { data, error } = await window.sb.rpc("approve_plan_order", { p_order_id: orderId });
+      if (error) {
+        btn.disabled = false;
+        return showMsg("Approve एरर: " + error.message, "err");
+      }
+      showMsg(`मंजूर झाले! नवीन Trading ID: ${data.login_id} | Password: ${data.trading_password}`, "ok");
+      await Promise.all([loadAdminOrders(), loadMyAccounts(), loadMyOrders()]);
+    };
+
+    window.adminReject = async function (orderId, btn) {
+      const reason = prompt("Reject करण्याचे कारण लिहा:", "UPI UTR सापडला नाही / पेमेंट अपूर्ण");
+      if (reason === null) return;
+      btn.disabled = true;
+      const { error } = await window.sb.rpc("reject_plan_order", { p_order_id: orderId, p_reason: reason });
+      if (error) {
+        btn.disabled = false;
+        return showMsg("Reject एरर: " + error.message, "err");
+      }
+      showMsg("ऑर्डर Reject केली आहे.", "info");
+      await Promise.all([loadAdminOrders(), loadMyOrders()]);
+    };
+
+    // Check Existing Session on Page Load
+    (async function boot() {
+      if (!window.sb) return showMsg("Supabase क्लायंट लोड झाला नाही.", "err");
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("tab") === "register") $("tabRegister").click();
+
+      const { data } = await window.sb.auth.getSession();
+      if (data?.session?.user) {
+        await loadPortal(data.session.user);
+      }
+    })();
+  </script>
+</body>
+</html>

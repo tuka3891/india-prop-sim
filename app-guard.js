@@ -6,7 +6,6 @@
     window.navigator.standalone === true;
 
   // TWA मधून पहिल्यांदा उघडताच sessionStorage मध्ये नोंद ठेवा
-  // (sessionStorage प्रत्येक टॅब/ॲपसाठी वेगळे असते, त्यामुळे Chrome ब्राउझर अनलॉक होणार नाही)
   if (isTwaReferrer || isStandalone) {
     sessionStorage.setItem('ips_twa_mode', '1');
   }
@@ -35,11 +34,12 @@
   const isWebsitePage =
     path.endsWith('/') ||
     path.endsWith('/index.html') ||
+    path.endsWith('/portal.html') ||
     path.endsWith('/india-prop-sim');
 
   const hasTerminalToken = !!localStorage.getItem('ips_terminal_token');
 
-  // नियम १: Android App मध्ये वेबसाइट उघडल्यास थेट Trading App मध्ये पाठवा
+  // नियम १: Android App मध्ये वेबसाइट किंवा पोर्टल उघडल्यास थेट Trading App मध्ये पाठवा
   if (isWebsitePage && isRealAndroidApp()) {
     window.location.replace(hasTerminalToken ? './dashboard.html' : './login.html');
     return;

@@ -1,8 +1,9 @@
 // sw.js
-const CACHE_NAME = 'india-prop-sim-v3';
+const CACHE_NAME = 'india-prop-sim-v4';
 const STATIC_ASSETS = [
   './',
   './index.html',
+  './portal.html',
   './style.css',
   './app.js',
   './login.html',
@@ -49,7 +50,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. आपल्या साइटच्या फाईल्ससाठी Network-First (इंटरनेट असेल तर नवीन कोड, नसल्यास कॅश)
+  // 2. आपल्या साइटच्या फाईल्ससाठी Network-First
   if (url.origin === self.location.origin) {
     event.respondWith(
       fetch(req)
