@@ -1,19 +1,15 @@
 <!DOCTYPE html>
 <html lang="mr">
-  
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  
-</head>
-<body>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IndiaProp Sim | ट्रेडर डॅशबोर्ड (डेमो)</title>
+  <title>IndiaProp Sim | ट्रेडर डॅशबोर्ड</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#050912" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="dashboard.css" />
+  <script src="./app-guard.js"></script>
 </head>
 <body>
   <header class="navbar dash-navbar">
@@ -22,8 +18,7 @@
       <span class="brand-name">IndiaProp <small>Sim</small></span>
     </div>
     <nav class="nav-links">
-      <span class="badge-demo" data-i18n="badge_demo">सिम्युलेटेड प्लॅटफॉर्म</span>
-      <a href="index.html" data-i18n="nav_plans">प्लॅन्स</a>
+      <span class="badge-demo" data-i18n="badge_demo">ट्रेडिंग टर्मिनल</span>
       <a href="dashboard.html" class="nav-dash-link nav-active" data-i18n="nav_dashboard">डॅशबोर्ड</a>
       <a href="login.html" class="nav-dash-link" data-i18n="nav_login">लॉगिन</a>
       <div class="lang-switch" role="group" aria-label="Language switcher">
@@ -35,7 +30,7 @@
 
   <main class="dash-container">
     <div id="default-plan-banner" class="banner-notice hidden">
-      <span data-i18n="default_banner_text">सेव्ह केलेला प्लॅन सापडला नाही, त्यामुळे डिफॉल्ट ₹5,00,000 (2-Step) डेमो प्लॅन लोड केला आहे.</span>
+      <span data-i18n="default_banner_text">सेव्ह केलेला प्लॅन सापडला नाही, त्यामुळे डिफॉल्ट ₹5,00,000 (2-Step) प्लॅन लोड केला आहे.</span>
       <a href="index.html" data-i18n="default_banner_link">प्लॅन निवडा →</a>
     </div>
 
@@ -66,7 +61,7 @@
           <span class="inline-count" id="cert-count">0</span>
         </button>
         <button type="button" class="btn-secondary" id="btn-reset-account" data-i18n="btn_reset_account">अकाउंट रीसेट करा</button>
-        <a href="index.html" class="btn-secondary" data-i18n="btn_edit_plan">प्लॅन बदला</a>
+        <a href="index.html" class="btn-secondary" id="btn-edit-plan" data-i18n="btn_edit_plan">प्लॅन बदला</a>
       </div>
     </section>
 
@@ -137,18 +132,18 @@
 
         <div class="funded-box hidden" id="funded-payout-box">
           <div class="funded-top">
-            <span data-i18n="funded_box_title">फंडेड अकाउंट — डेमो पेआउट (सिम्युलेटेड)</span>
+            <span data-i18n="funded_box_title">फंडेड अकाउंट — पेआउट विनंती</span>
             <strong class="accent" id="funded-split-badge">80% स्प्लिट</strong>
           </div>
           <div class="rule-row"><span data-i18n="funded_current_profit">चालू Net नफा</span><strong id="funded-net-profit">₹0</strong></div>
-          <div class="rule-row"><span data-i18n="funded_trader_share">पात्र डेमो पेआउट हिस्सा</span><strong class="accent" id="funded-share-amt">₹0</strong></div>
-          <div class="rule-row"><span data-i18n="funded_total_logged">आतापर्यंत नोंदवलेले डेमो पेआउट्स</span><strong id="funded-total-payouts">₹0</strong></div>
-          <button type="button" class="cta-btn small-cta" id="btn-request-payout" data-i18n="btn_log_payout">डेमो पेआउट नोंदवा आणि सर्टिफिकेट घ्या</button>
+          <div class="rule-row"><span data-i18n="funded_trader_share">पात्र पेआउट हिस्सा</span><strong class="accent" id="funded-share-amt">₹0</strong></div>
+          <div class="rule-row"><span data-i18n="funded_total_logged">आतापर्यंत नोंदवलेले पेआउट्स</span><strong id="funded-total-payouts">₹0</strong></div>
+          <button type="button" class="cta-btn small-cta" id="btn-request-payout" data-i18n="btn_log_payout">पेआउट नोंदवा आणि सर्टिफिकेट घ्या</button>
         </div>
 
         <div class="meter-block">
           <div class="meter-top">
-            <span data-i18n="meter_daily_title">डेली ड्रॉडाऊन वापर</span>
+            <span data-i18n="meter_daily_title">डेली ड्रॉडाऊन वापर (4%)</span>
             <strong id="meter-daily-label">₹0 / ₹20,000</strong>
           </div>
           <div class="meter-track"><div class="meter-fill safe" id="meter-daily-fill" style="width:0%"></div></div>
@@ -157,7 +152,7 @@
 
         <div class="meter-block">
           <div class="meter-top">
-            <span data-i18n="meter_max_title">मॅक्स ड्रॉडाऊन वापर</span>
+            <span data-i18n="meter_max_title">मॅक्स ड्रॉडाऊन वापर (8% Static)</span>
             <strong id="meter-max-label">₹0 / ₹40,000</strong>
           </div>
           <div class="meter-track"><div class="meter-fill safe" id="meter-max-fill" style="width:0%"></div></div>
@@ -182,13 +177,13 @@
           <div class="rule-row"><span data-i18n="lbl_model">मॉडेल</span><strong id="plan-model-name">-</strong></div>
           <div class="rule-row"><span data-i18n="lbl_stage">सध्याचा टप्पा</span><strong id="plan-stage-name" class="accent-blue">-</strong></div>
           <div class="rule-row"><span data-i18n="lbl_split">प्रॉफिट स्प्लिट</span><strong id="plan-split-text" class="accent">-</strong></div>
-          <div class="rule-row"><span data-i18n="lbl_fee">डेमो रजिस्ट्रेशन फी</span><strong id="plan-fee-text">-</strong></div>
+          <div class="rule-row"><span data-i18n="lbl_fee">प्लॅन नाव / ID</span><strong id="plan-fee-text">-</strong></div>
         </div>
       </div>
 
       <div class="panel-card order-panel" id="order-panel">
         <div class="panel-header">
-          <h2 data-i18n="order_panel_title">ऑर्डर बॉक्स (डेमो)</h2>
+          <h2 data-i18n="order_panel_title">ऑर्डर बॉक्स</h2>
           <span class="type-tag" id="ord-type-tag">—</span>
         </div>
 
@@ -268,12 +263,12 @@
           <details class="charge-details">
             <summary data-i18n="details_charge_breakdown">चार्जेसचा तपशील पहा</summary>
             <div class="details-body">
-              <div class="rule-row"><span data-i18n="lbl_stt">STT (डेमो अंदाज)</span><span id="det-stt">₹0.00</span></div>
+              <div class="rule-row"><span data-i18n="lbl_stt">STT (अंदाज)</span><span id="det-stt">₹0.00</span></div>
               <div class="rule-row"><span data-i18n="lbl_exch">एक्सचेंज शुल्क</span><span id="det-exch">₹0.00</span></div>
               <div class="rule-row"><span data-i18n="lbl_sebi">SEBI फी</span><span id="det-sebi">₹0.00</span></div>
               <div class="rule-row"><span data-i18n="lbl_stamp">स्टॅम्प ड्युटी</span><span id="det-stamp">₹0.00</span></div>
               <div class="rule-row"><span data-i18n="lbl_gst">GST (18%)</span><span id="det-gst">₹0.00</span></div>
-              <small class="charge-disclaimer" data-i18n="charge_note">हे फक्त डेमो/अंदाजे दर आहेत; प्रत्यक्ष नियम आणि दर बदलू शकतात.</small>
+              <small class="charge-disclaimer" data-i18n="charge_note">हे अंदाजे दर आहेत; प्रत्यक्ष नियम आणि दर बदलू शकतात.</small>
             </div>
           </details>
         </div>
@@ -287,9 +282,9 @@
       <div class="panel-header wrap">
         <div>
           <h2 data-i18n="fut_title">Index Futures (NIFTY आणि BANKNIFTY)</h2>
-          <small class="panel-sub" data-i18n="fut_note">Near आणि Next Month डेमो कॉन्ट्रॅक्ट्स — ऑर्डर बॉक्समध्ये लोड करण्यासाठी ओळीवर क्लिक करा.</small>
+          <small class="panel-sub" data-i18n="fut_note">Near आणि Next Month कॉन्ट्रॅक्ट्स — ऑर्डर बॉक्समध्ये लोड करण्यासाठी ओळीवर क्लिक करा.</small>
         </div>
-        <span class="type-tag" data-i18n="fut_margin_tag">डेमो मार्जिन: MIS ~6% · NRML ~12%</span>
+        <span class="type-tag" data-i18n="fut_margin_tag">मार्जिन: MIS ~6% · NRML ~12%</span>
       </div>
       <div class="table-scroll">
         <table class="data-table">
@@ -299,7 +294,7 @@
               <th data-i18n="th_fut_expiry">एक्सपायरी</th>
               <th data-i18n="th_fut_spot">स्पॉट</th>
               <th data-i18n="th_fut_basis">बेसिस</th>
-              <th data-i18n="th_fut_lot">डेमो लॉट</th>
+              <th data-i18n="th_fut_lot">लॉट</th>
               <th data-i18n="th_oi">OI</th>
               <th data-i18n="th_fut_ltp">Futures LTP (₹)</th>
               <th data-i18n="th_change">बदल</th>
@@ -315,8 +310,8 @@
       <div class="panel-card">
         <div class="panel-header wrap">
           <div>
-            <h2 data-i18n="watchlist_title">Nifty 50 वॉचलिस्ट (सॅम्पल ५० शेअर्स)</h2>
-            <small class="panel-sub" data-i18n="watchlist_note">डेमो किंमती — ऑर्डर बॉक्समध्ये लोड करण्यासाठी शेअरवर क्लिक करा.</small>
+            <h2 data-i18n="watchlist_title">Nifty 50 वॉचलिस्ट (५० शेअर्स)</h2>
+            <small class="panel-sub" data-i18n="watchlist_note">किंमती — ऑर्डर बॉक्समध्ये लोड करण्यासाठी शेअरवर क्लिक करा.</small>
           </div>
           <span class="count-pill" id="watchlist-count">50 / 50</span>
         </div>
@@ -351,7 +346,7 @@
       <div class="panel-card">
         <div class="panel-header wrap">
           <div>
-            <h2 data-i18n="oc_title">Option Chain (डेमो)</h2>
+            <h2 data-i18n="oc_title">Option Chain</h2>
             <small class="panel-sub" data-i18n="oc_note">CE किंवा PE भावावर क्लिक करून ऑर्डर बॉक्समध्ये निवडा.</small>
           </div>
           <div class="oc-controls">
@@ -360,16 +355,16 @@
               <button type="button" class="seg-btn" id="idx-banknifty-btn" data-index="BANKNIFTY">BANKNIFTY</button>
             </div>
             <select id="expiry-select" class="control-select compact" aria-label="Expiry selector">
-              <option value="near" data-i18n="exp_near">जवळची एक्सपायरी (डेमो)</option>
-              <option value="monthly" data-i18n="exp_monthly">मासिक एक्सपायरी (डेमो)</option>
+              <option value="near" data-i18n="exp_near">जवळची एक्सपायरी</option>
+              <option value="monthly" data-i18n="exp_monthly">मासिक एक्सपायरी</option>
             </select>
           </div>
         </div>
 
         <div class="oc-stats">
-          <div class="oc-stat-chip"><span data-i18n="oc_spot_label">सॅम्पल स्पॉट</span><strong id="oc-spot-price">24,000.00</strong></div>
+          <div class="oc-stat-chip"><span data-i18n="oc_spot_label">स्पॉट</span><strong id="oc-spot-price">24,000.00</strong></div>
           <div class="oc-stat-chip"><span data-i18n="oc_pcr_label">PCR (OI)</span><strong id="oc-pcr">1.00</strong></div>
-          <div class="oc-stat-chip"><span data-i18n="oc_lot_label">डेमो लॉट साईज</span><strong id="oc-lot-size">75</strong></div>
+          <div class="oc-stat-chip"><span data-i18n="oc_lot_label">लॉट साईज</span><strong id="oc-lot-size">75</strong></div>
         </div>
 
         <div class="table-scroll tall">
@@ -488,7 +483,7 @@
           </thead>
           <tbody id="charges-body"></tbody>
         </table>
-        <p class="charges-foot" data-i18n="charges_disclaimer">टीप: ब्रोकरेज, STT, एक्सचेंज शुल्क, SEBI फी, स्टॅम्प ड्युटी आणि GST हे सर्व आकडे फक्त सिम्युलेशनसाठी अंदाजे आहेत.</p>
+        <p class="charges-foot" data-i18n="charges_disclaimer">टीप: ब्रोकरेज, STT, एक्सचेंज शुल्क, SEBI फी, स्टॅम्प ड्युटी आणि GST हे अंदाजे आकडे आहेत.</p>
       </div>
     </section>
   </main>
@@ -527,8 +522,8 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <h2 id="cert-modal-title" data-i18n="cert_modal_title">ट्रेडर सर्टिफिकेट (डेमो)</h2>
-          <small class="panel-sub" data-i18n="cert_modal_sub">प्रोटोटाइप प्रिव्ह्यू — यावर स्पष्ट DEMO वॉटरमार्क आहे.</small>
+          <h2 id="cert-modal-title" data-i18n="cert_modal_title">ट्रेडर सर्टिफिकेट</h2>
+          <small class="panel-sub" data-i18n="cert_modal_sub">क्लाउड-व्हेरिफाईड सर्टिफिकेट प्रिव्ह्यू.</small>
         </div>
         <button type="button" class="btn-chip" id="btn-close-cert-modal" aria-label="Close">✕</button>
       </div>
@@ -552,24 +547,9 @@
   </div>
 
   <footer class="footer">
-    <p data-i18n="footer_note">डेमो सिम्युलेटर: सर्व किंमती, लॉट साईज, OI, IV, चार्जेस आणि सर्टिफिकेट्स केवळ सॉफ्टवेअर डिझाइन चाचणीसाठी काल्पनिक आहेत.</p>
-  </footer>
-
-  <script src="dashboard.js"></script>
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
-  </script>
-</body>
-</html>
-<footer class="footer">
     <p data-i18n="footer_note">IndiaProp Sim Trading Terminal · सर्व ट्रेड्स व नियम क्लाउडवर सुरक्षितपणे सिंक केले जातात.</p>
   </footer>
 
-  <script src="./app-guard.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase-client.js"></script>
   <script src="./terminal-sync.js"></script>
