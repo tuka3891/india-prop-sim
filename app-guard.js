@@ -1,58 +1,46 @@
-// app-guard.js
+// app-guard.js (GitHub Pages Subpath-Safe Version)
 (function () {
-  const isTwaReferrer = document.referrer.startsWith('android-app://');
-  const isStandalone =
-    window.matchMedia('(display-mode: standalone)').matches ||
-    window.navigator.standalone === true;
-
-  // TWA मधून पहिल्यांदा उघडताच sessionStorage मध्ये नोंद ठेवा
-  if (isTwaReferrer || isStandalone) {
-    sessionStorage.setItem('ips_twa_mode', '1');
-  }
-
-  const isRealAndroidApp = function () {
-    return (
-      sessionStorage.getItem('ips_twa_mode') === '1' ||
-      isTwaReferrer ||
-      isStandalone
-    );
-  };
-
+  const host = window.location.hostname;
   const isLocalDev =
-    window.location.hostname === 'localhost' ||
-    window.location.hostname === '127.0.0.1';
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    window.location.protocol === "file:";
 
-  window.IPS_GUARD = {
-    isAndroidApp: isRealAndroidApp,
-    isLocalDev: isLocalDev
-  };
+  // लॅपटॉपवर लोकल टेस्टिंग करताना रिडायरेक्ट थांबवा
+  if (isLocalDev) return;
 
-  // सध्या कोणते पेज उघडले आहे ते ओळखा
-  const path = window.location.pathname.toLowerCase();
-  const isLoginPage = path.endsWith('/login.html');
-  const isDashboardPage = path.endsWith('/dashboard.html');
-  const isWebsitePage =
-    path.endsWith('/') ||
-    path.endsWith('/index.html') ||
-    path.endsWith('/portal.html') ||
-    path.endsWith('/india-prop-sim');
+  const isStandalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true ||
+    document.referrer.startsWith("android-app://");
 
-  const hasTerminalToken = !!localStorage.getItem('ips_terminal_token');
+  const path = window.location.pathname;
+  const cleanPath = path.toLowerCase();
 
-  // नियम १: Android App मध्ये वेबसाइट किंवा पोर्टल उघडल्यास थेट Trading App मध्ये पाठवा
-  if (isWebsitePage && isRealAndroidApp()) {
-    window.location.replace(hasTerminalToken ? './dashboard.html' : './login.html');
-    return;
-  }
+  // GitHub Pages चा अचूक बेस फोल्डर काढा (उदा. "/india-prop-sim/")
+  const baseDir = path.endsWith("/")
+    ? path
+    : cleanPath.endsWith(".html")
+      ? path.substring(0, path.lastIndexOf("/") + 1)
+      : path + "/";
 
-  // नियम २: साध्या ब्राउझरमध्ये App ची पाने (login / dashboard) लॉक ठेवा
-  if ((isLoginPage || isDashboardPage) && !isRealAndroidApp() && !isLocalDev) {
-    window.location.replace('./index.html?app_only=1');
-    return;
-  }
+  const fileName = cleanPath.endsWith(".html")
+    ? cleanPath.substring(cleanPath.lastIndexOf("/") + 1)
+    : "index.html";
 
-  // नियम ३: App मध्ये लॉगिन टोकन नसेल तर dashboard.html ऐवजी login.html उघडा
-  if (isDashboardPage && !hasTerminalToken) {
-    window.location.replace('./login.html');
+  const isAppPage = fileName === "login.html" || fileName === "dashboard.html";
+  const isWebPage = fileName === "index.html" || fileName === "portal.html";
+
+  if (isStandalone) {
+    // Android App मध्ये वेबसाइटची पाने उघडल्यास थेट टर्मिनलवर पाठवा
+    if (isWebPage) {
+      const hasToken = Boolean(localStorage.getItem("ips_terminal_token"));
+      window.location.replace(baseDir + (hasToken ? "dashboard.html" : "login.html"));
+    }
+  } else {
+    // साध्या ब्राउझरमध्ये App चे टर्मिनल उघडल्यास मुख्य पानावर (404 शिवाय) पाठवा
+    if (isAppPage) {
+      window.location.replace(baseDir + "index.html?app_only=1");
+    }
   }
 })();
