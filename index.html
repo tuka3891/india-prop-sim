@@ -294,6 +294,36 @@
       .topbar { padding: 14px 16px; }
       .stats { grid-template-columns: 1fr; }
     }
+
+    .rules-wrap { margin-top: 64px; }
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .rule-card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .rule-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+    }
+    .rule-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .rule-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .rule-card p { font-size: 0.88rem; color: var(--muted); }
+
   </style>
 </head>
 <body>
@@ -384,6 +414,36 @@
         <a href="./portal.html" class="btn btn-primary">Choose Plan</a>
       </div>
     </section>
+
+    <section class="rules-wrap">
+      <div class="section-head">
+        <h2>Core Trading Rules</h2>
+        <p>Enforced automatically in the evaluation engine and Android App.</p>
+      </div>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="rule-num">RULE 01</div>
+          <h3>Daily &amp; Max Drawdown</h3>
+          <p>Daily loss is calculated from start-of-day Balance or Equity (whichever is higher); max loss is measured from initial capital.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">RULE 02</div>
+          <h3>40% Consistency Rule</h3>
+          <p>No single trading day's profit may exceed 40% of total evaluation profit.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">RULE 03</div>
+          <h3>2-Minute Minimum Hold</h3>
+          <p>Only trades held for at least 2 minutes count toward profit; sub-2-minute scalps count as zero.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">RULE 04</div>
+          <h3>3:15 PM Auto Square-Off</h3>
+          <p>All open positions auto-close at 3:15 PM IST to avoid overnight gap risk.</p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer>
