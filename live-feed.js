@@ -1,0 +1,1 @@
+const RELAY_WS_URL = "wss://kotak-relay-wr5d.onrender.com/ws";
