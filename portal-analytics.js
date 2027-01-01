@@ -297,7 +297,7 @@
           <span class="pa-pill ok" style="margin-left:8px;">${String(acc.status || "active").toUpperCase()}</span>
         </div>
         <div style="display:flex;gap:8px;">
-          <button class="pa-close" type="button" id="pa-refresh-btn">रिफ्रेश करा</button>
+          <button class="pa-close" type="button" id="pa-refresh-btn">Refresh</button>
           <button class="pa-close" type="button" onclick="document.getElementById('pa-modal').classList.remove('open')">✕ बंद करा</button>
         </div>
       </div>

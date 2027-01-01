@@ -247,15 +247,15 @@
           <p id="welcomeSub" class="muted"></p>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button id="refreshBtn" class="btn btn-outline btn-sm" type="button">रिफ्रेश करा</button>
-          <a id="apkPortalBtn" href="#" class="btn btn-blue btn-sm" target="_blank" rel="noopener">Trading App (APK) डाउनलोड</a>
+          <button id="refreshBtn" class="btn btn-outline btn-sm" type="button">Refresh</button>
+          <a id="apkPortalBtn" href="#" class="btn btn-blue btn-sm" target="_blank" rel="noopener">Download Trading App (APK)</a>
         </div>
       </div>
 
       <div class="tabs">
-        <button class="tab-btn active" data-panel="accountsPanel" type="button">माझे Trading IDs</button>
-        <button class="tab-btn" data-panel="plansPanel" type="button">नवीन प्लॅन घ्या</button>
-        <button class="tab-btn" data-panel="ordersPanel" type="button">पेमेंट स्टेटस (Orders)</button>
+        <button class="tab-btn active" data-panel="accountsPanel" type="button">My Trading IDs</button>
+        <button class="tab-btn" data-panel="plansPanel" type="button">Buy New Plan</button>
+        <button class="tab-btn" data-panel="ordersPanel" type="button">Payment Status (Orders)</button>
         <button id="adminTabBtn" class="tab-btn hidden" data-panel="adminPanel" type="button">Admin Approval</button>
       </div>
 
@@ -268,8 +268,8 @@
 
       <!-- Panel 2: Buy New Plan -->
       <div id="plansPanel" class="card hidden">
-        <h3 style="margin-bottom:6px;">नवीन इव्हॅल्युएशन प्लॅन निवडा</h3>
-        <p class="muted" style="margin-bottom:16px;">प्लॅन निवडून UPI पेमेंटचा UTR सबमिट करा. Payment Approval होताच नवीन Trading ID येथे तयार होईल.</p>
+        <h3 style="margin-bottom:6px;">Select a New Evaluation Plan</h3>
+        <p class="muted" style="margin-bottom:16px;">Select a plan and submit your UPI payment UTR. Your new Trading ID will be generated once approved.</p>
         <div id="plansGrid" class="grid"></div>
       </div>
 
@@ -487,7 +487,7 @@
         .single();
 
       currentProfile = prof || { full_name: user.email, email: user.email, is_admin: false };
-      $("welcomeTitle").textContent = "नमस्कार, " + (currentProfile.full_name || "Trader");
+      $("welcomeTitle").textContent = "Hello, " + (currentProfile.full_name || "Trader");
       $("welcomeSub").textContent = currentProfile.email + (currentProfile.is_admin ? " • ADMIN" : "");
 
       // Admin टॅब दाखवायचा की नाही
@@ -509,15 +509,15 @@
         <div class="plan-card">
           <div>
             <h3>${esc(p.name)}</h3>
-            <div class="plan-price">${inr(p.fee)} <span class="muted" style="font-size:0.8rem;">(एकदाच फी)</span></div>
+            <div class="plan-price">${inr(p.fee)} <span class="muted" style="font-size:0.8rem;">(One-time fee)</span></div>
             <div class="plan-meta" style="margin-top:10px;">
-              • कॅपिटल: <strong>${inr(p.balance)}</strong><br/>
-              • प्रॉफिट टार्गेट: <strong>${esc(p.target)}</strong><br/>
+              • Capital: <strong>${inr(p.balance)}</strong><br/>
+              • Profit Target: <strong>${esc(p.target)}</strong><br/>
               • Daily / Max Drawdown: <strong>${esc(p.dailyDD)} / ${esc(p.maxDD)}</strong><br/>
               • Approval नंतर स्वतंत्र <strong>App Trading ID</strong>
             </div>
           </div>
-          <button class="btn btn-primary" type="button" onclick="openPayModal('${esc(p.code)}')">हा प्लॅन घ्या</button>
+          <button class="btn btn-primary" type="button" onclick="openPayModal('${esc(p.code)}')">Choose This Plan</button>
         </div>
       `).join("");
     }
@@ -555,7 +555,7 @@
       if (error) return showMsg("ऑर्डर सबमिट एरर: " + error.message, "err");
 
       $("payModal").classList.add("hidden");
-      showMsg("पेमेंट UTR सबमिट झाला! Admin Approval होताच तुमचा नवीन Trading ID 'माझे Trading IDs' मध्ये दिसेल.", "ok");
+      showMsg("पेमेंट UTR सबमिट झाला! Admin Approval होताच तुमचा नवीन Trading ID 'My Trading IDs' मध्ये दिसेल.", "ok");
       await loadMyOrders();
       if (currentProfile?.is_admin) await loadAdminOrders();
     });
@@ -578,7 +578,7 @@
       if (!data || data.length === 0) {
         $("accountsList").innerHTML = `
           <div class="alert alert-info" style="grid-column:1/-1;">
-            सध्या कोणताही मंजूर Trading ID नाही. <strong>'नवीन प्लॅन घ्या'</strong> टॅबमधून प्लॅन निवडून UPI UTR सबमिट करा. Payment Approval होताच तुमचा स्वतंत्र App Trading ID व Password येथे दिसेल.
+            सध्या कोणताही मंजूर Trading ID नाही. <strong>'Buy New Plan'</strong> टॅबमधून प्लॅन निवडून UPI UTR सबमिट करा. Payment Approval होताच तुमचा स्वतंत्र App Trading ID व Password येथे दिसेल.
           </div>`;
         return;
       }
@@ -754,5 +754,5 @@
       }
     })();
   </script>
-<script src="./portal-analytics.js"></script></body>
+<script src="./portal-analytics.js?v=36"></script></body>
 </html>
