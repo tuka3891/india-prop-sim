@@ -196,9 +196,9 @@
   <header class="topbar">
     <a href="./index.html" class="brand">IndiaProp Sim <span>Client Portal</span></a>
     <div class="top-actions">
-      <a id="apkTopBtn" href="#" class="btn btn-blue btn-sm" target="_blank" rel="noopener">Android App डाउनलोड करा</a>
-      <a href="./index.html" class="btn btn-outline btn-sm">मुख्य पान</a>
-      <button id="logoutBtn" class="btn btn-danger btn-sm hidden">लॉगआउट</button>
+      <a id="apkTopBtn" href="#" class="btn btn-blue btn-sm" target="_blank" rel="noopener">Download Android App</a>
+      <a href="./index.html" class="btn btn-outline btn-sm">Home</a>
+      <button id="logoutBtn" class="btn btn-danger btn-sm hidden">Logout</button>
     </div>
   </header>
 
@@ -208,34 +208,34 @@
     <!-- ==================== AUTH SECTION (LOGIN / REGISTER) ==================== -->
     <section id="authSection" class="auth-wrap card">
       <div class="tabs">
-        <button id="tabLogin" class="tab-btn active" type="button">लॉगिन करा</button>
-        <button id="tabRegister" class="tab-btn" type="button">नवीन रजिस्ट्रेशन</button>
+        <button id="tabLogin" class="tab-btn active" type="button">Login</button>
+        <button id="tabRegister" class="tab-btn" type="button">Register</button>
       </div>
 
       <!-- Login Form -->
       <form id="loginForm">
-        <h2 style="margin-bottom:6px;">पोर्टल लॉगिन (Website Account)</h2>
-        <p class="muted" style="margin-bottom:14px;">तुमच्या ईमेलने लॉगिन करून All Trading IDs आणि प्लॅन्स पहा.</p>
-        <label for="loginEmail">ईमेल (Email)</label>
+        <h2 style="margin-bottom:6px;">Portal Login (Website Account)</h2>
+        <p class="muted" style="margin-bottom:14px;">Log in with your email to view all Trading IDs and plans.</p>
+        <label for="loginEmail">Email</label>
         <input id="loginEmail" type="email" required placeholder="name@gmail.com" />
-        <label for="loginPass">पासवर्ड (Password)</label>
-        <input id="loginPass" type="password" required placeholder="तुमचा पासवर्ड" />
-        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:16px;">पोर्टल उघडा</button>
+        <label for="loginPass">Password</label>
+        <input id="loginPass" type="password" required placeholder="Your password" />
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:16px;">Open Portal</button>
       </form>
 
       <!-- Register Form -->
       <form id="registerForm" class="hidden">
-        <h2 style="margin-bottom:6px;">नवीन युजर अकाउंट तयार करा</h2>
-        <p class="muted" style="margin-bottom:14px;">वेबसाइटवर एकच मुख्य अकाउंट असेल; प्रत्येक प्लॅनसाठी वेगळा App Trading ID मिळेल.</p>
-        <label for="regName">पूर्ण नाव (Full Name)</label>
-        <input id="regName" type="text" required placeholder="उदा. तुकाराम वेलांजकर" />
-        <label for="regPhone">मोबाईल नंबर (WhatsApp / Phone)</label>
-        <input id="regPhone" type="tel" required placeholder="10 अंकी मोबाईल नंबर" />
-        <label for="regEmail">ईमेल (Email)</label>
+        <h2 style="margin-bottom:6px;">Create New User Account</h2>
+        <p class="muted" style="margin-bottom:14px;">One master account on the website; get a separate App Trading ID for each plan.</p>
+        <label for="regName">Full Name</label>
+        <input id="regName" type="text" required placeholder="e.g., Tukaram Velanjkar" />
+        <label for="regPhone">Mobile Number (WhatsApp / Phone)</label>
+        <input id="regPhone" type="tel" required placeholder="10-digit mobile number" />
+        <label for="regEmail">Email</label>
         <input id="regEmail" type="email" required placeholder="name@gmail.com" />
-        <label for="regPass">पासवर्ड (किमान 6 अक्षरे)</label>
-        <input id="regPass" type="password" minlength="6" required placeholder="किमान 6 अक्षरांचा पासवर्ड" />
-        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:16px;">रजिस्ट्रेशन पूर्ण करा</button>
+        <label for="regPass">Password (min 6 characters)</label>
+        <input id="regPass" type="password" minlength="6" required placeholder="Minimum 6-character password" />
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:16px;">Complete Registration</button>
       </form>
     </section>
 
@@ -243,7 +243,7 @@
     <section id="portalSection" class="hidden">
       <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
         <div>
-          <h2 id="welcomeTitle">स्वागत आहे</h2>
+          <h2 id="welcomeTitle">Welcome</h2>
           <p id="welcomeSub" class="muted"></p>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -261,8 +261,8 @@
 
       <!-- Panel 1: Approved Trading Accounts -->
       <div id="accountsPanel" class="card">
-        <h3 style="margin-bottom:6px;">मंजूर झालेले Trading Accounts (फक्त Android App साठी)</h3>
-        <p class="muted" style="margin-bottom:16px;">प्रत्येक प्लॅनचा स्वतंत्र Trading ID आणि Password खाली दिसेल. तो वापरून Android App मध्ये लॉगिन करा.</p>
+        <h3 style="margin-bottom:6px;">Approved Trading Accounts (Android App Only)</h3>
+        <p class="muted" style="margin-bottom:16px;">प्रत्येक Planचा स्वतंत्र Trading ID आणि Password खाली दिसेल. तो वापरून Android App मध्ये Login.</p>
         <div id="accountsList" class="grid"></div>
       </div>
 
@@ -275,16 +275,16 @@
 
       <!-- Panel 3: User's Plan Orders -->
       <div id="ordersPanel" class="card hidden">
-        <h3 style="margin-bottom:12px;">तुमच्या पेमेंट विनंत्या (Order History)</h3>
+        <h3 style="margin-bottom:12px;">Your Payment Requests (Order History)</h3>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>तारीख</th>
-                <th>प्लॅन</th>
-                <th>फी</th>
+                <th>Date</th>
+                <th>Plan</th>
+                <th>Fee</th>
                 <th>UPI UTR</th>
-                <th>स्टेटस</th>
+                <th>Status</th>
               </tr>
             </thead>
             <tbody id="ordersTableBody"></tbody>
@@ -294,17 +294,17 @@
 
       <!-- Panel 4: Admin Approval Panel (Visible ONLY if is_admin = true) -->
       <div id="adminPanel" class="card hidden">
-        <h3 style="margin-bottom:6px;">Admin Payment Approval पॅनेल</h3>
-        <p class="muted" style="margin-bottom:14px;">UTR तपासून <strong>Approve</strong> केल्याबरोबर युजरचा नवीन Trading ID (`IPS-10001`...) आणि 8-अक्षरी Password आपोआप तयार होईल.</p>
+        <h3 style="margin-bottom:6px;">Admin Payment Approval Panel</h3>
+        <p class="muted" style="margin-bottom:14px;">Verify the UTR and click <strong>Approve</strong> to auto-generate the user's Trading ID (`IPS-10001`...) and 8-char Password.</p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>युजर</th>
-                <th>प्लॅन व फी</th>
-                <th>UPI UTR / टीप</th>
-                <th>स्टेटस</th>
-                <th>कृती (Action)</th>
+                <th>User</th>
+                <th>Plan व Fee</th>
+                <th>UPI UTR / Note</th>
+                <th>Status</th>
+                <th>Action</th>
               </tr>
             </thead>
             <tbody id="adminOrdersBody"></tbody>
@@ -318,32 +318,32 @@
   <div id="payModal" class="modal-bg hidden">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 id="modalPlanTitle">प्लॅन पेमेंट</h3>
-        <button id="closeModalBtn" class="btn btn-outline btn-sm" type="button">बंद करा</button>
+        <h3 id="modalPlanTitle">Plan पेमेंट</h3>
+        <button id="closeModalBtn" class="btn btn-outline btn-sm" type="button">Close</button>
       </div>
       <p id="modalPlanDesc" class="muted"></p>
 
       <div class="upi-box">
         <div>
-          <div class="muted" style="font-size:0.78rem;">UPI ID (येथे पेमेंट करा)</div>
+          <div class="muted" style="font-size:0.78rem;">UPI ID (Pay Here)</div>
           <div id="upiIdText" style="font-weight:800; color:#4ade80; font-size:1rem;"></div>
         </div>
-        <button id="copyUpiBtn" class="btn btn-outline btn-sm" type="button">कॉपी</button>
+        <button id="copyUpiBtn" class="btn btn-outline btn-sm" type="button">Copy</button>
       </div>
 
       <form id="orderForm">
-        <label for="utrInput">12 अंकी UPI UTR / Transaction ID</label>
-        <input id="utrInput" type="text" required minlength="6" placeholder="उदा. 436512894512" />
-        <label for="noteInput">पर्यायी टीप (उदा. पेमेंट करणाऱ्याचे नाव)</label>
-        <input id="noteInput" type="text" placeholder="पर्यायी माहिती" />
-        <button id="submitOrderBtn" type="submit" class="btn btn-primary" style="width:100%; margin-top:16px;">पेमेंट अप्रूव्हलसाठी सबमिट करा</button>
+        <label for="utrInput">12-digit UPI UTR / Transaction ID</label>
+        <input id="utrInput" type="text" required minlength="6" placeholder="e.g., 436512894512" />
+        <label for="noteInput">Optional Note (e.g., Payer name)</label>
+        <input id="noteInput" type="text" placeholder="Optional info" />
+        <button id="submitOrderBtn" type="submit" class="btn btn-primary" style="width:100%; margin-top:16px;">Submit for Payment Approval</button>
       </form>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // CONFIG — तुमचा खरा UPI ID, APK लिंक आणि प्लॅन्स येथे सेट करा
+    // CONFIG — तुमचा खरा UPI ID, APK लिंक आणि Plan्स येथे सेट करा
     // =========================================================================
     const CONFIG = {
       UPI_ID: "tumcha-upi-id@okaxis", // <-- येथे तुमचा खरा UPI ID टाका
@@ -377,10 +377,10 @@
       try {
         await navigator.clipboard.writeText(text);
         const old = btn.textContent;
-        btn.textContent = "कॉपी झाले!";
+        btn.textContent = "Copy झाले!";
         setTimeout(() => { btn.textContent = old; }, 1400);
       } catch (e) {
-        alert("कॉपी करा: " + text);
+        alert("Copy करा: " + text);
       }
     }
 
@@ -447,7 +447,7 @@
       if (error) return showMsg("रजिस्ट्रेशन एरर: " + error.message, "err");
 
       if (!data.session) {
-        showMsg("रजिस्ट्रेशन झाले! कृपया तुमचा ईमेल व्हेरिफाय करा आणि नंतर लॉगिन करा.", "ok");
+        showMsg("रजिस्ट्रेशन झाले! कृपया तुमचा ईमेल व्हेरिफाय करा आणि नंतर Login.", "ok");
         $("tabLogin").click();
       } else {
         showMsg("खाते यशस्वीरित्या तयार झाले!", "ok");
@@ -463,7 +463,7 @@
       $("portalSection").classList.add("hidden");
       $("logoutBtn").classList.add("hidden");
       $("authSection").classList.remove("hidden");
-      showMsg("तुम्ही यशस्वीरित्या लॉगआउट झाले आहात.", "info");
+      showMsg("तुम्ही यशस्वीरित्या Logout झाले आहात.", "info");
     });
 
     $("refreshBtn").addEventListener("click", () => {
@@ -578,7 +578,7 @@
       if (!data || data.length === 0) {
         $("accountsList").innerHTML = `
           <div class="alert alert-info" style="grid-column:1/-1;">
-            सध्या कोणताही मंजूर Trading ID नाही. <strong>'Buy New Plan'</strong> टॅबमधून प्लॅन निवडून UPI UTR सबमिट करा. Payment Approval होताच तुमचा स्वतंत्र App Trading ID व Password येथे दिसेल.
+            सध्या कोणताही मंजूर Trading ID नाही. <strong>'Buy New Plan'</strong> टॅबमधून Plan निवडून UPI UTR सबमिट करा. Payment Approval होताच तुमचा स्वतंत्र App Trading ID व Password येथे दिसेल.
           </div>`;
         return;
       }
@@ -592,7 +592,7 @@
             <div class="acc-head">
               <div>
                 <strong>${esc(acc.plan_name)}</strong>
-                <div class="muted" style="font-size:0.78rem;">तयार तारीख: ${new Date(acc.created_at).toLocaleDateString("mr-IN")}</div>
+                <div class="muted" style="font-size:0.78rem;">तयार Date: ${new Date(acc.created_at).toLocaleDateString("mr-IN")}</div>
               </div>
               <span class="badge badge-${esc(acc.status)}">${esc(acc.status)}</span>
             </div>
@@ -603,7 +603,7 @@
                   <div class="muted" style="font-size:0.75rem;">App Trading ID</div>
                   <div class="cred-val">${esc(acc.login_id)}</div>
                 </div>
-                <button class="btn btn-outline btn-sm" type="button" onclick="copyText('${esc(acc.login_id)}', this)">ID कॉपी</button>
+                <button class="btn btn-outline btn-sm" type="button" onclick="copyText('${esc(acc.login_id)}', this)">ID Copy</button>
               </div>
               <div class="cred-row">
                 <div>
@@ -612,7 +612,7 @@
                 </div>
                 <div style="display:flex; gap:6px;">
                   <button class="btn btn-outline btn-sm" type="button" onclick="togglePass('${passId}', this)">पहा</button>
-                  <button class="btn btn-outline btn-sm" type="button" onclick="copyText('${esc(acc.trading_password)}', this)">कॉपी</button>
+                  <button class="btn btn-outline btn-sm" type="button" onclick="copyText('${esc(acc.trading_password)}', this)">Copy</button>
                 </div>
               </div>
             </div>
@@ -718,7 +718,7 @@
     }
 
     window.adminApprove = async function (orderId, btn) {
-      if (!confirm("पेमेंट मिळाल्याची खात्री आहे का? Approve केल्यावर युजरचा नवीन Trading ID व Password तयार होईल.")) return;
+      if (!confirm("पेमेंट मिळाल्याची खात्री आहे का? Approve केल्यावर Userचा नवीन Trading ID व Password तयार होईल.")) return;
       btn.disabled = true;
       const { data, error } = await window.sb.rpc("approve_plan_order", { p_order_id: orderId });
       if (error) {
@@ -754,5 +754,5 @@
       }
     })();
   </script>
-<script src="./portal-analytics.js?v=36"></script></body>
+<script src="./portal-analytics.js?v=37"></script></body>
 </html>
