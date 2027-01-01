@@ -1966,6 +1966,7 @@ function renderAll() {
 }
 
 function runMarketTick() {
+  return;
   if (!state.simRunning) return;
   state.stocks.forEach((s) => { s.ltp = round2(Math.max(1, s.ltp * (1 + (Math.random() - 0.5) * 0.004))); });
   Object.keys(INDEX_CONFIG).forEach((k) => {
@@ -2137,4 +2138,4 @@ if (window.IPS_CLOUD && window.IPS_CLOUD.ready) {
   });
 }
 
-state.tickTimer = setInterval(runMarketTick, 1800);
+// state.tickTimer = setInterval(runMarketTick, 1800);
