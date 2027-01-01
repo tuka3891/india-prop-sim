@@ -344,7 +344,7 @@
       <!-- Panel 1: Approved Trading Accounts -->
       <div id="accountsPanel" class="card">
         <h3 style="margin-bottom:6px;">Approved Trading Accounts (Android App Only)</h3>
-        <p class="muted" style="margin-bottom:16px;">प्रत्येक Planचा स्वतंत्र Trading ID आणि Password खाली दिसेल. तो वापरून Android App मध्ये Login.</p>
+        <p class="muted" style="margin-bottom:16px;">Each plan's dedicated Trading ID and Password will appear below. Use them to sign in to the Android App.</p>
         <div id="accountsList" class="grid"></div>
       </div>
 
@@ -383,7 +383,7 @@
             <thead>
               <tr>
                 <th>User</th>
-                <th>Plan व Fee</th>
+                <th>Plan &amp; Fee</th>
                 <th>UPI UTR / Note</th>
                 <th>Status</th>
                 <th>Action</th>
@@ -400,7 +400,7 @@
   <div id="payModal" class="modal-bg hidden">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 id="modalPlanTitle">Plan पेमेंट</h3>
+        <h3 id="modalPlanTitle">Plan Payment</h3>
         <button id="closeModalBtn" class="btn btn-outline btn-sm" type="button">Close</button>
       </div>
       <p id="modalPlanDesc" class="muted"></p>
@@ -425,10 +425,10 @@
 
   <script>
     // =========================================================================
-    // CONFIG — तुमचा खरा UPI ID, APK लिंक आणि Plan्स येथे सेट करा
+    // CONFIG - Set your live UPI ID, APK link, and plans here
     // =========================================================================
     const CONFIG = {
-      UPI_ID: "tumcha-upi-id@okaxis", // <-- येथे तुमचा खरा UPI ID टाका
+      UPI_ID: "tumcha-upi-id@okaxis", // <-- Replace with your live UPI ID
       APK_URL: "https://github.com/tuka3891/india-prop-sim/raw/main/india-prop-sim.apk",
       PLANS: [
         { code: "EVAL_1L",  name: "₹1 Lakh Evaluation",  balance: 100000,  fee: 999,  target: "8% (₹8,000)",   maxDD: "8%", dailyDD: "4%" },
@@ -459,10 +459,10 @@
       try {
         await navigator.clipboard.writeText(text);
         const old = btn.textContent;
-        btn.textContent = "Copy झाले!";
+        btn.textContent = "Copied!";
         setTimeout(() => { btn.textContent = old; }, 1400);
       } catch (e) {
-        alert("Copy करा: " + text);
+        alert("Copy manually: " + text);
       }
     }
 
@@ -508,7 +508,7 @@
       const email = $("loginEmail").value.trim();
       const password = $("loginPass").value;
       const { data, error } = await window.sb.auth.signInWithPassword({ email, password });
-      if (error) return showMsg("Login अयशस्वी: " + error.message, "err");
+      if (error) return showMsg("Login failed: " + error.message, "err");
       await loadPortal(data.user);
     });
 
@@ -526,13 +526,13 @@
         password,
         options: { data: { full_name, phone } }
       });
-      if (error) return showMsg("रजिस्ट्रेशन एरर: " + error.message, "err");
+      if (error) return showMsg("Registration error: " + error.message, "err");
 
       if (!data.session) {
-        showMsg("रजिस्ट्रेशन झाले! कृपया तुमचा Email व्हेरिफाय करा आणि नंतर Login.", "ok");
+        showMsg("Registered! Please verify your email and then log in.", "ok");
         $("tabLogin").click();
       } else {
-        showMsg("खाते यशस्वीरित्या तयार झाले!", "ok");
+        showMsg("Account created successfully!", "ok");
         await loadPortal(data.user);
       }
     });
@@ -545,7 +545,7 @@
       $("portalSection").classList.add("hidden");
       $("logoutBtn").classList.add("hidden");
       $("authSection").classList.remove("hidden");
-      showMsg("तुम्ही यशस्वीरित्या Logout झाले आहात.", "info");
+      showMsg("You have been logged out.", "info");
     });
 
     $("refreshBtn").addEventListener("click", () => {
@@ -561,7 +561,7 @@
       $("portalSection").classList.remove("hidden");
       $("logoutBtn").classList.remove("hidden");
 
-      // 1. Profile आणा
+      // 1. Fetch profile
       const { data: prof } = await window.sb
         .from("profiles")
         .select("*")
@@ -572,7 +572,7 @@
       $("welcomeTitle").textContent = "Hello, " + (currentProfile.full_name || "Trader");
       $("welcomeSub").textContent = currentProfile.email + (currentProfile.is_admin ? " • ADMIN" : "");
 
-      // Admin टॅब दाखवायचा की नाही
+      // Toggle Admin tab visibility
       $("adminTabBtn").classList.toggle("hidden", !currentProfile.is_admin);
 
       renderPlans();
@@ -596,7 +596,7 @@
               • Capital: <strong>${inr(p.balance)}</strong><br/>
               • Profit Target: <strong>${esc(p.target)}</strong><br/>
               • Daily / Max Drawdown: <strong>${esc(p.dailyDD)} / ${esc(p.maxDD)}</strong><br/>
-              • Approval नंतर स्वतंत्र <strong>App Trading ID</strong>
+              • Dedicated <strong>App Trading ID</strong> after approval
             </div>
           </div>
           <button class="btn btn-primary" type="button" onclick="openPayModal('${esc(p.code)}')">Choose This Plan</button>
@@ -608,7 +608,7 @@
       selectedPlan = CONFIG.PLANS.find((p) => p.code === planCode);
       if (!selectedPlan) return;
       $("modalPlanTitle").textContent = selectedPlan.name + " — " + inr(selectedPlan.fee);
-      $("modalPlanDesc").textContent = "खालील UPI ID वर " + inr(selectedPlan.fee) + " पाठवून तुमचा UTR / Transaction ID सबमिट करा.";
+      $("modalPlanDesc").textContent = "Send " + inr(selectedPlan.fee) + " to the UPI ID below and submit your UTR / Transaction ID.";
       $("utrInput").value = "";
       $("noteInput").value = "";
       $("payModal").classList.remove("hidden");
@@ -634,10 +634,10 @@
       });
 
       btn.disabled = false;
-      if (error) return showMsg("ऑर्डर सबमिट एरर: " + error.message, "err");
+      if (error) return showMsg("Order submission error: " + error.message, "err");
 
       $("payModal").classList.add("hidden");
-      showMsg("पेमेंट UTR सबमिट झाला! Admin Approval होताच तुमचा नवीन Trading ID 'My Trading IDs' मध्ये दिसेल.", "ok");
+      showMsg("Payment UTR submitted! Once approved by Admin, your Trading ID will appear in My Trading IDs.", "ok");
       await loadMyOrders();
       if (currentProfile?.is_admin) await loadAdminOrders();
     });
@@ -653,14 +653,14 @@
         .order("created_at", { ascending: false });
 
       if (error) {
-        $("accountsList").innerHTML = `<p class="muted">डेटा लोड करताना एरर: ${esc(error.message)}</p>`;
+        $("accountsList").innerHTML = `<p class="muted">Error loading data: ${esc(error.message)}</p>`;
         return;
       }
 
       if (!data || data.length === 0) {
         $("accountsList").innerHTML = `
           <div class="alert alert-info" style="grid-column:1/-1;">
-            सध्या कोणताही मंजूर Trading ID नाही. <strong>'Buy New Plan'</strong> टॅबमधून Plan निवडून UPI UTR सबमिट करा. Payment Approval होताच तुमचा स्वतंत्र App Trading ID व Password येथे दिसेल.
+            No approved Trading ID yet. Select a plan from <strong>Buy New Plan</strong> and submit your UPI UTR. Once approved, your Trading ID and password will appear here.
           </div>`;
         return;
       }
@@ -674,7 +674,7 @@
             <div class="acc-head">
               <div>
                 <strong>${esc(acc.plan_name)}</strong>
-                <div class="muted" style="font-size:0.78rem;">तयार Date: ${new Date(acc.created_at).toLocaleDateString("mr-IN")}</div>
+                <div class="muted" style="font-size:0.78rem;">Created Date: ${new Date(acc.created_at).toLocaleDateString("en-IN")}</div>
               </div>
               <span class="badge badge-${esc(acc.status)}">${esc(acc.status)}</span>
             </div>
@@ -693,18 +693,18 @@
                   <div class="cred-val" id="${passId}" data-real="${esc(acc.trading_password)}" data-shown="0">••••••••</div>
                 </div>
                 <div style="display:flex; gap:6px;">
-                  <button class="btn btn-outline btn-sm" type="button" onclick="togglePass('${passId}', this)">पहा</button>
+                  <button class="btn btn-outline btn-sm" type="button" onclick="togglePass('${passId}', this)">Show</button>
                   <button class="btn btn-outline btn-sm" type="button" onclick="copyText('${esc(acc.trading_password)}', this)">Copy</button>
                 </div>
               </div>
             </div>
 
             <div style="display:flex; justify-content:space-between; font-size:0.88rem; margin-top:8px;">
-              <span class="muted">सध्याचा बॅलन्स:</span>
+              <span class="muted">Current Balance:</span>
               <strong>${inr(acc.current_balance)}</strong>
             </div>
             <div style="display:flex; justify-content:space-between; font-size:0.88rem; margin-top:4px;">
-              <span class="muted">नफा / तोटा (P&L):</span>
+              <span class="muted">Profit / Loss (P&L):</span>
               <strong style="color:${pnlColor};">${pnl >= 0 ? "+" : ""}${inr(pnl)}</strong>
             </div>
           </div>
@@ -718,7 +718,7 @@
       const shown = el.dataset.shown === "1";
       el.textContent = shown ? "••••••••" : el.dataset.real;
       el.dataset.shown = shown ? "0" : "1";
-      btn.textContent = shown ? "पहा" : "लपवा";
+      btn.textContent = shown ? "Show" : "Hide";
     };
 
     // =========================================================================
@@ -732,13 +732,13 @@
         .order("created_at", { ascending: false });
 
       if (error || !data || data.length === 0) {
-        $("ordersTableBody").innerHTML = `<tr><td colspan="5" class="muted">अजून कोणतीही ऑर्डर नाही.</td></tr>`;
+        $("ordersTableBody").innerHTML = `<tr><td colspan="5" class="muted">No orders yet.</td></tr>`;
         return;
       }
 
       $("ordersTableBody").innerHTML = data.map((o) => `
         <tr>
-          <td>${new Date(o.created_at).toLocaleDateString("mr-IN")}</td>
+          <td>${new Date(o.created_at).toLocaleDateString("en-IN")}</td>
           <td>${esc(o.plan_name)}</td>
           <td>${inr(o.fee_amount)}</td>
           <td><code>${esc(o.payment_utr)}</code></td>
@@ -760,12 +760,12 @@
         .order("created_at", { ascending: false });
 
       if (error) {
-        $("adminOrdersBody").innerHTML = `<tr><td colspan="5" class="muted">एरर: ${esc(error.message)}</td></tr>`;
+        $("adminOrdersBody").innerHTML = `<tr><td colspan="5" class="muted">Error: ${esc(error.message)}</td></tr>`;
         return;
       }
 
       if (!data || data.length === 0) {
-        $("adminOrdersBody").innerHTML = `<tr><td colspan="5" class="muted">कोणत्याही पेमेंट विनंत्या नाहीत.</td></tr>`;
+        $("adminOrdersBody").innerHTML = `<tr><td colspan="5" class="muted">No payment requests pending.</td></tr>`;
         return;
       }
 
@@ -776,7 +776,7 @@
                <button class="btn btn-primary btn-sm" type="button" onclick="adminApprove('${esc(o.id)}', this)">Approve</button>
                <button class="btn btn-danger btn-sm" type="button" onclick="adminReject('${esc(o.id)}', this)">Reject</button>
              </div>`
-          : `<span class="muted">पूर्ण झाले</span>`;
+          : `<span class="muted">Completed</span>`;
 
         return `
           <tr>
@@ -800,27 +800,27 @@
     }
 
     window.adminApprove = async function (orderId, btn) {
-      if (!confirm("पेमेंट मिळाल्याची खात्री आहे का? Approve केल्यावर Userचा नवीन Trading ID व Password तयार होईल.")) return;
+      if (!confirm("Confirm payment received? Approving will generate a new Trading ID and password for the user.")) return;
       btn.disabled = true;
       const { data, error } = await window.sb.rpc("approve_plan_order", { p_order_id: orderId });
       if (error) {
         btn.disabled = false;
-        return showMsg("Approve एरर: " + error.message, "err");
+        return showMsg("Approve Error: " + error.message, "err");
       }
-      showMsg(`मंजूर झाले! नवीन Trading ID: ${data.login_id} | Password: ${data.trading_password}`, "ok");
+      showMsg(`Approved! New Trading ID: ${data.login_id} | Password: ${data.trading_password}`, "ok");
       await Promise.all([loadAdminOrders(), loadMyAccounts(), loadMyOrders()]);
     };
 
     window.adminReject = async function (orderId, btn) {
-      const reason = prompt("Reject करण्याचे कारण लिहा:", "UPI UTR सापडला नाही / पेमेंट अपूर्ण");
+      const reason = prompt("Enter rejection reason:", "UPI UTR not found / incomplete payment");
       if (reason === null) return;
       btn.disabled = true;
       const { error } = await window.sb.rpc("reject_plan_order", { p_order_id: orderId, p_reason: reason });
       if (error) {
         btn.disabled = false;
-        return showMsg("Reject एरर: " + error.message, "err");
+        return showMsg("Reject Error: " + error.message, "err");
       }
-      showMsg("ऑर्डर Reject केली आहे.", "info");
+      showMsg("Order rejected.", "info");
       await Promise.all([loadAdminOrders(), loadMyOrders()]);
     };
 
