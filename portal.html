@@ -426,7 +426,7 @@
       const email = $("loginEmail").value.trim();
       const password = $("loginPass").value;
       const { data, error } = await window.sb.auth.signInWithPassword({ email, password });
-      if (error) return showMsg("लॉगिन अयशस्वी: " + error.message, "err");
+      if (error) return showMsg("Login अयशस्वी: " + error.message, "err");
       await loadPortal(data.user);
     });
 
@@ -447,7 +447,7 @@
       if (error) return showMsg("रजिस्ट्रेशन एरर: " + error.message, "err");
 
       if (!data.session) {
-        showMsg("रजिस्ट्रेशन झाले! कृपया तुमचा ईमेल व्हेरिफाय करा आणि नंतर Login.", "ok");
+        showMsg("रजिस्ट्रेशन झाले! कृपया तुमचा Email व्हेरिफाय करा आणि नंतर Login.", "ok");
         $("tabLogin").click();
       } else {
         showMsg("खाते यशस्वीरित्या तयार झाले!", "ok");
@@ -754,5 +754,5 @@
       }
     })();
   </script>
-<script src="./portal-analytics.js?v=38"></script></body>
+<script src="./portal-analytics.js?v=41"></script></body>
 </html>
