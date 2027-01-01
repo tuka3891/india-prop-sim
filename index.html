@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IndiaProp Sim | भारतीय मार्केट प्रॉप ट्रेडिंग प्लॅटफॉर्म</title>
+  <title>IndiaProp Sim | Indian Market Prop Trading Platform</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0b1120" />
 
-  <!-- १. Guard (App मध्ये वेबसाइट उघडल्यास थेट Trading App वर पाठवतो) -->
+  <!-- १. Guard (Redirects to Trading App if opened inside Android WebView) -->
   <script src="./app-guard.js"></script>
-  <!-- २. Supabase लायब्ररी आणि कनेक्शन -->
+  <!-- २. Supabase library and client connection -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase-client.js"></script>
 
@@ -349,8 +349,8 @@
     <!-- ==================== APP-ONLY REDIRECT BANNER ==================== -->
     <div id="ipsAppOnlyBanner" class="app-only-banner">
       <div>
-        <strong data-i18n="app_only_title">ट्रेडिंग टर्मिनल फक्त Android App मध्ये चालते!</strong><br />
-        <span data-i18n="app_only_desc">वेबसाइट पोर्टलवरून Plan निवडा व तुमचा Trading ID मिळवा, आणि ट्रेडिंगसाठी Android App Download.</span>
+        <strong data-i18n="app_only_title">Trading terminal runs only inside the Android App!</strong><br />
+        <span data-i18n="app_only_desc">Choose a plan in the portal to get your Trading ID, and download the Android App to trade.</span>
       </div>
       <a id="bannerApkBtn" href="#" class="btn btn-blue btn-sm" target="_blank" rel="noopener" data-i18n="btn_apk_full">
         ⬇ Android App Download (.APK)
@@ -360,30 +360,30 @@
     <!-- ==================== HERO SECTION ==================== -->
     <section class="hero">
       <div class="hero-pill" data-i18n="hero_pill">Nifty 50 · Index Futures · Option Chain · Cloud Sync</div>
-      <h1 data-i18n="hero_title">भारतीय मार्केटसाठी प्रॉप ट्रेडिंग इव्हॅल्युएशन प्लॅटफॉर्म</h1>
+      <h1 data-i18n="hero_title">Prop Trading Evaluation Platform for Indian Markets</h1>
       <p data-i18n="hero_sub">
-        वेबसाइटवर एकच मुख्य Client Portal अकाउंट तयार करा. प्रत्येक मंजूर Planसाठी स्वतंत्र Android Trading ID व Password मिळवा आणि थेट Android App मध्ये ट्रेड करा.
+        Create one main Client Portal account on the website. Receive a separate Android Trading ID and password for each approved plan, then trade in the Android App.
       </p>
 
       <div class="hero-cta">
         <a id="heroPortalBtn" href="./portal.html" class="btn btn-primary" data-i18n="btn_hero_portal">
-          Client Portal Login (Trading IDs पहा)
+          Client Portal Login (View Trading IDs)
         </a>
         <a href="./portal.html?tab=register" class="btn btn-outline" data-i18n="btn_hero_register">
-          नवीन खाते तयार करा
+          Create Account
         </a>
         <a id="heroApkBtn" href="#" class="btn btn-blue" target="_blank" rel="noopener" data-i18n="btn_apk_full">
           ⬇ Android App Download (.APK)
         </a>
       </div>
       <div class="hero-note" data-i18n="hero_note">
-        वेबसाइटवर Plan्स व पेमेंट अप्रूव्हल · Android App मध्ये फक्त फुल-स्क्रीन ट्रेडिंग टर्मिनल
+        Plans & payment approval on web · Full-screen trading terminal in the Android App
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-val">8% / 5%</div>
-          <div class="stat-lbl" data-i18n="stat_targets">Phase 1 & Phase 2 टार्गेट</div>
+          <div class="stat-lbl" data-i18n="stat_targets">Phase 1 & Phase 2 Targets</div>
         </div>
         <div class="stat-card">
           <div class="stat-val">4% / 8%</div>
@@ -403,24 +403,24 @@
     <!-- ==================== HOW IT WORKS ==================== -->
     <section class="block" id="how-it-works">
       <div class="sec-head">
-        <h2 data-i18n="how_title">How does this work? (३ सोप्या पायऱ्या)</h2>
-        <p data-i18n="how_sub">वेबसाइटवर All Plan्स एकाच Emailखाली आणि प्रत्येक Planसाठी स्वतंत्र App Login.</p>
+        <h2 data-i18n="how_title">How does this work? (3 Simple Steps)</h2>
+        <p data-i18n="how_sub">All plans under one email on the web, with separate app credentials per plan.</p>
       </div>
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-num">1</div>
-          <h3 data-i18n="step1_title">वेबसाइटवर रजिस्ट्रेशन करा</h3>
-          <p data-i18n="step1_desc">तुमच्या Email आणि Passwordने Client Portal मध्ये एकदाच मुख्य खाते तयार करा.</p>
+          <h3 data-i18n="step1_title">Register on the Website</h3>
+          <p data-i18n="step1_desc">Create your main Client Portal account once using your email and password.</p>
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
-          <h3 data-i18n="step2_title">Plan निवडा व UPI UTR सबमिट करा</h3>
-          <p data-i18n="step2_desc">योग्य कॅपिटल Plan निवडून UPI पेमेंट करा. Payment Approval होताच नवीन Trading ID (IPS-10001...) तयार होतो.</p>
+          <h3 data-i18n="step2_title">Select Plan & Submit UPI UTR</h3>
+          <p data-i18n="step2_desc">Pay via UPI for your chosen capital plan. Once approved, a Trading ID (IPS-10001...) is issued.</p>
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
-          <h3 data-i18n="step3_title">Android App मध्ये ट्रेड करा</h3>
-          <p data-i18n="step3_desc">मिळालेला Trading ID व Password वापरून Android App मध्ये Login. तुमचा प्रत्येक ट्रेड लाईव्ह क्लाउडवर सिंक होतो.</p>
+          <h3 data-i18n="step3_title">Trade in the Android App</h3>
+          <p data-i18n="step3_desc">Log in to the Android App with your issued Trading ID and password. Every trade syncs live to the cloud.</p>
         </div>
       </div>
     </section>
@@ -428,8 +428,8 @@
     <!-- ==================== EVALUATION PLANS ==================== -->
     <section class="block" id="plans">
       <div class="sec-head">
-        <h2 data-i18n="plans_title">2-Step इव्हॅल्युएशन Plan्स</h2>
-        <p data-i18n="plans_sub">प्रत्येक नवीन Planसाठी Payment Approval नंतर स्वतंत्र App Trading ID व Password मिळेल.</p>
+        <h2 data-i18n="plans_title">2-Step Evaluation Plans</h2>
+        <p data-i18n="plans_sub">Each approved plan receives its own Android App Trading ID and password.</p>
       </div>
 
       <div class="plans-grid">
@@ -438,13 +438,13 @@
           <div>
             <div class="plan-name">₹1 Lakh Evaluation</div>
             <div class="plan-cap">₹1,00,000</div>
-            <div class="plan-fee" data-i18n="fee_1l">Fee: ₹999 (एकदाच)</div>
+            <div class="plan-fee" data-i18n="fee_1l">Fee: ₹999 (One-time)</div>
             <ul class="plan-list">
-              <li><span data-i18n="pl_p1">Phase 1 टार्गेट</span><strong>8% (₹8,000)</strong></li>
-              <li><span data-i18n="pl_p2">Phase 2 टार्गेट</span><strong>5% (₹5,000)</strong></li>
+              <li><span data-i18n="pl_p1">Phase 1 Target</span><strong>8% (₹8,000)</strong></li>
+              <li><span data-i18n="pl_p2">Phase 2 Target</span><strong>5% (₹5,000)</strong></li>
               <li><span data-i18n="pl_dd">Daily / Max DD</span><strong>4% / 8%</strong></li>
-              <li><span data-i18n="pl_days">किमान Days</span><strong>4 Days</strong></li>
-              <li><span data-i18n="pl_lots">कमाल F&O लॉट्स</span><strong>2 Lots</strong></li>
+              <li><span data-i18n="pl_days">Min Trading Days</span><strong>4 Days</strong></li>
+              <li><span data-i18n="pl_lots">Max F&O Lots</span><strong>2 Lots</strong></li>
               <li><span data-i18n="pl_split">Profit Split</span><strong>80%</strong></li>
             </ul>
           </div>
@@ -453,17 +453,17 @@
 
         <!-- Plan 2 (Popular) -->
         <div class="plan-card popular">
-          <div class="pop-tag" data-i18n="tag_popular">लोकप्रिय</div>
+          <div class="pop-tag" data-i18n="tag_popular">Popular</div>
           <div>
             <div class="plan-name">₹5 Lakh Evaluation</div>
             <div class="plan-cap">₹5,00,000</div>
-            <div class="plan-fee" data-i18n="fee_5l">Fee: ₹2,499 (एकदाच)</div>
+            <div class="plan-fee" data-i18n="fee_5l">Fee: ₹2,499 (One-time)</div>
             <ul class="plan-list">
-              <li><span data-i18n="pl_p1">Phase 1 टार्गेट</span><strong>8% (₹40,000)</strong></li>
-              <li><span data-i18n="pl_p2">Phase 2 टार्गेट</span><strong>5% (₹25,000)</strong></li>
+              <li><span data-i18n="pl_p1">Phase 1 Target</span><strong>8% (₹40,000)</strong></li>
+              <li><span data-i18n="pl_p2">Phase 2 Target</span><strong>5% (₹25,000)</strong></li>
               <li><span data-i18n="pl_dd">Daily / Max DD</span><strong>4% / 8%</strong></li>
-              <li><span data-i18n="pl_days">किमान Days</span><strong>4 Days</strong></li>
-              <li><span data-i18n="pl_lots">कमाल F&O लॉट्स</span><strong>5 Lots</strong></li>
+              <li><span data-i18n="pl_days">Min Trading Days</span><strong>4 Days</strong></li>
+              <li><span data-i18n="pl_lots">Max F&O Lots</span><strong>5 Lots</strong></li>
               <li><span data-i18n="pl_split">Profit Split</span><strong>80%</strong></li>
             </ul>
           </div>
@@ -475,13 +475,13 @@
           <div>
             <div class="plan-name">₹10 Lakh Evaluation</div>
             <div class="plan-cap">₹10,00,000</div>
-            <div class="plan-fee" data-i18n="fee_10l">Fee: ₹4,499 (एकदाच)</div>
+            <div class="plan-fee" data-i18n="fee_10l">Fee: ₹4,499 (One-time)</div>
             <ul class="plan-list">
-              <li><span data-i18n="pl_p1">Phase 1 टार्गेट</span><strong>8% (₹80,000)</strong></li>
-              <li><span data-i18n="pl_p2">Phase 2 टार्गेट</span><strong>5% (₹50,000)</strong></li>
+              <li><span data-i18n="pl_p1">Phase 1 Target</span><strong>8% (₹80,000)</strong></li>
+              <li><span data-i18n="pl_p2">Phase 2 Target</span><strong>5% (₹50,000)</strong></li>
               <li><span data-i18n="pl_dd">Daily / Max DD</span><strong>4% / 8%</strong></li>
-              <li><span data-i18n="pl_days">किमान Days</span><strong>4 Days</strong></li>
-              <li><span data-i18n="pl_lots">कमाल F&O लॉट्स</span><strong>10 Lots</strong></li>
+              <li><span data-i18n="pl_days">Min Trading Days</span><strong>4 Days</strong></li>
+              <li><span data-i18n="pl_lots">Max F&O Lots</span><strong>10 Lots</strong></li>
               <li><span data-i18n="pl_split">Profit Split</span><strong>80%</strong></li>
             </ul>
           </div>
@@ -493,13 +493,13 @@
           <div>
             <div class="plan-name">₹25 Lakh Evaluation</div>
             <div class="plan-cap">₹25,00,000</div>
-            <div class="plan-fee" data-i18n="fee_25l">Fee: ₹8,999 (एकदाच)</div>
+            <div class="plan-fee" data-i18n="fee_25l">Fee: ₹8,999 (One-time)</div>
             <ul class="plan-list">
-              <li><span data-i18n="pl_p1">Phase 1 टार्गेट</span><strong>8% (₹2,00,000)</strong></li>
-              <li><span data-i18n="pl_p2">Phase 2 टार्गेट</span><strong>5% (₹1,25,000)</strong></li>
+              <li><span data-i18n="pl_p1">Phase 1 Target</span><strong>8% (₹2,00,000)</strong></li>
+              <li><span data-i18n="pl_p2">Phase 2 Target</span><strong>5% (₹1,25,000)</strong></li>
               <li><span data-i18n="pl_dd">Daily / Max DD</span><strong>4% / 8%</strong></li>
-              <li><span data-i18n="pl_days">किमान Days</span><strong>4 Days</strong></li>
-              <li><span data-i18n="pl_lots">कमाल F&O लॉट्स</span><strong>20 Lots</strong></li>
+              <li><span data-i18n="pl_days">Min Trading Days</span><strong>4 Days</strong></li>
+              <li><span data-i18n="pl_lots">Max F&O Lots</span><strong>20 Lots</strong></li>
               <li><span data-i18n="pl_split">Profit Split</span><strong>80%</strong></li>
             </ul>
           </div>
@@ -511,25 +511,25 @@
     <!-- ==================== TRADING RULES ==================== -->
     <section class="block" id="rules">
       <div class="sec-head">
-        <h2 data-i18n="rules_title">मुख्य ट्रेडिंग नियम (Trading Rules)</h2>
-        <p data-i18n="rules_sub">शिस्तबद्ध आणि पारदर्शक इव्हॅल्युएशनसाठी All नियम Autoमॅटिक सिस्टीमद्वारे तपासले जातात.</p>
+        <h2 data-i18n="rules_title">Core Trading Rules</h2>
+        <p data-i18n="rules_sub">All rules are checked automatically for disciplined, transparent evaluations.</p>
       </div>
       <div class="rules-grid">
         <div class="rule-item">
           <h4 data-i18n="r1_t">4% Daily & 8% Static Max Drawdown</h4>
-          <p data-i18n="r1_d">Daily Loss Daysाच्या सुरुवातीच्या Balance किंवा Equity (जे जास्त असेल) त्यावरून आणि Max Loss मूळ भांडवलावरून मोजला जातो.</p>
+          <p data-i18n="r1_d">Daily Loss is measured from the start-of-day Balance or Equity (whichever is higher), and Max Loss from initial capital.</p>
         </div>
         <div class="rule-item">
           <h4 data-i18n="r2_t">40% Best Day Consistency Rule</h4>
-          <p data-i18n="r2_d">कोणत्याही एका Daysाचा नफा एकूण नफ्याच्या 40% पेक्षा जास्त नसावा. यामुळे सातत्यपूर्ण ट्रेडिंगला प्राधान्य मिळते.</p>
+          <p data-i18n="r2_d">No single day's profit may exceed 40% of total profit, encouraging consistency.</p>
         </div>
         <div class="rule-item">
           <h4 data-i18n="r3_t">2-Minute Minimum Hold Rule</h4>
-          <p data-i18n="r3_d">किमान 2 मिनिटे होल्ड केलेल्या ट्रेड्सचाच नफा ग्राह्य धरला जातो; 2 मिनिटांखालील टिक-स्कॅल्पिंगचा नफा शून्य धरला जातो.</p>
+          <p data-i18n="r3_d">Only trades held for at least 2 minutes count toward profit; sub-2-minute scalps count as zero.</p>
         </div>
         <div class="rule-item">
           <h4 data-i18n="r4_t">3:15 PM IST Auto Square-Off</h4>
-          <p data-i18n="r4_d">ओव्हरनाईट गॅप रिस्क टाळण्यासाठी दुपारी 3:15 PM IST ला All ओपन पोझिशन्स आपोआप बंद केल्या जातात.</p>
+          <p data-i18n="r4_d">All open positions auto-square off at 3:15 PM IST to avoid overnight gap risk.</p>
         </div>
       </div>
     </section>
@@ -537,9 +537,9 @@
     <!-- ==================== ANDROID APK DOWNLOAD BOX ==================== -->
     <section class="apk-box">
       <div>
-        <h3 data-i18n="apk_box_title">फक्त Android App मध्ये ट्रेडिंग टर्मिनल</h3>
+        <h3 data-i18n="apk_box_title">Trading Terminal in Android App Only</h3>
         <p data-i18n="apk_box_desc">
-          Nifty 50 शेअर्स, Index Futures, Option Chain, SL/TP, इक्विटी कर्व्ह आणि सर्टिफिकेट्ससह फुल-स्क्रीन Android App Download आणि तुमच्या मंजूर Trading ID ने Login.
+          Download the full-screen Android App with Nifty 50 stocks, index futures, option chain, SL/TP, equity curve, and certificates, then sign in with your Trading ID.
         </p>
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -554,84 +554,84 @@
   </main>
 
   <footer>
-    <p data-i18n="footer_txt">© 2026 IndiaProp Sim · वेबसाइट फक्त रजिस्ट्रेशन, Plan्स आणि Client Portal साठी आहे; ट्रेडिंग फक्त अधिकृत Android App मध्ये चालते.</p>
+    <p data-i18n="footer_txt">© 2026 IndiaProp Sim · Website is for registration, plans, and Client Portal; trading runs in the Android App.</p>
   </footer>
 
   <script>
     (function () {
       const APK_URL = "https://github.com/tuka3891/india-prop-sim/raw/main/india-prop-sim.apk";
 
-      // All APK Download लिंक्स सेट करा
+      // Set all APK download links
       ["navApkBtn", "bannerApkBtn", "heroApkBtn", "bottomApkBtn"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.href = APK_URL;
       });
 
-      // १. ब्राउझरमधून dashboard/login उघडण्याचा प्रयत्न केल्यास नोटीस बॅनर दाखवा
+      // १. Show notice banner if dashboard/login is opened in browser
       const params = new URLSearchParams(window.location.search);
       if (params.get("app_only") === "1") {
         const banner = document.getElementById("ipsAppOnlyBanner");
         if (banner) banner.classList.add("show");
       }
 
-      // २. भाषा (मराठी / English) सपोर्ट
+      // २. Language (English) support
       const I18N = {
         mr: {
-          page_title: "IndiaProp Sim | भारतीय मार्केट प्रॉप ट्रेडिंग प्लॅटफॉर्म",
+          page_title: "IndiaProp Sim | Indian Market Prop Trading Platform",
           nav_badge: "Client Portal",
           btn_portal_login: "Client Portal Login",
-          btn_portal_logged: "माझे पोर्टल उघडा",
+          btn_portal_logged: "Open My Portal",
           btn_register: "Register",
           btn_apk_short: "⬇ Android App",
           btn_apk_full: "⬇ Android App Download (.APK)",
-          app_only_title: "ट्रेडिंग टर्मिनल फक्त Android App मध्ये चालते!",
-          app_only_desc: "वेबसाइट पोर्टलवरून Plan निवडा व तुमचा Trading ID मिळवा, आणि ट्रेडिंगसाठी Android App Download.",
+          app_only_title: "Trading terminal runs only inside the Android App!",
+          app_only_desc: "Choose a plan in the portal to get your Trading ID, and download the Android App to trade.",
           hero_pill: "Nifty 50 · Index Futures · Option Chain · Cloud Sync",
-          hero_title: "भारतीय मार्केटसाठी प्रॉप ट्रेडिंग इव्हॅल्युएशन प्लॅटफॉर्म",
-          hero_sub: "वेबसाइटवर एकच मुख्य Client Portal अकाउंट तयार करा. प्रत्येक मंजूर Planसाठी स्वतंत्र Android Trading ID व Password मिळवा आणि थेट Android App मध्ये ट्रेड करा.",
-          btn_hero_portal: "Client Portal Login (Trading IDs पहा)",
-          btn_hero_portal_logged: "माझे Client Portal उघडा (Trading IDs पहा)",
-          btn_hero_register: "नवीन खाते तयार करा",
-          hero_note: "वेबसाइटवर Plan्स व पेमेंट अप्रूव्हल · Android App मध्ये फक्त फुल-स्क्रीन ट्रेडिंग टर्मिनल",
-          stat_targets: "Phase 1 & Phase 2 टार्गेट",
+          hero_title: "Prop Trading Evaluation Platform for Indian Markets",
+          hero_sub: "Create one main Client Portal account on the website. Receive a separate Android Trading ID and password for each approved plan, then trade in the Android App.",
+          btn_hero_portal: "Client Portal Login (View Trading IDs)",
+          btn_hero_portal_logged: "Open My Client Portal (View Trading IDs)",
+          btn_hero_register: "Create Account",
+          hero_note: "Plans & payment approval on web · Full-screen trading terminal in the Android App",
+          stat_targets: "Phase 1 & Phase 2 Targets",
           stat_dd: "Daily & Static Max DD",
           stat_split: "Profit Split",
           stat_cons: "Best Day Consistency",
-          how_title: "How does this work? (३ सोप्या पायऱ्या)",
-          how_sub: "वेबसाइटवर All Plan्स एकाच Emailखाली आणि प्रत्येक Planसाठी स्वतंत्र App Login.",
-          step1_title: "वेबसाइटवर रजिस्ट्रेशन करा",
-          step1_desc: "तुमच्या Email आणि Passwordने Client Portal मध्ये एकदाच मुख्य खाते तयार करा.",
-          step2_title: "Plan निवडा व UPI UTR सबमिट करा",
-          step2_desc: "योग्य कॅपिटल Plan निवडून UPI पेमेंट करा. Payment Approval होताच नवीन Trading ID (IPS-10001...) तयार होतो.",
-          step3_title: "Android App मध्ये ट्रेड करा",
-          step3_desc: "मिळालेला Trading ID व Password वापरून Android App मध्ये Login. तुमचा प्रत्येक ट्रेड लाईव्ह क्लाउडवर सिंक होतो.",
-          plans_title: "2-Step इव्हॅल्युएशन Plan्स",
-          plans_sub: "प्रत्येक नवीन Planसाठी Payment Approval नंतर स्वतंत्र App Trading ID व Password मिळेल.",
-          tag_popular: "लोकप्रिय",
-          fee_1l: "Fee: ₹999 (एकदाच)",
-          fee_5l: "Fee: ₹2,499 (एकदाच)",
-          fee_10l: "Fee: ₹4,499 (एकदाच)",
-          fee_25l: "Fee: ₹8,999 (एकदाच)",
-          pl_p1: "Phase 1 टार्गेट",
-          pl_p2: "Phase 2 टार्गेट",
+          how_title: "How does this work? (3 Simple Steps)",
+          how_sub: "All plans under one email on the web, with separate app credentials per plan.",
+          step1_title: "Register on the Website",
+          step1_desc: "Create your main Client Portal account once using your email and password.",
+          step2_title: "Select Plan & Submit UPI UTR",
+          step2_desc: "Pay via UPI for your chosen capital plan. Once approved, a Trading ID (IPS-10001...) is issued.",
+          step3_title: "Trade in the Android App",
+          step3_desc: "Log in to the Android App with your issued Trading ID and password. Every trade syncs live to the cloud.",
+          plans_title: "2-Step Evaluation Plans",
+          plans_sub: "Each approved plan receives its own Android App Trading ID and password.",
+          tag_popular: "Popular",
+          fee_1l: "Fee: ₹999 (One-time)",
+          fee_5l: "Fee: ₹2,499 (One-time)",
+          fee_10l: "Fee: ₹4,499 (One-time)",
+          fee_25l: "Fee: ₹8,999 (One-time)",
+          pl_p1: "Phase 1 Target",
+          pl_p2: "Phase 2 Target",
           pl_dd: "Daily / Max DD",
-          pl_days: "किमान Days",
-          pl_lots: "कमाल F&O लॉट्स",
+          pl_days: "Min Trading Days",
+          pl_lots: "Max F&O Lots",
           pl_split: "Profit Split",
           btn_choose_plan: "Choose This Plan →",
-          rules_title: "मुख्य ट्रेडिंग नियम (Trading Rules)",
-          rules_sub: "शिस्तबद्ध आणि पारदर्शक इव्हॅल्युएशनसाठी All नियम Autoमॅटिक सिस्टीमद्वारे तपासले जातात.",
+          rules_title: "Core Trading Rules",
+          rules_sub: "All rules are checked automatically for disciplined, transparent evaluations.",
           r1_t: "4% Daily & 8% Static Max Drawdown",
-          r1_d: "Daily Loss Daysाच्या सुरुवातीच्या Balance किंवा Equity (जे जास्त असेल) त्यावरून आणि Max Loss मूळ भांडवलावरून मोजला जातो.",
+          r1_d: "Daily Loss is measured from the start-of-day Balance or Equity (whichever is higher), and Max Loss from initial capital.",
           r2_t: "40% Best Day Consistency Rule",
-          r2_d: "कोणत्याही एका Daysाचा नफा एकूण नफ्याच्या 40% पेक्षा जास्त नसावा. यामुळे सातत्यपूर्ण ट्रेडिंगला प्राधान्य मिळते.",
+          r2_d: "No single day's profit may exceed 40% of total profit, encouraging consistency.",
           r3_t: "2-Minute Minimum Hold Rule",
-          r3_d: "किमान 2 मिनिटे होल्ड केलेल्या ट्रेड्सचाच नफा ग्राह्य धरला जातो; 2 मिनिटांखालील टिक-स्कॅल्पिंगचा नफा शून्य धरला जातो.",
+          r3_d: "Only trades held for at least 2 minutes count toward profit; sub-2-minute scalps count as zero.",
           r4_t: "3:15 PM IST Auto Square-Off",
-          r4_d: "ओव्हरनाईट गॅप रिस्क टाळण्यासाठी दुपारी 3:15 PM IST ला All ओपन पोझिशन्स आपोआप बंद केल्या जातात.",
-          apk_box_title: "फक्त Android App मध्ये ट्रेडिंग टर्मिनल",
-          apk_box_desc: "Nifty 50 शेअर्स, Index Futures, Option Chain, SL/TP, इक्विटी कर्व्ह आणि सर्टिफिकेट्ससह फुल-स्क्रीन Android App Download आणि तुमच्या मंजूर Trading ID ने Login.",
-          footer_txt: "© 2026 IndiaProp Sim · वेबसाइट फक्त रजिस्ट्रेशन, Plan्स आणि Client Portal साठी आहे; ट्रेडिंग फक्त अधिकृत Android App मध्ये चालते."
+          r4_d: "All open positions auto-square off at 3:15 PM IST to avoid overnight gap risk.",
+          apk_box_title: "Trading Terminal in Android App Only",
+          apk_box_desc: "Download the full-screen Android App with Nifty 50 stocks, index futures, option chain, SL/TP, equity curve, and certificates, then sign in with your Trading ID.",
+          footer_txt: "© 2026 IndiaProp Sim · Website is for registration, plans, and Client Portal; trading runs in the Android App."
         },
         en: {
           page_title: "IndiaProp Sim | Indian Market Prop Trading Platform",
@@ -728,7 +728,7 @@
 
       applyLang(currentLang);
 
-      // ३. युजर आधीच Login असेल तर बटण मजकूर अपडेट करा
+      // ३. Update button text if user is already logged in
       if (window.sb && window.sb.auth) {
         window.sb.auth.getSession().then((res) => {
           if (res && res.data && res.data.session) {
@@ -738,7 +738,7 @@
         }).catch(() => {});
       }
 
-      // ४. Service Worker नोंदणी
+      // ४. Service Worker registration
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
           navigator.serviceWorker.register("./sw.js").catch(() => {});
