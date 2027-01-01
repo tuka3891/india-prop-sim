@@ -60,7 +60,7 @@
     .btn-err { background: #991b1b; border-color: #dc2626; color: #fff; }
     .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
 
-    .container { max-width: 1220px; margin: 22px auto; padding: 0 16px 48px; }
+    .container { max-width: 1240px; margin: 22px auto; padding: 0 16px 48px; }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -98,6 +98,7 @@
     .kpi .lbl { color: var(--muted); font-size: 0.78rem; }
     .kpi .val { font-size: 1.35rem; font-weight: 700; margin-top: 4px; }
 
+    .section-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -125,7 +126,7 @@
       color: var(--text);
       padding: 8px 12px;
       border-radius: 8px;
-      min-width: 240px;
+      min-width: 250px;
       font-size: 0.86rem;
     }
 
@@ -181,7 +182,7 @@
     <!-- Admin Login -->
     <section id="loginSection" class="card auth-box">
       <h2 style="margin-bottom:6px;">Admin Sign In</h2>
-      <p class="muted" style="margin-bottom:10px;">Sign in with an authorized ADMIN account to approve UPI UTR orders and issue App Trading IDs.</p>
+      <p class="muted" style="margin-bottom:10px;">Sign in with an authorized ADMIN account to approve UPI UTR orders and manage App Trading IDs.</p>
       <form id="adminLoginForm">
         <label for="adminEmail">Email</label>
         <input id="adminEmail" type="email" required placeholder="tuka3891@gmail.com" />
@@ -208,7 +209,13 @@
         <div class="kpi"><div class="lbl">Collected Fees (Est.)</div><div class="val" id="kpiRevenue">₹0</div></div>
       </div>
 
-      <div class="card">
+      <div class="section-tabs" id="viewTabs">
+        <button class="tab active" data-view="orders" type="button">Orders & UPI Approvals</button>
+        <button class="tab" data-view="accounts" type="button">Trading IDs & Users</button>
+      </div>
+
+      <!-- Orders View -->
+      <div class="card" id="ordersCard">
         <div class="toolbar">
           <div class="tabs" id="statusTabs">
             <button class="tab active" data-status="all" type="button">All</button>
@@ -216,7 +223,7 @@
             <button class="tab" data-status="approved" type="button">Approved</button>
             <button class="tab" data-status="rejected" type="button">Rejected</button>
           </div>
-          <input id="searchInput" class="search" type="search" placeholder="Search email, name, UTR, plan..." />
+          <input id="searchOrders" class="search" type="search" placeholder="Search email, name, UTR, plan..." />
         </div>
 
         <div class="table-wrap">
@@ -237,14 +244,42 @@
           </table>
         </div>
       </div>
+
+      <!-- Trading Accounts View -->
+      <div class="card hidden" id="accountsCard">
+        <div class="toolbar">
+          <div class="muted">Issued Android App Trading IDs (`IPS-...`) & Balances</div>
+          <input id="searchAccounts" class="search" type="search" placeholder="Search Trading ID, email, plan..." />
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Created</th>
+                <th>Trading ID</th>
+                <th>Password</th>
+                <th>Plan / Stage</th>
+                <th>Balance / P&L</th>
+                <th>Copy</th>
+              </tr>
+            </thead>
+            <tbody id="accountsBody">
+              <tr><td colspan="6" class="muted">Loading accounts...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
   </main>
 
   <script>
     (() => {
       const $ = (id) => document.getElementById(id);
+      let currentView = "orders";
       let currentStatus = "all";
       let allOrders = [];
+      let allAccounts = [];
 
       function showMsg(text, type = "info") {
         const box = $("msgBox");
@@ -274,20 +309,33 @@
         return `<span class="badge b-pending">PENDING</span>`;
       }
 
+      window.copyVal = async function (text, btn) {
+        try {
+          await navigator.clipboard.writeText(text);
+          if (btn) {
+            const old = btn.textContent;
+            btn.textContent = "Copied";
+            setTimeout(() => { btn.textContent = old; }, 1200);
+          }
+        } catch (_) {
+          prompt("Copy value:", text);
+        }
+      };
+
       function renderKPIs() {
         const pending = allOrders.filter((o) => o.status === "pending").length;
-        const approvedRows = allOrders.filter((o) => o.status === "approved");
+        const approvedOrders = allOrders.filter((o) => o.status === "approved");
         const rejected = allOrders.filter((o) => o.status === "rejected").length;
-        const revenue = approvedRows.reduce((sum, o) => sum + Number(o.fee || 0), 0);
+        const revenue = approvedOrders.reduce((sum, o) => sum + Number(o.fee || 0), 0);
 
         $("kpiPending").textContent = pending;
-        $("kpiApproved").textContent = approvedRows.length;
+        $("kpiApproved").textContent = allAccounts.length || approvedOrders.length;
         $("kpiRejected").textContent = rejected;
         $("kpiRevenue").textContent = inr(revenue);
       }
 
-      function renderTable() {
-        const q = ($("searchInput").value || "").trim().toLowerCase();
+      function renderOrders() {
+        const q = ($("searchOrders").value || "").trim().toLowerCase();
         const rows = allOrders.filter((o) => {
           if (currentStatus !== "all" && String(o.status).toLowerCase() !== currentStatus) return false;
           if (!q) return true;
@@ -334,18 +382,70 @@
         }).join("");
       }
 
-      async function loadOrders() {
-        if (!window.sb) return showMsg("Supabase client not loaded.", "err");
-        const { data, error } = await window.sb
-          .from("plan_orders")
-          .select("*")
-          .order("created_at", { ascending: false });
+      function renderAccounts() {
+        const q = ($("searchAccounts").value || "").trim().toLowerCase();
+        const rows = allAccounts.filter((a) => {
+          if (!q) return true;
+          const hay = [
+            a.login_id, a.plan_code, a.plan_name, a.stage, a.user_email, a.user_id
+          ].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
 
-        if (error) return showMsg("Failed to load orders: " + error.message, "err");
-        allOrders = Array.isArray(data) ? data : [];
+        if (!rows.length) {
+          $("accountsBody").innerHTML = `<tr><td colspan="6" class="muted">No trading accounts found.</td></tr>`;
+          return;
+        }
+
+        $("accountsBody").innerHTML = rows.map((a) => {
+          const dt = a.created_at ? new Date(a.created_at).toLocaleDateString("en-IN") : "-";
+          const pnl = Number(a.realized_pnl || 0);
+          const pnlColor = pnl >= 0 ? "#86efac" : "#fca5a5";
+          return `
+            <tr>
+              <td class="mono">${esc(dt)}</td>
+              <td>
+                <strong class="mono">${esc(a.login_id || "-")}</strong><br/>
+                <span class="muted">${esc(a.user_email || a.user_id || "")}</span>
+              </td>
+              <td class="mono">${esc(a.trading_password || "-")}</td>
+              <td>
+                <strong>${esc(a.plan_name || a.plan_code || "-")}</strong><br/>
+                <span class="muted">${esc(a.stage || "PHASE1")}</span>
+              </td>
+              <td>
+                <div>${inr(a.balance ?? a.capital ?? 0)}</div>
+                <div class="mono" style="color:${pnlColor}">P&L: ${pnl >= 0 ? "+" : ""}${inr(pnl)}</div>
+              </td>
+              <td>
+                <button class="btn btn-sm" type="button" onclick="copyVal('${esc(a.login_id || "")}', this)">Copy ID</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      async function loadData() {
+        if (!window.sb) return showMsg("Supabase client not loaded.", "err");
+
+        const [ordersRes, accountsRes] = await Promise.all([
+          window.sb.from("plan_orders").select("*").order("created_at", { ascending: false }),
+          window.sb.from("trading_accounts").select("*").order("created_at", { ascending: false }),
+        ]);
+
+        if (ordersRes.error) return showMsg("Failed to load orders: " + ordersRes.error.message, "err");
+        allOrders = Array.isArray(ordersRes.data) ? ordersRes.data : [];
+
+        if (!accountsRes.error && Array.isArray(accountsRes.data)) {
+          allAccounts = accountsRes.data;
+        } else {
+          allAccounts = [];
+        }
+
         $("lastSync").textContent = "Synced: " + new Date().toLocaleTimeString("en-IN");
         renderKPIs();
-        renderTable();
+        renderOrders();
+        renderAccounts();
       }
 
       window.approveOrder = async function (orderId) {
@@ -355,7 +455,7 @@
         const issuedId = data?.login_id || data?.[0]?.login_id || "IPS-XXXXX";
         const issuedPass = data?.trading_password || data?.[0]?.trading_password || "********";
         showMsg(`Approved! Issued Trading ID: ${issuedId} | Password: ${issuedPass}`, "ok");
-        await loadOrders();
+        await loadData();
       };
 
       window.rejectOrder = async function (orderId) {
@@ -367,7 +467,7 @@
           .eq("id", orderId);
         if (error) return showMsg("Reject failed: " + error.message, "err");
         showMsg("Order marked as rejected.", "info");
-        await loadOrders();
+        await loadData();
       };
 
       async function checkSession() {
@@ -400,7 +500,7 @@
         $("logoutBtn").classList.remove("hidden");
         $("adminTitle").textContent = `Welcome, ${profile.full_name || "Admin"}`;
         $("adminMeta").textContent = `${session.user.email} • ADMIN`;
-        await loadOrders();
+        await loadData();
       }
 
       $("adminLoginForm").addEventListener("submit", async (e) => {
@@ -418,8 +518,19 @@
         location.reload();
       });
 
-      $("refreshBtn").addEventListener("click", loadOrders);
-      $("searchInput").addEventListener("input", renderTable);
+      $("refreshBtn").addEventListener("click", loadData);
+      $("searchOrders").addEventListener("input", renderOrders);
+      $("searchAccounts").addEventListener("input", renderAccounts);
+
+      $("viewTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".tab");
+        if (!btn) return;
+        document.querySelectorAll("#viewTabs .tab").forEach((t) => t.classList.remove("active"));
+        btn.classList.add("active");
+        currentView = btn.dataset.view || "orders";
+        $("ordersCard").classList.toggle("hidden", currentView !== "orders");
+        $("accountsCard").classList.toggle("hidden", currentView !== "accounts");
+      });
 
       $("statusTabs").addEventListener("click", (e) => {
         const btn = e.target.closest(".tab");
@@ -427,7 +538,7 @@
         document.querySelectorAll("#statusTabs .tab").forEach((t) => t.classList.remove("active"));
         btn.classList.add("active");
         currentStatus = btn.dataset.status || "all";
-        renderTable();
+        renderOrders();
       });
 
       document.addEventListener("DOMContentLoaded", checkSession);
