@@ -392,7 +392,7 @@
           </div>
           <div class="pa-track"><div class="pa-fill blue" style="width:${daysPct.toFixed(1)}%"></div></div>
           <div class="pa-days">
-            ${daysDone > 0 ? tradingDays.map((d) => `<span class="pa-day-chip">${d}</span>`).join("") : `<span style="font-size:0.78rem;color:#94a3b8;">अजून कोणताही ट्रेडिंग दिवस नोंदवला गेलेला नाही.</span>`}
+            ${daysDone > 0 ? tradingDays.map((d) => `<span class="pa-day-chip">${d}</span>`).join("") : `<span style="font-size:0.78rem;color:#94a3b8;">अजून कोणताही ट्रेडिंग Days नोंदवला गेलेला नाही.</span>`}
           </div>
         </div>
 

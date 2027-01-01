@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="mr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,7 +23,7 @@
       <a href="dashboard.html" class="nav-dash-link nav-active" data-i18n="nav_dashboard">डॅशबोर्ड</a>
       <a href="login.html" class="nav-dash-link" data-i18n="nav_login">लॉगिन</a>
       <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-btn active" id="lang-mr" data-lang="mr" aria-pressed="true">मराठी</button>
+        <button type="button" class="lang-btn active" id="lang-mr" data-lang="en" aria-pressed="true">मराठी</button>
         <button type="button" class="lang-btn" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
       </div>
     </nav>
@@ -166,7 +166,7 @@
               <strong data-i18n="days_tracker_title">डेली ट्रेडिंग डेज ट्रॅकर</strong>
               <small id="days-tracker-sub"></small>
             </div>
-            <button type="button" class="btn-chip pos" id="btn-add-demo-day" data-i18n="btn_add_demo_day">+1 डेमो दिवस</button>
+            <button type="button" class="btn-chip pos" id="btn-add-demo-day" data-i18n="btn_add_demo_day">+1 डेमो Days</button>
           </div>
           <div class="meter-track compact-track"><div class="meter-fill blue" id="meter-days-fill" style="width:0%"></div></div>
           <div class="days-pills" id="trading-days-pills"></div>
@@ -177,7 +177,7 @@
         <div class="plan-compact-box">
           <div class="rule-row"><span data-i18n="lbl_model">मॉडेल</span><strong id="plan-model-name">-</strong></div>
           <div class="rule-row"><span data-i18n="lbl_stage">सध्याचा टप्पा</span><strong id="plan-stage-name" class="accent-blue">-</strong></div>
-          <div class="rule-row"><span data-i18n="lbl_split">प्रॉफिट स्प्लिट</span><strong id="plan-split-text" class="accent">-</strong></div>
+          <div class="rule-row"><span data-i18n="lbl_split">Profit Split</span><strong id="plan-split-text" class="accent">-</strong></div>
           <div class="rule-row"><span data-i18n="lbl_fee">प्लॅन नाव / ID</span><strong id="plan-fee-text">-</strong></div>
         </div>
       </div>
@@ -320,12 +320,12 @@
         <div class="filter-bar">
           <input type="text" id="stock-search" class="control-input" data-i18n-placeholder="search_placeholder" placeholder="शेअर शोधा (उदा. RELIANCE, TCS)..." />
           <select id="sector-filter" class="control-select" aria-label="Sector filter">
-            <option value="all" data-i18n="sector_all">सर्व सेक्टर्स</option>
-            <option value="bank" data-i18n="sector_bank">बँकिंग आणि फायनान्स</option>
+            <option value="all" data-i18n="sector_all">All सेक्टर्स</option>
+            <option value="bank" data-i18n="sector_bank">Banking आणि फायनान्स</option>
             <option value="it" data-i18n="sector_it">IT आणि टेलिकॉम</option>
-            <option value="auto" data-i18n="sector_auto">ऑटो</option>
-            <option value="energy" data-i18n="sector_energy">एनर्जी, इन्फ्रा आणि डिफेन्स</option>
-            <option value="fmcg" data-i18n="sector_fmcg">FMCG, फार्मा आणि रिटेल</option>
+            <option value="auto" data-i18n="sector_auto">Auto</option>
+            <option value="energy" data-i18n="sector_energy">Energy, इन्फ्रा आणि डिफेन्स</option>
+            <option value="fmcg" data-i18n="sector_fmcg">FMCG, Pharma आणि रिटेल</option>
             <option value="metals" data-i18n="sector_metals">धातू, सिमेंट आणि पेंट्स</option>
           </select>
         </div>
@@ -413,7 +413,7 @@
             <span data-i18n="tab_charges">चार्जेस सारांश</span>
           </button>
         </div>
-        <button type="button" class="btn-chip neg hidden" id="btn-close-all" data-i18n="btn_close_all">सर्व पोझिशन्स बंद करा</button>
+        <button type="button" class="btn-chip neg hidden" id="btn-close-all" data-i18n="btn_close_all">All पोझिशन्स बंद करा</button>
       </div>
 
       <div id="tab-panel-positions" class="table-scroll blotter-scroll">
@@ -542,13 +542,13 @@
       <div class="cert-actions" id="cert-actions-bar">
         <button type="button" class="cta-btn small-cta" id="btn-download-cert" data-i18n="btn_download_png">PNG डाउनलोड करा</button>
         <button type="button" class="btn-secondary" id="btn-print-cert" data-i18n="btn_print_cert">प्रिंट करा</button>
-        <button type="button" class="btn-secondary neg-btn" id="btn-clear-certs" data-i18n="btn_clear_certs">सर्व सर्टिफिकेट्स पुसा</button>
+        <button type="button" class="btn-secondary neg-btn" id="btn-clear-certs" data-i18n="btn_clear_certs">All सर्टिफिकेट्स पुसा</button>
       </div>
     </div>
   </div>
 
   <footer class="footer">
-    <p data-i18n="footer_note">IndiaProp Sim Trading Terminal · सर्व ट्रेड्स व नियम क्लाउडवर सुरक्षितपणे सिंक केले जातात.</p>
+    <p data-i18n="footer_note">IndiaProp Sim Trading Terminal · All ट्रेड्स व नियम क्लाउडवर सुरक्षितपणे सिंक केले जातात.</p>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -564,6 +564,6 @@
     }
   </script>
   
-<script src="./live-feed.js"></script>
+<script src="./live-feed.js?v=27"></script>
 </body>
 </html>

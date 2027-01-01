@@ -1,5 +1,5 @@
 // =========================================================================
-// OWNER RULE ENGINE CONFIG (तुम्ही इथून सर्व प्रॉप-फर्म नियम नियंत्रित करू शकता)
+// OWNER RULE ENGINE CONFIG (तुम्ही इथून All प्रॉप-फर्म नियम नियंत्रित करू शकता)
 // =========================================================================
 const OWNER_RULES = {
   phase1Pct: 8,
@@ -55,7 +55,7 @@ const DASH_I18N = {
     lg_equity: "इक्विटी", lg_target: "टार्गेट", lg_base: "मूळ भांडवल", lg_dd: "मॅक्स DD",
     tooltip_equity: "इक्विटी", tooltip_pnl: "Net P&L",
     stage_PHASE1: "Phase 1 इव्हॅल्युएशन", stage_PHASE2: "Phase 2 व्हेरिफिकेशन", stage_FUNDED: "Funded अकाउंट",
-    stage_sub_eval: (pct) => `टार्गेट: +${pct}%`, stage_sub_funded: (s) => `${s}% प्रॉफिट स्प्लिट`,
+    stage_sub_eval: (pct) => `टार्गेट: +${pct}%`, stage_sub_funded: (s) => `${s}% Profit Split`,
     stage_chip_current: "चालू", stage_chip_done: "उत्तीर्ण", stage_chip_locked: "लॉक", stage_chip_funded: "सक्रिय",
     risk_panel_title: "प्रॉफिट टार्गेट आणि ड्रॉडाऊन मीटर्स",
     status_active: "सक्रिय", status_warning: "सावध (75%+ वापर)", status_breached: "अकाउंट ब्रीच झाले",
@@ -69,13 +69,13 @@ const DASH_I18N = {
     funded_total_logged: "आतापर्यंत नोंदवलेले पेआउट्स",
     btn_log_payout: "पेआउट नोंदवा आणि सर्टिफिकेट घ्या",
     days_tracker_title: "डेली ट्रेडिंग डेज ट्रॅकर",
-    days_sub_zero: "0 दिवस आवश्यक — टार्गेट पूर्ण होताच लगेच पात्र.",
-    days_sub_fmt: (d, r) => `${d} / ${r} दिवस पूर्ण`,
-    btn_add_demo_day: "+1 डेमो दिवस",
-    days_empty: "अजून कोणताही ट्रेडिंग दिवस नोंदवलेला नाही.",
+    days_sub_zero: "0 Days आवश्यक — टार्गेट पूर्ण होताच लगेच पात्र.",
+    days_sub_fmt: (d, r) => `${d} / ${r} Days पूर्ण`,
+    btn_add_demo_day: "+1 डेमो Days",
+    days_empty: "अजून कोणताही ट्रेडिंग Days नोंदवलेला नाही.",
     day_sim_tag: "डेमो",
     promote_to_PHASE2: "Phase 2 वर प्रमोट व्हा →", promote_to_FUNDED: "Funded अकाउंटवर प्रमोट व्हा →",
-    lbl_model: "मॉडेल", lbl_stage: "सध्याचा टप्पा", lbl_split: "प्रॉफिट स्प्लिट", lbl_fee: "प्लॅन नाव / फी",
+    lbl_model: "मॉडेल", lbl_stage: "सध्याचा टप्पा", lbl_split: "Profit Split", lbl_fee: "प्लॅन नाव / फी",
     model_2step_name: "2-Step चॅलेंज", model_1step_name: "1-Step चॅलेंज",
     order_panel_title: "ऑर्डर बॉक्स",
     sel_empty_hint: "वॉचलिस्ट, Futures किंवा Option Chain मधून निवड करा.",
@@ -112,26 +112,26 @@ const DASH_I18N = {
     msg_sl_hit: (sym, p) => `Stop Loss ट्रिगर! ${sym} ₹${p} वर बंद झाली.`,
     msg_tp_hit: (sym, p) => `Target पूर्ण (TP)! ${sym} ₹${p} वर बुक झाली.`,
     msg_two_min_rule: (sym, sec) => `2-Minute Rule! ${sym} फक्त ${sec} सेकंदांत बंद केल्यामुळे या ट्रेडचा नफा ₹0 धरला आहे (किमान 2 मिनिटे होल्ड आवश्यक).`,
-    msg_auto_squareoff: "3:15 PM IST Auto Square-Off: ओव्हरनाईट होल्डिंग बंद असल्याने सर्व ओपन पोझिशन्स आपोआप बंद केल्या.",
-    msg_consistency_block: (pct, maxPct) => `Consistency Rule (${maxPct}%) बाकी! एका दिवसाचा नफा ${pct}% आहे. आणखी दिवस ट्रेड करून नफा विभागा.`,
+    msg_auto_squareoff: "3:15 PM IST Auto Square-Off: ओव्हरनाईट होल्डिंग बंद असल्याने All ओपन पोझिशन्स आपोआप बंद केल्या.",
+    msg_consistency_block: (pct, maxPct) => `Consistency Rule (${maxPct}%) बाकी! एका Daysाचा नफा ${pct}% आहे. आणखी Days ट्रेड करून नफा विभागा.`,
     msg_cnc_short_block: "CNC मध्ये फक्त खरेदी केलेले शेअर्स विकता येतात. शॉर्टिंगसाठी MIS निवडा.",
     msg_insufficient_margin: (r, a) => `अपुरे मार्जिन! आवश्यक: ${r}, उपलब्ध: ${a}`,
     msg_order_filled: (s, sym, q, p) => `${s} ऑर्डर पूर्ण: ${sym} (${q} @ ₹${p})`,
     msg_limit_placed: (s, sym, q, l) => `Limit पेंडिंग: ${s} ${sym} (${q} @ ₹${l})`,
     msg_limit_filled_auto: (s, sym, q, p) => `Limit ट्रिगर: ${s} ${sym} (${q} @ ₹${p})`,
     msg_pos_closed: (sym) => `${sym} पोझिशन बंद झाली.`,
-    msg_all_closed: "सर्व ओपन पोझिशन्स मार्केट भावावर बंद केल्या.",
+    msg_all_closed: "All ओपन पोझिशन्स मार्केट भावावर बंद केल्या.",
     msg_pending_cancelled: "पेंडिंग ऑर्डर रद्द केली.",
     msg_reset_done: "डेमो अकाउंट Phase 1 वर नव्याने रीसेट झाले.",
     msg_shock_applied: (pct) => `मार्केटमध्ये ${pct > 0 ? "+" : ""}${pct}% डेमो शॉक दिला — MTM/SL/TP तपासले.`,
-    msg_demo_day_added: (dt) => `चाचणीसाठी डेमो दिवस जोडला: ${dt}`,
+    msg_demo_day_added: (dt) => `चाचणीसाठी डेमो Days जोडला: ${dt}`,
     msg_promoted: (st) => `अभिनंदन! तुम्ही ${st} टप्प्यात प्रमोट झालात आणि सर्टिफिकेट तयार झाले.`,
     msg_payout_need_profit: "पेआउटसाठी अकाउंटमध्ये धन (positive) Net नफा आवश्यक आहे.",
     msg_payout_logged: (amt) => `पेआउट नोंदवले: ${amt} — सर्टिफिकेट तयार झाले!`,
-    alert_breached_daily: "डेली ड्रॉडाऊन मर्यादा (4%) ओलांडली! सर्व ओपन पोझिशन्स बंद केल्या व अकाउंट लॉक झाले.",
-    alert_breached_max: "मॅक्स ड्रॉडाऊन मर्यादा (8%) ओलांडली! सर्व ओपन पोझिशन्स बंद केल्या व अकाउंट लॉक झाले.",
-    alert_ready_promote: (c, n) => `${c} टार्गेट, दिवस आणि 40% Consistency सर्व पूर्ण! आता ${n} वर प्रमोट होऊ शकता.`,
-    alert_wait_days: (c, l) => `${c} टार्गेट पूर्ण, पण प्रमोशनसाठी अजून ${l} ट्रेडिंग दिवस बाकी आहेत.`,
+    alert_breached_daily: "डेली ड्रॉडाऊन मर्यादा (4%) ओलांडली! All ओपन पोझिशन्स बंद केल्या व अकाउंट लॉक झाले.",
+    alert_breached_max: "मॅक्स ड्रॉडाऊन मर्यादा (8%) ओलांडली! All ओपन पोझिशन्स बंद केल्या व अकाउंट लॉक झाले.",
+    alert_ready_promote: (c, n) => `${c} टार्गेट, Days आणि 40% Consistency All पूर्ण! आता ${n} वर प्रमोट होऊ शकता.`,
+    alert_wait_days: (c, l) => `${c} टार्गेट पूर्ण, पण प्रमोशनसाठी अजून ${l} ट्रेडिंग Days बाकी आहेत.`,
     alert_wait_consistency: (c, pct, maxPct) => `${c} टार्गेट पूर्ण, पण 40% Consistency Rule अडकला आहे (Best Day: ${pct}% / मर्यादा: ${maxPct}%).`,
     rule_consistency_lbl: "40% Consistency (Best Day)",
     rule_twomin_lbl: "2-Minute Rule",
@@ -146,9 +146,9 @@ const DASH_I18N = {
     watchlist_title: "Nifty 50 वॉचलिस्ट (५० शेअर्स)",
     watchlist_note: "किंमती — ऑर्डर बॉक्समध्ये लोड करण्यासाठी शेअरवर क्लिक करा.",
     search_placeholder: "शेअर शोधा (उदा. RELIANCE, TCS)...",
-    sector_all: "सर्व सेक्टर्स", sector_bank: "बँकिंग आणि फायनान्स", sector_it: "IT आणि टेलिकॉम",
-    sector_auto: "ऑटो", sector_energy: "एनर्जी, इन्फ्रा आणि डिफेन्स",
-    sector_fmcg: "FMCG, फार्मा आणि रिटेल", sector_metals: "धातू, सिमेंट आणि पेंट्स",
+    sector_all: "All सेक्टर्स", sector_bank: "Banking आणि फायनान्स", sector_it: "IT आणि टेलिकॉम",
+    sector_auto: "Auto", sector_energy: "Energy, इन्फ्रा आणि डिफेन्स",
+    sector_fmcg: "FMCG, Pharma आणि रिटेल", sector_metals: "धातू, सिमेंट आणि पेंट्स",
     th_symbol: "शेअर", th_ltp: "भाव (₹)", th_change: "बदल",
     empty_watchlist: "या शोध/सेक्टरनुसार कोणताही शेअर सापडला नाही.",
     oc_title: "Option Chain", oc_note: "CE किंवा PE भावावर क्लिक करून ऑर्डर बॉक्समध्ये निवडा.",
@@ -156,7 +156,7 @@ const DASH_I18N = {
     oc_calls: "CALLS (CE)", oc_strike: "STRIKE", oc_puts: "PUTS (PE)",
     th_oi: "OI", th_iv: "IV%", th_chg_pct: "बदल%", th_ltp_short: "LTP",
     tab_positions: "ओपन पोझिशन्स", tab_pending: "पेंडिंग ऑर्डर्स", tab_trades: "ट्रेड हिस्ट्री", tab_charges: "चार्जेस सारांश",
-    btn_close_all: "सर्व पोझिशन्स बंद करा", btn_exit: "बंद", btn_cancel: "रद्द",
+    btn_close_all: "All पोझिशन्स बंद करा", btn_exit: "बंद", btn_cancel: "रद्द",
     th_pos_symbol: "इन्स्ट्रुमेंट", th_pos_prod: "प्रॉडक्ट", th_pos_qty: "Net Qty", th_pos_avg: "सरासरी भाव",
     th_pos_ltp: "LTP", th_pos_sltp: "SL / TP", th_pos_margin: "मार्जिन", th_pos_mtm: "लाइव्ह MTM", th_action: "कृती",
     th_pend_symbol: "इन्स्ट्रुमेंट", th_pend_side: "बाजू", th_pend_prod: "प्रॉडक्ट", th_pend_qty: "Qty",
@@ -169,14 +169,14 @@ const DASH_I18N = {
     cert_modal_title: "ट्रेडर सर्टिफिकेट", cert_modal_sub: "क्लाउड-व्हेरिफाईड सर्टिफिकेट प्रिव्ह्यू.",
     cert_name_label: "सर्टिफिकेटवरील ट्रेडरचे नाव", cert_name_placeholder: "तुमचे नाव लिहा...", cert_default_trader: "ट्रेडर",
     cert_empty_msg: "अजून कोणतेही सर्टिफिकेट अनलॉक झालेले नाही. Phase 1/2 उत्तीर्ण झाल्यावर किंवा Funded पेआउट नोंदवल्यावर तयार होईल.",
-    btn_download_png: "PNG डाउनलोड करा", btn_print_cert: "प्रिंट करा", btn_clear_certs: "सर्व सर्टिफिकेट्स पुसा",
+    btn_download_png: "PNG डाउनलोड करा", btn_print_cert: "प्रिंट करा", btn_clear_certs: "All सर्टिफिकेट्स पुसा",
     cert_tab_PHASE1_PASS: "Phase 1 पास", cert_tab_PHASE2_PASS: "Phase 2 पास", cert_tab_DEMO_PAYOUT: "पेआउट",
     cert_title_PHASE1_PASS: "PHASE 1 उत्तीर्ण प्रमाणपत्र", cert_title_PHASE2_PASS: "PHASE 2 उत्तीर्ण प्रमाणपत्र", cert_title_DEMO_PAYOUT: "पेआउट प्रमाणपत्र",
     cert_subtitle: "हे प्रमाणित करण्यात येते की",
-    cert_body_pass: (st, m, cap, pnl, d) => `${m} (${cap}) मधील ${st} टप्पा ${d} दिवसांत ${pnl} Net नफ्यासह पूर्ण केला.`,
+    cert_body_pass: (st, m, cap, pnl, d) => `${m} (${cap}) मधील ${st} टप्पा ${d} Daysांत ${pnl} Net नफ्यासह पूर्ण केला.`,
     cert_body_payout: (cap, pay, sp, g) => `${cap} Funded अकाउंटवरील ${g} नफ्यातून ${sp}% स्प्लिटनुसार ${pay} पेआउट नोंदवले.`,
     cert_label_date: "दिनांक", cert_label_id: "सर्टिफिकेट ID", cert_label_sign: "जारीकर्ता", cert_sign_value: "IndiaProp Sim",
-    footer_note: "IndiaProp Sim Trading Terminal · सर्व ट्रेड्स व नियम क्लाउडवर सुरक्षितपणे सिंक केले जातात.",
+    footer_note: "IndiaProp Sim Trading Terminal · All ट्रेड्स व नियम क्लाउडवर सुरक्षितपणे सिंक केले जातात.",
     meta_equity: (n) => `${n} · NSE`,
     meta_option: (i, e, l, oi, iv) => `${i} (${e}) · लॉट: ${l} · OI: ${oi} · IV: ${iv}%`,
     meta_future: (i, e, l, sp, oi) => `${i} Future (${e}) · लॉट: ${l} · स्पॉट: ₹${sp} · OI: ${oi}`,
@@ -877,7 +877,7 @@ function computeAccountMetrics() {
   const balance = round2(state.plan.capital + state.realizedGrossPnl - totalCharges);
   const equity = round2(state.plan.capital + netPnl);
 
-  // नवीन दिवस सुरू झाल्यावर Daily DD आधार (Balance किंवा Equity — जे जास्त असेल ते) सेट करा
+  // नवीन Days सुरू झाल्यावर Daily DD आधार (Balance किंवा Equity — जे जास्त असेल ते) सेट करा
   const today = getTodayISO();
   if (!state.dayStartAnchor || state.dayStartAnchor.date !== today) {
     state.dayStartAnchor = { date: today, base: Math.max(balance, equity) };
@@ -909,7 +909,7 @@ function getConsistencyStats(metrics) {
     const dt = tr.tradeDate || getTodayISO();
     dailyNet[dt] = round2((dailyNet[dt] || 0) + Number(tr.netPnl || 0));
   });
-  // सध्याचा ओपन MTM आजच्या दिवसाच्या नफ्यात पकडून लाईव्ह अंदाज दाखवा
+  // सध्याचा ओपन MTM आजच्या Daysाच्या नफ्यात पकडून लाईव्ह अंदाज दाखवा
   const today = getTodayISO();
   if (metrics.unrealizedPnl !== 0) {
     dailyNet[today] = round2((dailyNet[today] || 0) + metrics.unrealizedPnl);
