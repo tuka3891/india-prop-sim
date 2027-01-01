@@ -342,6 +342,45 @@
     .rule-card h3 { font-size: 1.06rem; }
     .rule-card p { font-size: 0.88rem; color: var(--muted); }
 
+
+    .how-wrap { margin: 20px 0 64px; }
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .how-card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .how-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+    }
+    .how-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #e0f2fe;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(99, 102, 241, 0.28));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      margin-bottom: 14px;
+    }
+    .how-card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .how-card p { font-size: 0.88rem; color: var(--muted); }
+
   </style>
 </head>
 <body>
@@ -373,6 +412,31 @@
         <div class="stat-box">
           <div class="stat-val">4 Days</div>
           <div class="stat-lbl">Min Trading Days</div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="how-wrap">
+      <div class="section-head">
+        <h2>How It Works</h2>
+        <p>Start trading with IndiaProp Sim in three simple steps.</p>
+      </div>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-step">01</div>
+          <h3>Choose Plan</h3>
+          <p>Register in the Client Portal, select a ₹1L to ₹25L evaluation plan, and receive your Android Trading ID after approval.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-step">02</div>
+          <h3>Pass Evaluation</h3>
+          <p>Hit the Phase 1 (8%) and Phase 2 (5%) profit targets inside the app while respecting the 5% daily loss, 10% max drawdown, and 1% per-trade risk rules.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-step">03</div>
+          <h3>Get Funded</h3>
+          <p>Trade your funded account, follow intraday 3:15 PM IST auto square-off guidelines, and keep an 80/20 profit split.</p>
         </div>
       </div>
     </section>

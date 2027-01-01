@@ -1,5 +1,5 @@
 // sw.js (v6)
-const CACHE_NAME = 'india-prop-sim-v49';
+const CACHE_NAME = 'india-prop-sim-v50';
 const STATIC_ASSETS = [
   './',
   './index.html',
