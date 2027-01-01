@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IndiaProp Sim | Admin Panel</title>
+  <script src="./app-guard.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-client.js"></script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --panel-2: #111c33;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.2px; }
+    .brand span { color: var(--accent); }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: #0284c7; border-color: #0284c7; color: #fff; }
+    .btn-ok { background: #15803d; border-color: #16a34a; color: #fff; }
+    .btn-err { background: #991b1b; border-color: #dc2626; color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+
+    .container { max-width: 1220px; margin: 22px auto; padding: 0 16px 48px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+
+    .msg {
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+    .msg.ok { border-color: #16a34a; color: #bbf7d0; }
+    .msg.err { border-color: #dc2626; color: #fecaca; }
+    .msg.info { border-color: #0284c7; color: #bae6fd; }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .kpi .lbl { color: var(--muted); font-size: 0.78rem; }
+    .kpi .val { font-size: 1.35rem; font-weight: 700; margin-top: 4px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .tab.active { color: #fff; border-color: var(--accent); background: #0c4a6e; }
+
+    .search {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      min-width: 240px;
+      font-size: 0.86rem;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .b-pending { background: rgba(245, 158, 11, 0.16); color: #fde68a; border: 1px solid #d97706; }
+    .b-approved { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid #16a34a; }
+    .b-rejected { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid #dc2626; }
+
+    .auth-box { max-width: 420px; margin: 48px auto; }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin: 12px 0 5px; }
+    input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">IndiaProp Sim · <span>Admin Console</span></div>
+    <div class="nav-actions">
+      <a class="btn btn-sm" href="./portal.html">Client Portal</a>
+      <a class="btn btn-sm" href="./index.html">Home</a>
+      <button id="refreshBtn" class="btn btn-sm hidden" type="button">Refresh</button>
+      <button id="logoutBtn" class="btn btn-err btn-sm hidden" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="msgBox" class="msg hidden"></div>
+
+    <!-- Admin Login -->
+    <section id="loginSection" class="card auth-box">
+      <h2 style="margin-bottom:6px;">Admin Sign In</h2>
+      <p class="muted" style="margin-bottom:10px;">Sign in with an authorized ADMIN account to approve UPI UTR orders and issue App Trading IDs.</p>
+      <form id="adminLoginForm">
+        <label for="adminEmail">Email</label>
+        <input id="adminEmail" type="email" required placeholder="tuka3891@gmail.com" />
+        <label for="adminPass">Password</label>
+        <input id="adminPass" type="password" required placeholder="••••••••" />
+        <button class="btn btn-primary" style="width:100%;margin-top:16px;" type="submit">Sign In to Admin</button>
+      </form>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="adminSection" class="hidden">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 id="adminTitle">Admin Overview</h2>
+          <div id="adminMeta" class="muted"></div>
+        </div>
+        <div class="mono muted" id="lastSync">Synced: -</div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">Pending Orders</div><div class="val" id="kpiPending">0</div></div>
+        <div class="kpi"><div class="lbl">Approved Accounts</div><div class="val" id="kpiApproved">0</div></div>
+        <div class="kpi"><div class="lbl">Rejected Orders</div><div class="val" id="kpiRejected">0</div></div>
+        <div class="kpi"><div class="lbl">Collected Fees (Est.)</div><div class="val" id="kpiRevenue">₹0</div></div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <div class="tabs" id="statusTabs">
+            <button class="tab active" data-status="all" type="button">All</button>
+            <button class="tab" data-status="pending" type="button">Pending</button>
+            <button class="tab" data-status="approved" type="button">Approved</button>
+            <button class="tab" data-status="rejected" type="button">Rejected</button>
+          </div>
+          <input id="searchInput" class="search" type="search" placeholder="Search email, name, UTR, plan..." />
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>User</th>
+                <th>Plan & Fee</th>
+                <th>UTR / Note</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody">
+              <tr><td colspan="6" class="muted">Loading orders...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      let currentStatus = "all";
+      let allOrders = [];
+
+      function showMsg(text, type = "info") {
+        const box = $("msgBox");
+        box.textContent = text;
+        box.className = `msg ${type}`;
+        box.classList.remove("hidden");
+      }
+
+      function hideMsg() {
+        $("msgBox").classList.add("hidden");
+      }
+
+      function esc(v) {
+        return String(v ?? "").replace(/[&<>"']/g, (c) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[c]));
+      }
+
+      function inr(n) {
+        return "₹" + Number(n || 0).toLocaleString("en-IN");
+      }
+
+      function badge(status) {
+        const s = String(status || "pending").toLowerCase();
+        if (s === "approved") return `<span class="badge b-approved">APPROVED</span>`;
+        if (s === "rejected") return `<span class="badge b-rejected">REJECTED</span>`;
+        return `<span class="badge b-pending">PENDING</span>`;
+      }
+
+      function renderKPIs() {
+        const pending = allOrders.filter((o) => o.status === "pending").length;
+        const approvedRows = allOrders.filter((o) => o.status === "approved");
+        const rejected = allOrders.filter((o) => o.status === "rejected").length;
+        const revenue = approvedRows.reduce((sum, o) => sum + Number(o.fee || 0), 0);
+
+        $("kpiPending").textContent = pending;
+        $("kpiApproved").textContent = approvedRows.length;
+        $("kpiRejected").textContent = rejected;
+        $("kpiRevenue").textContent = inr(revenue);
+      }
+
+      function renderTable() {
+        const q = ($("searchInput").value || "").trim().toLowerCase();
+        const rows = allOrders.filter((o) => {
+          if (currentStatus !== "all" && String(o.status).toLowerCase() !== currentStatus) return false;
+          if (!q) return true;
+          const hay = [
+            o.user_email, o.user_name, o.plan_code, o.plan_name, o.utr, o.note, o.status
+          ].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (!rows.length) {
+          $("ordersBody").innerHTML = `<tr><td colspan="6" class="muted">No matching orders found.</td></tr>`;
+          return;
+        }
+
+        $("ordersBody").innerHTML = rows.map((o) => {
+          const dt = o.created_at ? new Date(o.created_at).toLocaleString("en-IN") : "-";
+          const isPending = String(o.status || "").toLowerCase() === "pending";
+          const actions = isPending
+            ? `<div class="actions-row">
+                 <button class="btn btn-ok btn-sm" type="button" onclick="approveOrder('${esc(o.id)}')">Approve & Issue ID</button>
+                 <button class="btn btn-err btn-sm" type="button" onclick="rejectOrder('${esc(o.id)}')">Reject</button>
+               </div>`
+            : `<span class="muted">${esc(o.reject_reason || "Processed")}</span>`;
+
+          return `
+            <tr>
+              <td class="mono">${esc(dt)}</td>
+              <td>
+                <strong>${esc(o.user_name || "Trader")}</strong><br/>
+                <span class="muted">${esc(o.user_email || o.user_id || "-")}</span>
+              </td>
+              <td>
+                <strong>${esc(o.plan_name || o.plan_code || "-")}</strong><br/>
+                <span class="muted">${inr(o.fee)}</span>
+              </td>
+              <td>
+                <span class="mono">${esc(o.utr || "-")}</span><br/>
+                <span class="muted">${esc(o.note || "")}</span>
+              </td>
+              <td>${badge(o.status)}</td>
+              <td>${actions}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      async function loadOrders() {
+        if (!window.sb) return showMsg("Supabase client not loaded.", "err");
+        const { data, error } = await window.sb
+          .from("plan_orders")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        if (error) return showMsg("Failed to load orders: " + error.message, "err");
+        allOrders = Array.isArray(data) ? data : [];
+        $("lastSync").textContent = "Synced: " + new Date().toLocaleTimeString("en-IN");
+        renderKPIs();
+        renderTable();
+      }
+
+      window.approveOrder = async function (orderId) {
+        if (!confirm("Confirm UPI payment received? This will approve the order and generate a Trading ID.")) return;
+        const { data, error } = await window.sb.rpc("approve_plan_order", { p_order_id: orderId });
+        if (error) return showMsg("Approve RPC failed: " + error.message, "err");
+        const issuedId = data?.login_id || data?.[0]?.login_id || "IPS-XXXXX";
+        const issuedPass = data?.trading_password || data?.[0]?.trading_password || "********";
+        showMsg(`Approved! Issued Trading ID: ${issuedId} | Password: ${issuedPass}`, "ok");
+        await loadOrders();
+      };
+
+      window.rejectOrder = async function (orderId) {
+        const reason = prompt("Reason for rejection:", "UTR not found / Payment mismatch");
+        if (reason === null) return;
+        const { error } = await window.sb
+          .from("plan_orders")
+          .update({ status: "rejected", reject_reason: reason.trim() || "Rejected by admin" })
+          .eq("id", orderId);
+        if (error) return showMsg("Reject failed: " + error.message, "err");
+        showMsg("Order marked as rejected.", "info");
+        await loadOrders();
+      };
+
+      async function checkSession() {
+        if (!window.sb) return showMsg("Supabase client not loaded. Check supabase-client.js.", "err");
+        const { data: { session } } = await window.sb.auth.getSession();
+        if (!session?.user) {
+          $("loginSection").classList.remove("hidden");
+          $("adminSection").classList.add("hidden");
+          return;
+        }
+
+        const { data: profile, error } = await window.sb
+          .from("profiles")
+          .select("role, full_name, email")
+          .eq("id", session.user.id)
+          .single();
+
+        if (error || String(profile?.role || "").toUpperCase() !== "ADMIN") {
+          showMsg("Access denied: this account does not have ADMIN role.", "err");
+          await window.sb.auth.signOut();
+          $("loginSection").classList.remove("hidden");
+          $("adminSection").classList.add("hidden");
+          return;
+        }
+
+        hideMsg();
+        $("loginSection").classList.add("hidden");
+        $("adminSection").classList.remove("hidden");
+        $("refreshBtn").classList.remove("hidden");
+        $("logoutBtn").classList.remove("hidden");
+        $("adminTitle").textContent = `Welcome, ${profile.full_name || "Admin"}`;
+        $("adminMeta").textContent = `${session.user.email} • ADMIN`;
+        await loadOrders();
+      }
+
+      $("adminLoginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        hideMsg();
+        const email = $("adminEmail").value.trim();
+        const password = $("adminPass").value;
+        const { error } = await window.sb.auth.signInWithPassword({ email, password });
+        if (error) return showMsg("Login failed: " + error.message, "err");
+        await checkSession();
+      });
+
+      $("logoutBtn").addEventListener("click", async () => {
+        await window.sb.auth.signOut();
+        location.reload();
+      });
+
+      $("refreshBtn").addEventListener("click", loadOrders);
+      $("searchInput").addEventListener("input", renderTable);
+
+      $("statusTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".tab");
+        if (!btn) return;
+        document.querySelectorAll("#statusTabs .tab").forEach((t) => t.classList.remove("active"));
+        btn.classList.add("active");
+        currentStatus = btn.dataset.status || "all";
+        renderTable();
+      });
+
+      document.addEventListener("DOMContentLoaded", checkSession);
+    })();
+  </script>
+</body>
+</html>
